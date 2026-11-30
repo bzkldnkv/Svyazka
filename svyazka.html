@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='8' fill='none' stroke='%232f6fed' stroke-width='5'/%3E%3Ccircle cx='21' cy='16' r='8' fill='none' stroke='%232e9e5b' stroke-width='5'/%3E%3C/svg%3E">
+<title>Связка — платформа тренера и клиента</title>
+<style>
+  :root{--bg:#f4f6f8;--card:#fff;--ink:#1c2733;--mut:#68788a;--acc:#2f6fed;--ok:#2e9e5b;--bad:#d64545;--warn:#e8a13c;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#141d2b;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+  header b{font-size:18px}
+  header span{color:#9fb0c3;font-size:13px;margin-left:8px}
+  header button{margin-left:6px}
+  main{max-width:980px;margin:20px auto;padding:0 14px}
+  .card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,40,70,.08)}
+  h2{font-size:18px;margin-bottom:10px}
+  h3{font-size:15px;margin:10px 0 6px}
+  button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+  button.sec{background:#e6ecf4;color:var(--ink)}
+  button.mini{padding:4px 8px;font-size:12px}
+  button.dan{background:var(--bad)}
+  input,select,textarea{border:1px solid #d4dde7;border-radius:8px;padding:8px;font-size:14px;font-family:inherit;background:#fff}
+  input[type=number]{width:70px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .day{background:#fff;border:1px solid #dfe6ee;border-radius:10px;padding:10px}
+  .day.rest{background:#f2f7f2;border-color:#cfe4cf}
+  .day h4{font-size:14px;margin-bottom:6px}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed #e8eef4;font-size:13px}
+  .item:last-child{border-bottom:0}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:#e4f3e9;color:#1c6b3c;border-radius:20px;padding:4px 10px;font-size:12px;margin:2px}
+  .badge.x{cursor:pointer}
+  .badge.b{background:#fdeaea;color:#a12f2f}
+  .badge.info{background:#e7effc;color:#274d92}
+  .blocked{color:var(--bad);font-size:12px;margin-top:6px}
+  .warnbox{background:#fdf3e2;border:1px solid #f0d9a6;color:#7a5410;border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0}
+  .okbox{background:#e9f6ee;border:1px solid #bfe3cd;color:#1c6b3c;border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0}
+  .mut{color:var(--mut);font-size:13px}
+  .tabbar{display:flex;gap:6px;margin-bottom:12px}
+  .tab{padding:8px 14px;border-radius:8px 8px 0 0;background:#e6ecf4;cursor:pointer;font-size:14px}
+  .tab.on{background:var(--acc);color:#fff}
+  .cnum{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);cursor:pointer}
+  .frame{position:relative;width:280px;height:160px;background:linear-gradient(135deg,#3a4b60,#5c7188);border-radius:8px;color:#cfe0f2;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:crosshair}
+  .big{font-size:22px;font-weight:700}
+  .chart{width:100%;height:140px}
+  ul.feed{list-style:none}
+  ul.feed li{padding:6px 0;border-bottom:1px dashed #e8eef4;font-size:13px}
+  .err{background:#fdeaea;border:1px solid #f0b3b3;color:#7a1f1f;border-radius:10px;padding:16px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center">
+    <svg width="34" height="24" viewBox="0 0 60 40" style="margin-right:8px"><circle cx="18" cy="20" r="12" fill="none" stroke="#2f6fed" stroke-width="6"/><circle cx="42" cy="20" r="12" fill="none" stroke="#2e9e5b" stroke-width="6"/></svg>
+    <b>Связка</b><span>платформа тренера и клиента</span>
+  </div>
+  <div>
+    <button id="bT" onclick="setRole('trainer')">Тренер</button>
+    <button id="bC" onclick="setRole('client')">Клиент</button>
+    <button class="sec" onclick="resetAll()">⟳</button>
+  </div>
+</header>
+<main id="app"></main>
+<script>
+'use strict';
+/* ================= ДАННЫЕ ================= */
+const T = {
+  warm:'Разминка', low:'Низ тела', up:'Верх тела', core:'Кор',
+  cardio:'Кардио', cool:'Заминка'
+};
+const EX = [
+ {id:'w1', n:'Суставная разминка (шея, плечи)', t:'warm', eq:'', tags:[], s:'1×10', c:'Плавно, без рывков'},
+ {id:'w2', n:'Круги руками', t:'warm', eq:'', tags:[], s:'1×10', c:'Вперёд и назад'},
+ {id:'w3', n:'Наклоны и повороты корпуса', t:'warm', eq:'', tags:[], s:'1×8', c:'Медленно'},
+ {id:'w4', n:'Полуприседания', t:'warm', eq:'', tags:[], s:'1×10', c:'Спина прямая'},
+ {id:'w5', n:'Махи ногами', t:'warm', eq:'', tags:[], s:'1×10', c:'Держитесь за опору'},
+ {id:'w6', n:'Ходьба на месте', t:'warm', eq:'', tags:[], s:'2 мин', c:'Темп средний'},
+ {id:'w7', n:'Кошка-корова', t:'warm', eq:'коврик', tags:[], s:'1×10', c:'Мягко для позвоночника'},
+ {id:'w8', n:'Вращения таза', t:'warm', eq:'', tags:[], s:'1×8', c:'—'},
+ {id:'l1', n:'Приседания до параллели', t:'low', eq:'', tags:['осевая'], s:'3×12', c:'Колени за носки не выходят'},
+ {id:'l2', n:'Приседания на ящик', t:'low', eq:'стул', tags:[], s:'3×10', c:'Безопасный вариант приседаний'},
+ {id:'l3', n:'Глубокие приседания', t:'low', eq:'', tags:['глубприсед','осевая','удар'], s:'4×8', c:'Только без ограничений по коленям'},
+ {id:'l4', n:'Болгарские выпады', t:'low', eq:'', tags:['осевая','глубприсед'], s:'3×8', c:'Нагрузка на переднюю ногу'},
+ {id:'l5', n:'Зашагивания на платформу', t:'low', eq:'платформа', tags:['зашагивания','степ'], s:'3×10', c:'Высота 20–30 см'},
+ {id:'l6', n:'Ягодичный мост', t:'low', eq:'коврик', tags:[], s:'3×15', c:'Сжимайте ягодицы в верхней точке'},
+ {id:'l7', n:'Отведение ноги назад стоя', t:'low', eq:'', tags:[], s:'3×12', c:'Без раскачки'},
+ {id:'l8', n:'Подъёмы на носки', t:'low', eq:'', tags:['осевая'], s:'3×15', c:'Можно у стены'},
+ {id:'l9', n:'Румынская тяга', t:'low', eq:'гантели', tags:['осевая','согб'], s:'3×10', c:'Спина прямая'},
+ {id:'l10', n:'Сгибания ног лёжа на животе', t:'low', eq:'коврик', tags:['живОт'], s:'3×12', c:'Пятки к ягодицам'},
+ {id:'l11', n:'Отведение ноги в сторону лёжа', t:'low', eq:'коврик', tags:['живОт'], s:'3×12', c:'На боку'},
+ {id:'u1', n:'Отжимания от стены', t:'up', eq:'', tags:[], s:'3×12', c:'Самый лёгкий вариант'},
+ {id:'u2', n:'Отжимания с колен', t:'up', eq:'', tags:['запястья'], s:'3×10', c:'Таз не провисает'},
+ {id:'u3', n:'Отжимания классические', t:'up', eq:'', tags:['запястья','живот'], s:'3×10', c:'Корпус в линию'},
+ {id:'u4', n:'Тяга гантелей в наклоне', t:'up', eq:'гантели', tags:['согб','натуживание'], s:'3×12', c:'Тяните локтем назад'},
+ {id:'u5', n:'Тяга гантели в упоре на скамью', t:'up', eq:'гантели, скамья', tags:['согб','запястья'], s:'3×12', c:'Спина нейтральна'},
+ {id:'u6', n:'Жим гантелей сидя', t:'up', eq:'гантели', tags:['жимверх','натуживание'], s:'3×10', c:'Не прогибайте поясницу'},
+ {id:'u7', n:'Разведение гантелей стоя', t:'up', eq:'гантели', tags:[], s:'3×12', c:'Лёгкий вес'},
+ {id:'u8', n:'Подъёмы на бицепс', t:'up', eq:'гантели', tags:['натуживание'], s:'3×12', c:'Дыхание не задерживайте'},
+ {id:'u9', n:'Французский жим лёжа', t:'up', eq:'гантели, коврик', tags:['натуживание','живОт','спина-лежание'], s:'3×12', c:'Локти неподвижны'},
+ {id:'u10', n:'Планка на ладонях', t:'up', eq:'коврик', tags:['запястья','живот'], s:'3×30 с', c:'Прямая линия тела'},
+ {id:'u11', n:'Тяга резинки к поясу', t:'up', eq:'резинка', tags:[], s:'3×15', c:'Лопатки вместе'},
+ {id:'c1', n:'Скручивания', t:'core', eq:'коврик', tags:['пресс','скрут','живОт','спина-лежание'], s:'3×12', c:'Плечи от пола'},
+ {id:'c2', n:'Велосипед', t:'core', eq:'коврик', tags:['пресс','скрут','живОт','спина-лежание'], s:'3×20', c:'Медленно'},
+ {id:'c3', n:'Мёртвый жук', t:'core', eq:'коврик', tags:['пресс','спина-лежание'], s:'3×10', c:'Поясница прижата к полу'},
+ {id:'c4', n:'Планка на предплечьях', t:'core', eq:'коврик', tags:['живот'], s:'3×30 с', c:'Опора на локти — щадит запястья'},
+ {id:'c5', n:'Дровосек с гантелью', t:'core', eq:'гантели', tags:['скрут','пресс'], s:'3×10', c:'Поворот корпуса'},
+ {id:'c6', n:'Супермен', t:'core', eq:'коврик', tags:['живОт','согб'], s:'3×12', c:'Руки и ноги от пола'},
+ {id:'c7', n:'Диафрагмальное дыхание', t:'core', eq:'', tags:[], s:'2 мин', c:'Подходит всем, в том числе беременным'},
+ {id:'k1', n:'Быстрая ходьба', t:'cardio', eq:'', tags:[], s:'', c:'Темп разговорный'},
+ {id:'k2', n:'Ходьба в горку / дорожка с наклоном', t:'cardio', eq:'дорожка', tags:['лестница'], s:'', c:'Уклон 5–8%'},
+ {id:'k3', n:'Бег', t:'cardio', eq:'', tags:['бег','удар','инткардио'], s:'', c:'Только без ограничений'},
+ {id:'k4', n:'Бег на месте', t:'cardio', eq:'', tags:['бег','удар'], s:'', c:'Мягко на носки'},
+ {id:'k5', n:'Джампинг-джеки', t:'cardio', eq:'', tags:['прыжки','удар'], s:'', c:'—'},
+ {id:'k6', n:'Скакалка', t:'cardio', eq:'скакалка', tags:['прыжки','удар','осевая'], s:'', c:'—'},
+ {id:'k7', n:'Интервалы на велотренажёре', t:'cardio', eq:'велотренажёр', tags:['интервалы','инткардио'], s:'', c:'30 с быстро / 60 с спокойно'},
+ {id:'k8', n:'Гребной тренажёр', t:'cardio', eq:'гребля', tags:['согб'], s:'', c:'Спина прямая'},
+ {id:'k9', n:'Эллипсоид', t:'cardio', eq:'эллипс', tags:[], s:'', c:'Мягко для суставов'},
+ {id:'k10', n:'Марш с высоким коленом', t:'cardio', eq:'', tags:['удар'], s:'', c:'Можно держась за опору'},
+ {id:'k11', n:'Танцевальное кардио', t:'cardio', eq:'', tags:['прыжки'], s:'', c:'Под музыку'},
+ {id:'k12', n:'Ходьба по лестнице', t:'cardio', eq:'лестница', tags:['лестница','удар','инткардио'], s:'', c:'—'},
+ {id:'d1', n:'Растяжка бёдер и ягодиц', t:'cool', eq:'коврик', tags:[], s:'1×30 с', c:'Без боли'},
+ {id:'d2', n:'Растяжка спины', t:'cool', eq:'коврик', tags:[], s:'1×30 с', c:'Плавно'},
+ {id:'d3', n:'Растяжка груди и плеч', t:'cool', eq:'', tags:[], s:'1×30 с', c:'—'},
+ {id:'d4', n:'Дыхание 4-7-8', t:'cool', eq:'', tags:['спина-лежание'], s:'2 мин', c:'Можно сидя'},
+ {id:'d5', n:'Спокойная прогулка', t:'cool', eq:'', tags:[], s:'10 мин', c:'Восстановительный темп'}
+];
+/* Состояния со стадиями и правилами. tags — запрещённые теги по параметру; light — облегчённый режим; cs — коэффициент кардио; walkOnly — только ходьба */
+const CONDS = [
+ {id:'gonart', n:'Гонартроз (артроз коленей)', pl:'Стадия', opts:['1 ст.','2 ст.','3 ст.','4 ст.'],
+  rules:{'1 ст.':{tags:['прыжки','бег','глубприсед']},'2 ст.':{tags:['прыжки','бег','глубприсед','лестница']},
+         '3 ст.':{tags:['прыжки','бег','глубприсед','лестница','зашагивания','степ']},
+         '4 ст.':{tags:['прыжки','бег','глубприсед','лестница','зашагивания','степ','инткардио'],light:true}}},
+ {id:'gipert', n:'Гипертония', pl:'Степень', opts:['1 ст.','2 ст.','3 ст.'],
+  rules:{'1 ст.':{tags:['натуживание']},'2 ст.':{tags:['натуживание','прыжки']},
+         '3 ст.':{tags:['натуживание','прыжки','интервалы','инткардио','бег'],light:true}}},
+ {id:'gryzhP', n:'Грыжа/протрузия поясницы', pl:'Фаза', opts:['Обострение','Ремиссия'],
+  rules:{'Обострение':{tags:['согб','скрут','осевая','натуживание'],walkOnly:true},
+         'Ремиссия':{tags:['согб','скрут']}}},
+ {id:'shoulder', n:'Импинджмент плеча', pl:'Стадия', opts:['Начальная','Выраженная'],
+  rules:{'Начальная':{tags:['жимверх']},'Выраженная':{tags:['жимверх','натуживание']}}},
+ {id:'tunnel', n:'Туннельный синдром запястья', pl:'Степень', opts:['Лёгкая','Выраженная'],
+  rules:{'Лёгкая':{tags:['запястья']},'Выраженная':{tags:['запястья'],light:true}}},
+ {id:'preg', n:'Беременность', pl:'Триместр', opts:['1-й триместр (1–13 нед)','2-й триместр (14–27 нед)','3-й триместр (28+ нед)'],
+  rules:{'1-й триместр (1–13 нед)':{tags:['живОт'],light:true,cs:.8},
+         '2-й триместр (14–27 нед)':{tags:['живОт','пресс'],light:true,cs:.7},
+         '3-й триместр (28+ нед)':{tags:['живОт','пресс','спина-лежание'],light:true,cs:.6}}},
+ {id:'diast', n:'Диастаз прямых мышц живота', pl:'Расхождение', opts:['до 2 см','2–3 см','больше 3 см'],
+  rules:{'до 2 см':{tags:['пресс']},'2–3 см':{tags:['пресс','скрут']},
+         'больше 3 см':{tags:['пресс','скрут','живОт'],light:true}}},
+ {id:'diab', n:'Диабет', pl:'Компенсация', opts:['Компенсирован','Декомпенсирован'],
+  rules:{'Компенсирован':{tags:[]},'Декомпенсирован':{tags:[],light:true}}},
+ {id:'astma', n:'Астма', pl:'Степень', opts:['Лёгкая','Средней тяжести','Тяжёлая'],
+  rules:{'Лёгкая':{tags:[]},'Средней тяжести':{tags:['интервалы']},
+         'Тяжёлая':{tags:['интервалы','инткардио','бег'],light:true}}},
+ {id:'ow', n:'Значительный лишний вес', pl:'Степень', opts:['I ст.','II ст.','III ст.'],
+  rules:{'I ст.':{tags:['бег']},'II ст.':{tags:['бег','прыжки']},
+         'III ст.':{tags:['бег','прыжки','степ','зашагивания'],light:true}}},
+ {id:'varik', n:'Варикоз', pl:'Стадия', opts:['Начальная','Выраженная'],
+  rules:{'Начальная':{tags:['прыжки']},'Выраженная':{tags:['прыжки','бег']}}},
+ {id:'osteo', n:'Остеопороз', pl:'Стадия', opts:['Начальная','Выраженная'],
+  rules:{'Начальная':{tags:['скрут','согб']},'Выраженная':{tags:['скрут','согб','осевая'],light:true}}},
+ {id:'kneeOp', n:'Восстановление после операции на колене', pl:'Этап', opts:['0–6 нед','6–12 нед','3+ мес'],
+  rules:{'0–6 нед':{tags:['прыжки','бег','глубприсед','лестница','зашагивания','степ'],walkOnly:true},
+         '6–12 нед':{tags:['прыжки','бег','глубприсед']},
+         '3+ мес':{tags:['прыжки','бег']}}},
+ {id:'gryzhB', n:'Грыжа брюшной стенки', pl:'Стадия', opts:['Небольшая','Значительная'],
+  rules:{'Небольшая':{tags:['натуживание','пресс']},'Значительная':{tags:['натуживание','пресс','живОт'],light:true}}},
+ {id:'miopia', n:'Миопия высокой степени', pl:'Коррекция', opts:['До −6','Свыше −6'],
+  rules:{'До −6':{tags:[]},'Свыше −6':{tags:['натуживание']}}},
+ {id:'foot', n:'Проблемы со стопами (плоскостопие, фасциит)', pl:'Стадия', opts:['Начальная','Выраженная'],
+  rules:{'Начальная':{tags:['бег']},'Выраженная':{tags:['бег','прыжки'],light:true}}},
+ {id:'back', n:'Боль в пояснице (без диагноза)', pl:'Характер', opts:['Эпизодическая','Постоянная'],
+  rules:{'Эпизодическая':{tags:['согб','скрут']},'Постоянная':{tags:['согб','скрут','осевая'],light:true}}},
+ {id:'detren', n:'Детренированность (долгий перерыв)', pl:'Перерыв', opts:['1–3 мес','3–12 мес','12+ мес'],
+  rules:{'1–3 мес':{tags:[],light:true,cs:.8},'3–12 мес':{tags:[],light:true,cs:.6},'12+ мес':{tags:[],light:true,cs:.5}}}
+];
+const GOALS = ['Похудение','Выносливость','Масса','Здоровье спины','Общая форма'];
+const GEN = {
+ 'Похудение':     {low:2, up:2, core:1, cardio:18, restCardio:30},
+ 'Выносливость':  {low:1, up:2, core:1, cardio:25, restCardio:40},
+ 'Масса':         {low:3, up:3, core:1, cardio:10, restCardio:20, massCardioEvery2:true},
+ 'Здоровье спины':{low:1, up:1, core:2, cardio:15, restCardio:30},
+ 'Общая форма':   {low:2, up:2, core:1, cardio:15, restCardio:30}
+};
+const DAYS = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const TRAIN_DAYS = [0,2,4];
+
+/* ================= СОСТОЯНИЕ ================= */
+function defState(){
+  return {
+    role:'trainer', active:-1, tab:'prog',
+    clients:[
+      {name:'Анна Петрова', conds:[{id:'gonart',opt:'2 ст.'},{id:'gipert',opt:'2 ст.'}]},
+      {name:'Игорь Смирнов', conds:[{id:'detren',opt:'3–12 мес'},{id:'ow',opt:'II ст.'}]},
+      {name:'Мария Ковалёва', conds:[{id:'preg',opt:'2-й триместр (14–27 нед)'}]}
+    ],
+    prog:{}, invoices:[], done:{}, hist:{}, wlog:{}, ci:{}, vid:{}
+  };
+}
+let S;
+function load(){ try{ S = JSON.parse(localStorage.getItem('sv1')||''); }catch(e){ S=null; } if(!S||!S.clients) S=defState(); }
+function save(){ localStorage.setItem('sv1', JSON.stringify(S)); }
+function resetAll(){ if(confirm('Сбросить демо-данные?')){ localStorage.removeItem('sv1'); load(); render(); } }
+function setRole(r){ S.role=r; save(); render(); }
+
+/* ================= ЛОГИКА ОГРАНИЧЕНИЙ ================= */
+function blockedTags(cl){
+  const set=new Set();
+  (cl.conds||[]).forEach(c=>{
+    const cd=CONDS.find(x=>x.id===c.id); if(!cd) return;
+    const r=cd.rules[c.opt];
+    if(r && r.tags) r.tags.forEach(t=>set.add(t));
+  });
+  return set;
+}
+function modes(cl){
+  let light=false, cs=1, walkOnly=false; const notes=[];
+  (cl.conds||[]).forEach(c=>{
+    const cd=CONDS.find(x=>x.id===c.id); if(!cd) return;
+    const r=cd.rules[c.opt]; if(!r) return;
+    if(r.light) light=true;
+    if(r.cs!==undefined) cs=Math.min(cs,r.cs);
+    if(r.walkOnly) walkOnly=true;
+  });
+  return {light, cs, walkOnly, notes};
+}
+function isBlocked(ex,set){ return ex.tags.some(t=>set.has(t)); }
+
+/* ================= ИИ-ЧЕРНОВИК ================= */
+function pick(pool, used, blocked, n){
+  const out=[]; const free=pool.filter(e=>!isBlocked(e,blocked));
+  for(const e of free){ if(out.length>=n) break; if(!used.has(e.id)){ out.push(e); used.add(e.id); } }
+  let i=0; while(out.length<n && i<free.length){ out.push(free[i++]); }
+  return out;
+}
+function genDraft(ci){
+  const cl=S.clients[ci]; const g=GEN[S.prog[ci].goal]||GEN['Общая форма'];
+  const bl=blockedTags(cl); const m=modes(cl); const used=new Set();
+  const days=[];
+  const cardioMin=Math.max(5,Math.round(g.cardio*m.cs));
+  const sForce=m.light?'2×8-12':'3×10-12';
+  const sMass='4×8-10';
+  for(let d=0;d<7;d++){
+    if(!TRAIN_DAYS.includes(d)){
+      let rec='Быстрая ходьба '+g.restCardio+' минут в разговорном темпе';
+      if(cl.conds.some(c=>c.id==='diab'&&c.opt==='Декомпенсирован')) rec+='; прогулка через 30–60 мин после еды';
+      if(cl.conds.some(c=>c.id==='preg')) rec+='; следите за дыханием, без перегрева';
+      days.push({type:'rest', rec:rec});
+      continue;
+    }
+    if(m.walkOnly){
+      days.push({type:'train', items:[
+        {eid:'k1', mins:Math.max(10,Math.round(20*m.cs)), sets:''},
+        {eid:'d2', sets:'1×30 с'}
+      ]});
+      continue;
+    }
+    const items=[];
+    pick(EX.filter(e=>e.t==='warm'),used,bl,2).forEach(e=>items.push({eid:e.id, sets:e.s}));
+    pick(EX.filter(e=>e.t==='low'),used,bl,g.low).forEach(e=>items.push({eid:e.id, sets:S.prog[ci].goal==='Масса'?sMass:sForce}));
+    pick(EX.filter(e=>e.t==='up'),used,bl,g.up).forEach(e=>items.push({eid:e.id, sets:S.prog[ci].goal==='Масса'?sMass:sForce}));
+    pick(EX.filter(e=>e.t==='core'),used,bl,g.core).forEach(e=>items.push({eid:e.id, sets:e.s.includes('с')?e.s:(m.light?'2×10':'3×12')}));
+    // кардио: у массы — через день, в остальных — в каждый тренировочный день
+    let addCardio=true;
+    if(g.massCardioEvery2 && TRAIN_DAYS.indexOf(d)%2===1) addCardio=false;
+    if(addCardio){
+      let pool=EX.filter(e=>e.t==='cardio'&&!isBlocked(e,bl));
+      let ex=null;
+      if(S.prog[ci].goal==='Выносливость') ex=pool.find(e=>e.tags.includes('интервалы'))||pool[0];
+      else ex=pool.find(e=>!e.tags.includes('интервалы'))||pool[0];
+      if(ex) items.push({eid:ex.id, mins:cardioMin, sets:''});
+    }
+    const cool=EX.filter(e=>e.t==='cool'&&!isBlocked(e,bl))[0]||EX.find(e=>e.id==='d5');
+    items.push({eid:cool.id, sets:cool.s});
+    if(items.length>10) items.length=10;
+    days.push({type:'train', items:items});
+  }
+  S.prog[ci]={goal:S.prog[ci].goal, days:days, sent:true};
+  save(); render();
+}
+
+/* ================= РЕНДЕР: ОБЩЕЕ ================= */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function render(){
+  document.getElementById('bT').className=S.role==='trainer'?'':'sec';
+  document.getElementById('bC').className=S.role==='client'?'':'sec';
+  const app=document.getElementById('app');
+  app.innerHTML = S.role==='trainer' ? renderTrainer() : renderClient();
+}
+function condBadges(ci,editable){
+  const cl=S.clients[ci]; let h='';
+  cl.conds.forEach((c,i)=>{
+    const cd=CONDS.find(x=>x.id===c.id);
+    h+='<span class="badge">'+esc(cd.n+' · '+c.opt)+(editable?' <b class="x" onclick="delCond('+i+')">✕</b>':'')+'</span>';
+  });
+  if(cl.conds.length===0) h+='<span class="mut">ограничений нет</span>';
+  return h;
+}
+function condSelect(ci,onpick){
+  const cl=S.clients[ci];
+  let h='<select onchange="'+onpick+'(this.value)"><option value="">— выбрать из перечня —</option>';
+  CONDS.forEach(cd=>{
+    cd.opts.forEach(o=>{
+      if(!cl.conds.some(c=>c.id===cd.id&&c.opt===o))
+        h+='<option value="'+cd.id+'|'+o+'">'+esc(cd.n+' · '+o)+'</option>';
+    });
+  });
+  return h+'</select>';
+}
+function setCond(ci,v){
+  if(!v) return; const [id,opt]=v.split('|');
+  S.clients[ci].conds.push({id:id,opt:opt}); save(); render();
+}
+function delCond(i){
+  const cl=S.clients[S.active];
+  cl.conds.splice(i,1);
+  save(); render();
+}
+
+/* ================= РЕНДЕР: ТРЕНЕР ================= */
+let newConds=[];
+function renderTrainer(){
+  if(S.active<0) return renderClientList();
+  const ci=S.active, cl=S.clients[ci];
+  let h='<div class="card"><div class="row" style="justify-content:space-between">'
+    +'<div><h2 style="margin:0">'+esc(cl.name)+'</h2><div style="margin-top:6px">'+condBadges(ci,true)+'</div>'
+    +'<div class="row" style="margin-top:8px">'+condSelect(ci,'pickCondTr')+'</div></div>'
+    +'<button class="sec" onclick="S.active=-1;save();render()">← Клиенты</button></div></div>';
+  h+='<div class="tabbar">'
+    +'<div class="tab '+(S.tab==='prog'?'on':'')+'" onclick="S.tab=\'prog\';save();render()">Программы</div>'
+    +'<div class="tab '+(S.tab==='rep'?'on':'')+'" onclick="S.tab=\'rep\';save();render()">Отчёты</div>'
+    +'<div class="tab '+(S.tab==='bill'?'on':'')+'" onclick="S.tab=\'bill\';save();render()">Счета</div></div>';
+  if(S.tab==='prog') h+=tabProg(ci);
+  if(S.tab==='rep') h+=tabRep(ci);
+  if(S.tab==='bill') h+=tabBill(ci);
+  return h;
+}
+function renderClientList(){
+  let h='<div class="card"><h2>Клиенты</h2><div class="grid">';
+  S.clients.forEach((c,i)=>{
+    const p=S.prog[i];
+    h+='<div class="day" style="cursor:pointer" onclick="S.active='+i+';save();render()">'
+      +'<h4>'+esc(c.name)+'</h4><div>'+condBadges(i,false)+'</div>'
+      +'<div class="mut" style="margin-top:6px">'+(p&&p.sent?'программа отправлена':'программы нет')+'</div></div>';
+  });
+  h+='</div></div>';
+  h+='<div class="card"><h3>Новый клиент</h3>'
+    +'<div class="row"><input id="ncName" placeholder="Имя клиента"></div>'
+    +'<div class="row" style="margin-top:8px">'+condSelect(-1,'pickCondNew')+'<div id="ncBadges">'+newConds.map(c=>{
+      const cd=CONDS.find(x=>x.id===c.id); return '<span class="badge">'+esc(cd.n+' · '+c.opt)+' <b class="x" onclick="rmNewCond('+newConds.indexOf(c)+')">✕</b></span>';
+    }).join('')+'</div></div>'
+    +'<div style="margin-top:10px"><button onclick="addClient()">Добавить</button></div></div>';
+  return h;
+}
+function pickCondNew(v){ if(!v) return; const [id,opt]=v.split('|'); newConds.push({id,opt}); render(); }
+function rmNewCond(i){ newConds.splice(i,1); render(); }
+function pickCondTr(v){ setCond(S.active,v); }
+function addClient(){
+  const n=document.getElementById('ncName').value.trim();
+  if(!n){ alert('Введите имя'); return; }
+  S.clients.push({name:n, conds:newConds.slice()}); newConds=[];
+  save(); render();
+}
+function tabProg(ci){
+  const p=S.prog[ci]||(S.prog[ci]={goal:'Похудение', days:null, sent:false});
+  const bl=blockedTags(S.clients[ci]); const m=modes(S.clients[ci]);
+  let h='<div class="card"><div class="row"><b>Цель:</b>'
+    +'<select onchange="setGoal(this.value)">'+GOALS.map(g=>'<option '+(p.goal===g?'selected':'')+'>'+g+'</option>').join('')+'</select>'
+    +'<button onclick="genDraft('+ci+')">Сгенерировать черновик</button>'
+    +(m.walkOnly?'<span class="badge b">острая фаза: только ходьба и восстановление</span>':'')
+    +(m.light?'<span class="badge info">облегчённый режим: подходы и кардио снижены</span>':'')
+    +'</div><div class="mut" style="margin-top:6px">Заблокировано по ограничениям: '+EX.filter(e=>isBlocked(e,bl)).length+' из '+EX.length+' упражнений</div></div>';
+  if(!p.days){ h+='<div class="card"><div class="mut">Черновик ещё не сгенерирован. Нажмите кнопку выше или соберите неделю вручную.</div></div>'; return h; }
+  h+='<div class="grid">';
+  p.days.forEach((d,di)=>{
+    if(d.type==='rest'){
+      h+='<div class="day rest"><h4>'+DAYS[di]+' · отдых</h4>'
+        +'<input style="width:100%" value="'+esc(d.rec)+'" onchange="setRec('+di+',this.value)"></div>';
+    } else {
+      h+='<div class="day"><h4>'+DAYS[di]+' · тренировка <span class="mut">('+d.items.length+'/10)</span></h4>';
+      d.items.forEach((it,ii)=>{
+        const ex=EX.find(e=>e.id===it.eid);
+        h+='<div class="item"><div><div>'+esc(ex.n)+'</div><div class="mut">'+esc(T[ex.t])+(it.mins?' · '+it.mins+' мин':'')+'</div></div>'
+          +'<div class="row"><input type="text" style="width:64px" value="'+esc(it.sets)+'" onchange="setSets('+di+','+ii+',this.value)">'
+          +'<button class="mini dan" onclick="rmItem('+di+','+ii+')">✕</button></div></div>';
+      });
+      h+='<select id="addSel'+di+'" style="width:100%;margin-top:6px"><option value="">— добавить упражнение —</option>';
+      EX.forEach(e=>{ if(!isBlocked(e,bl)) h+='<option value="'+e.id+'">'+esc(T[e.t]+' · '+e.n)+'</option>'; });
+      h+='</select><button class="mini sec" style="margin-top:4px;width:100%" onclick="addItem('+di+')">Добавить</button></div>';
+    }
+  });
+  h+='</div><div class="card" style="margin-top:14px"><div class="row">'
+    +'<button onclick="S.prog['+ci+'].sent=true;save();render()">Сохранить и отправить клиенту</button>'
+    +(p.sent?'<span class="okbox" style="margin:0">Отправлено: клиент видит план у себя</span>':'')
+    +'</div><div class="mut" style="margin-top:6px">В реальном продукте клиент получает ссылку/пуш-уведомление.</div></div>';
+  return h;
+}
+function setGoal(v){ S.prog[S.active].goal=v; save(); }
+function setRec(di,v){ S.prog[S.active].days[di].rec=v; save(); }
+function setSets(di,ii,v){ S.prog[S.active].days[di].items[ii].sets=v; save(); }
+function rmItem(di,ii){ S.prog[S.active].days[di].items.splice(ii,1); save(); render(); }
+function addItem(di){
+  const sel=document.getElementById('addSel'+di); const eid=sel.value; if(!eid) return;
+  const p=S.prog[S.active];
+  if(p.days[di].items.length>=10){ alert('Максимум 10 упражнений на день — тренировка перегружена.'); return; }
+  p.days[di].items.push({eid:eid, sets:'3×10'}); save(); render();
+}
+function tabRep(ci){
+  const wl=S.wlog[ci]||[];
+  let h='<div class="card"><h2>Отчёты: '+esc(S.clients[ci].name)+'</h2>';
+  if(wl.length>1){
+    const ws=wl.map(x=>x.w), mn=Math.min(...ws)-2, mx=Math.max(...ws)+2;
+    let pts=wl.map((x,i)=>(i/(wl.length-1)*260+10)+','+(120-((x.w-mn)/(mx-mn))*100)).join(' ');
+    h+='<h3>Вес</h3><svg class="chart" viewBox="0 0 280 140"><polyline fill="none" stroke="#2f6fed" stroke-width="2" points="'+pts+'"/>'
+      +wl.map((x,i)=>'<circle cx="'+(i/(wl.length-1)*260+10)+'" cy="'+(120-((x.w-mn)/(mx-mn))*100)+'" r="3" fill="#2f6fed"/>').join('')+'</svg>'
+      +'<div class="mut">от '+ws[0]+' до '+ws[ws.length-1]+' кг</div>';
+  } else h+='<div class="mut">Записей веса пока мало — график появится, когда клиент заполнит вес хотя бы дважды.</div>';
+  const hist=S.hist[ci]||[];
+  h+='<h3 style="margin-top:14px">Активность</h3><div class="mut">Выполнено дней с активностью: '+hist.length+'</div>';
+  const cis=S.ci[ci]||[];
+  h+='<h3 style="margin-top:14px">Чек-ины клиента</h3><ul class="feed">';
+  if(cis.length===0) h+='<li class="mut">Пока пусто</li>';
+  cis.slice(-5).reverse().forEach(x=>{ h+='<li><b>'+esc(x.d)+'</b> — '+esc(x.feel)+(x.note?', «'+esc(x.note)+'»':'')+'</li>'; });
+  h+='</ul>';
+  const vs=S.vid[ci]||[];
+  h+='<h3 style="margin-top:14px">Видео техники</h3>';
+  if(vs.length===0) h+='<div class="mut">Видео пока не загружены</div>';
+  vs.forEach((v,vi)=>{
+    h+='<div class="row" style="margin:8px 0"><div class="frame" id="fr'+vi+'" onclick="addMark('+vi+',event)">кадр видео: '+esc(v.name)
+      +v.marks.map(mk=>'<span class="cnum" style="left:'+mk.x+'%;top:'+mk.y+'%">'+mk.n+'</span>').join('')
+      +'</div><div><ul class="feed">'+v.marks.map(mk=>'<li><b>'+mk.n+'.</b> '+esc(mk.txt)+'</li>').join('')+'</ul></div></div>';
+  });
+  return h+'</div>';
+}
+function addMark(vi,ev){
+  const txt=prompt('Замечание по технике:'); if(!txt) return;
+  const fr=ev.currentTarget.getBoundingClientRect();
+  const x=Math.round((ev.clientX-fr.left)/fr.width*100), y=Math.round((ev.clientY-fr.top)/fr.height*100);
+  const v=S.vid[S.active][vi]; const n=v.marks.length+1;
+  v.marks.push({x:x,y:y,n:n,txt:txt}); save(); render();
+}
+function tabBill(ci){
+  let h='<div class="card"><h2>Счета</h2><div class="row"><input id="biAmt" type="number" placeholder="Сумма, ₽"><input id="biCmt" placeholder="Комментарий (например: абонемент на месяц)"><button onclick="mkBill()">Выставить счёт</button></div><ul class="feed" style="margin-top:10px">';
+  const bills=S.invoices.filter(b=>b.ci===ci);
+  if(bills.length===0) h+='<li class="mut">Счетов нет</li>';
+  bills.forEach(b=>{ h+='<li><b>'+b.amt+' ₽</b> — '+esc(b.cmt)+' · '+(b.paid?'<span style="color:var(--ok)">оплачен</span>':'ожидает оплаты')+'</li>'; });
+  return h+'</ul></div>';
+}
+function mkBill(){
+  const a=+document.getElementById('biAmt').value, c=document.getElementById('biCmt').value;
+  if(!a){ alert('Укажите сумму'); return; }
+  S.invoices.push({ci:S.active, amt:a, cmt:c, paid:false}); save(); render();
+}
+
+/* ================= РЕНДЕР: КЛИЕНТ ================= */
+let ci0=0; // активный клиент в клиентском виде (демо)
+function renderClient(){
+  const ci=ci0;
+  const cl=S.clients[ci]; const p=S.prog[ci];
+  const wd=(new Date().getDay()+6)%7; const day=p&&p.days?p.days[wd]:null;
+  let h='<div class="card"><h2>'+esc(cl.name)+' — план на сегодня ('+DAYS[wd]+')</h2>';
+  h+=condBadges(ci,false);
+  if(!day){ h+='<div class="mut" style="margin-top:10px">Программа ещё не назначена.</div></div>'; h+=clientExtras(ci); return h; }
+  if(day.type==='rest'){
+    h+='<div class="okbox" style="margin-top:10px">Сегодня день отдыха. Рекомендация: '+esc(day.rec)+'</div>'
+      +'<div class="row" style="margin-top:8px"><button class="sec" onclick="doneRest()">Я выполнил прогулку ✓</button></div>';
+  } else {
+    const done=S.done[ci]&&S.done[ci][wd]?S.done[ci][wd]:{};
+    const nd=day.items.filter((_,i)=>done[i]).length;
+    h+='<div class="okbox" style="margin-top:10px">Выполнено '+nd+' из '+day.items.length+'</div>';
+    day.items.forEach((it,i)=>{
+      const ex=EX.find(e=>e.id===it.eid);
+      h+='<div class="item"><div><label><input type="checkbox" '+(done[i]?'checked':'')+' onchange="toggleDone('+wd+','+i+')"> '+esc(ex.n)+'</label>'
+        +'<div class="mut">'+esc(T[ex.t])+' · '+(it.mins?it.mins+' мин':esc(it.sets))+(ex.eq?' · инвентарь: '+esc(ex.eq):'')+'</div>'
+        +'<div class="mut">'+esc(ex.c)+'</div></div>'
+        +(ex.t==='cardio'?'':'<button class="mini sec" onclick="startTimer(60,\'tm'+i+'\')">Отдых</button><span id="tm'+i+'" class="big mut">—</span>')
+        +'</div>';
+    });
+    h+='<h3 style="margin-top:12px">Как самочувствие?</h3><div class="row">'
+      +'<select id="ciFeel"><option>Отлично</option><option>Нормально</option><option>Устал(а)</option><option>Что-то болит</option></select>'
+      +'<input id="ciNote" placeholder="Комментарий (необязательно)"><button onclick="sendCheckin()">Отправить тренеру</button></div>';
+    h+='<h3 style="margin-top:12px">Видео техники</h3><div class="row"><input type="file" id="vidIn" onchange="upVideo(this)"></div>';
+  }
+  h+='</div>';
+  h+=clientExtras(ci);
+  return h;
+}
+function clientExtras(ci){
+  let h='<div class="card"><h3>Мой вес</h3><div class="row"><input id="wIn" type="number" step="0.1" placeholder="кг"><button onclick="logWeight()">Записать</button></div>'
+    +( (S.wlog[ci]||[]).length?'<div class="mut" style="margin-top:6px">Последняя запись: '+S.wlog[ci][S.wlog[ci].length-1].w+' кг</div>':'')+'</div>';
+  const bills=S.invoices.filter(b=>b.ci===ci&&!b.paid);
+  if(bills.length){ h+='<div class="card"><h3>Счета к оплате</h3><ul class="feed">';
+    bills.forEach(b=>{ h+='<li><b>'+b.amt+' ₽</b> — '+esc(b.cmt)+' <button class="mini" onclick="payBill('+S.invoices.indexOf(b)+')">Оплатить</button></li>'; });
+    h+='</ul></div>'; }
+  const vs=S.vid[ci]||[];
+  if(vs.length){ h+='<div class="card"><h3>Разбор от тренера</h3>';
+    vs.forEach(v=>{ h+='<div class="frame" style="cursor:default">кадр видео: '+esc(v.name)
+      +v.marks.map(mk=>'<span class="cnum" style="cursor:default;left:'+mk.x+'%;top:'+mk.y+'%">'+mk.n+'</span>').join('')
+      +'</div><ul class="feed">'+v.marks.map(mk=>'<li><b>'+mk.n+'.</b> '+esc(mk.txt)+'</li>').join('')+'</ul>'; });
+    h+='</div>'; }
+  return h;
+}
+/* действия клиента */
+function toggleDone(wd,i){
+  S.done[ci0]=S.done[ci0]||{};
+  const dd=S.done[ci0]; dd[wd]=dd[wd]||{}; dd[wd][i]=!dd[wd][i];
+  const day=S.prog[ci0].days[wd];
+  if(day.items.every((_,k)=>dd[wd][k])){
+    const d=new Date().toLocaleDateString('ru-RU');
+    S.hist[ci0]=S.hist[ci0]||[];
+    if(!S.hist[ci0].includes(d)) S.hist[ci0].push(d);
+  }
+  save(); render();
+}
+function doneRest(){
+  const d=new Date().toLocaleDateString('ru-RU');
+  S.hist[ci0]=S.hist[ci0]||[]; if(!S.hist[ci0].includes(d)) S.hist[ci0].push(d);
+  save(); render();
+}
+function sendCheckin(){
+  const f=document.getElementById('ciFeel').value, n=document.getElementById('ciNote').value;
+  S.ci[ci0]=S.ci[ci0]||[];
+  S.ci[ci0].push({d:new Date().toLocaleDateString('ru-RU'), feel:f, note:n});
+  save(); render();
+}
+function logWeight(){
+  const w=+document.getElementById('wIn').value; if(!w) return;
+  S.wlog[ci0]=S.wlog[ci0]||[];
+  S.wlog[ci0].push({d:new Date().toLocaleDateString('ru-RU'), w:w});
+  save(); render();
+}
+function upVideo(inp){
+  if(!inp.files[0]) return;
+  S.vid[ci0]=S.vid[ci0]||[];
+  S.vid[ci0].push({name:inp.files[0].name, marks:[]});
+  save(); render();
+}
+function payBill(bi){ S.invoices[bi].paid=true; save(); render(); }
+let tmr=null;
+function startTimer(sec,spanId){
+  if(tmr) clearInterval(tmr);
+  let left=sec; const el=document.getElementById(spanId);
+  el.textContent=left+' с';
+  tmr=setInterval(()=>{ left--; if(left<=0){ clearInterval(tmr); el.textContent='Готово'; } else el.textContent=left+' с'; },1000);
+}
+
+/* ================= ЗАПУСК ================= */
+load();
+try{ render(); }catch(e){
+  document.getElementById('app').innerHTML='<div class="err"><b>Ошибка запуска:</b> '+esc(e.message)
+    +'<div style="margin-top:10px"><button onclick="resetAll()">Сбросить демо-данные</button></div></div>';
+}
+</script>
+</body>
+</html>
