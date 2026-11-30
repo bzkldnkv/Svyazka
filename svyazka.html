@@ -2,733 +2,875 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Связка — платформа тренера и клиента</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='8' fill='none' stroke='%232f6fed' stroke-width='3'/%3E%3Ccircle cx='20' cy='16' r='8' fill='none' stroke='%232e9e5b' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Связка PRO — Платформа тренера</title>
 <style>
-  :root{--bg:#f4f6f8;--card:#fff;--ink:#1c2733;--mut:#68788a;--acc:#2f6fed;--ok:#2e9e5b;--bad:#d64545;--warn:#e8a13c;}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:#141d2b;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-  .logo{display:flex;align-items:center;gap:10px}
-  .logo svg{width:34px;height:34px}
-  .logo b{font-size:18px}
-  .logo span{color:#9fb0c3;font-size:13px;margin-left:6px}
-  header button{margin-left:6px}
-  main{max-width:980px;margin:20px auto;padding:0 14px}
-  .card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,40,70,.08)}
-  h2{font-size:18px;margin-bottom:10px}
-  h3{font-size:15px;margin:10px 0 6px}
-  button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
-  button.sec{background:#e6ecf4;color:var(--ink)}
-  button.mini{padding:4px 8px;font-size:12px}
-  button.dan{background:var(--bad)}
-  input,select{border:1px solid #d4dde7;border-radius:8px;padding:8px;font-size:14px;font-family:inherit;background:#fff}
-  input[type=number]{width:70px}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-  .day{background:#fff;border:1px solid #dfe6ee;border-radius:10px;padding:10px}
-  .day.rest{background:#f2f7f2;border-color:#cfe4cf}
-  .day h4{font-size:14px;margin-bottom:6px}
-  .item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed #e8eef4;font-size:13px}
-  .item:last-child{border-bottom:0}
-  .badge{display:inline-flex;align-items:center;gap:6px;background:#e4f3e9;color:#1c6b3c;border-radius:20px;padding:4px 10px;font-size:12px;margin:2px}
-  .badge.x{cursor:pointer}
-  .badge.b{background:#fdeaea;color:#a12f2f}
-  .badge.info{background:#e7effc;color:#274d92}
-  .mut{color:var(--mut);font-size:13px}
-  .tabbar{display:flex;gap:6px;margin-bottom:12px}
-  .tab{padding:8px 14px;border-radius:8px 8px 0 0;background:#e6ecf4;cursor:pointer;font-size:14px}
-  .tab.on{background:var(--acc);color:#fff}
-  .cnum{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);cursor:pointer}
-  .frame{position:relative;width:280px;height:160px;background:linear-gradient(135deg,#3a4b60,#5c7188);border-radius:8px;color:#cfe0f2;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:crosshair}
-  .big{font-size:22px;font-weight:700}
-  .chart{width:100%;height:140px}
-  ul.feed{list-style:none}
-  ul.feed li{padding:6px 0;border-bottom:1px dashed #e8eef4;font-size:13px}
-  .err{background:#fdeaea;border:1px solid #f0b3b3;color:#7a1f1f;border-radius:10px;padding:16px;margin-top:20px}
-  .srch{background:#f4f7fc;border:1px solid #d4e2f5;border-radius:10px;padding:10px;margin-top:8px}
-  .srch input{width:100%}
-  .srList{margin-top:8px;max-height:220px;overflow:auto}
-  .srList .sg{font-size:11px;color:var(--mut);text-transform:uppercase;margin:6px 0 2px}
-  .srList .sx{padding:5px 6px;border-radius:6px;cursor:pointer;font-size:13px}
-  .srList .sx:hover{background:#e4ecfa}
-  .srList .sx.blocked{color:var(--bad);text-decoration:line-through;cursor:not-allowed;background:#fdf3f3}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1c1c28;--bg4:#252533;--tx:#fff;--tx2:#8b8b9a;--line:#2a2a3a;--acc:#00FFAA;--acc2:#00B4DB;--bad:#ff4d6d;--warn:#ffb800;--info:#4f9eff;--rad:18px;--rad-sm:10px;--sh:0 10px 40px rgba(0,0,0,.6);--sh-sm:0 4px 12px rgba(0,0,0,.3);--sidebar-w:280px}
+body.light{--bg:#f8f9fb;--bg2:#fff;--bg3:#f0f1f5;--bg4:#e4e6ec;--tx:#0a0a0f;--tx2:#6b6b7b;--line:#e0e2ea;--acc:#0891b2;--acc2:#14b8a6;--sh:0 10px 40px rgba(0,0,0,.08);--sh-sm:0 4px 12px rgba(0,0,0,.06)}
+body[data-accent="violet"]{--acc:#a855f7;--acc2:#d946ef}
+body[data-accent="orange"]{--acc:#f97316;--acc2:#fb923c}
+body[data-accent="blue"]{--acc:#3b82f6;--acc2:#06b6d4}
+body[data-accent="pink"]{--acc:#ec4899;--acc2:#f43f5e}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif}
+body{background:var(--bg);color:var(--tx);display:flex;height:100vh;overflow:hidden;font-size:14px;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}::-webkit-scrollbar-track{background:transparent}
+button{background:var(--acc);color:#000;border:none;border-radius:10px;padding:11px 20px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
+button:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,255,170,.25)}
+button:active{transform:scale(.97)}
+button.sec{background:var(--bg3);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+button.sec:hover{border-color:var(--tx2);transform:translateY(-1px);box-shadow:var(--sh-sm)}
+button.dan{background:rgba(255,77,109,.12);color:var(--bad);border:1px solid rgba(255,77,109,.25);box-shadow:none}
+button.dan:hover{background:rgba(255,77,109,.2)}
+button.icon{padding:8px;border-radius:8px;background:transparent;color:var(--tx2);border:1px solid transparent;box-shadow:none}
+button.icon:hover{background:var(--bg3);color:var(--tx);transform:none;box-shadow:none}
+button.sm{padding:7px 14px;font-size:13px}
+input,select,textarea{background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--tx);font-size:14px;outline:none;transition:.2s;width:100%;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(0,255,170,.1)}
+select{cursor:pointer;padding-right:32px}
+textarea{resize:vertical}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;background:var(--bg3);border:1px solid var(--line)}
+.badge.acc{background:rgba(0,255,170,.12);color:var(--acc);border-color:rgba(0,255,170,.3)}
+.badge.bad{background:rgba(255,77,109,.12);color:var(--bad);border-color:rgba(255,77,109,.3)}
+.badge.warn{background:rgba(255,184,0,.12);color:var(--warn);border-color:rgba(255,184,0,.3)}
+.badge.info{background:rgba(79,158,255,.12);color:var(--info);border-color:rgba(79,158,255,.3)}
+.badge .x{cursor:pointer;opacity:.7}.badge .x:hover{opacity:1}
+.mut{color:var(--tx2)}.row{display:flex;gap:12px;align-items:center}.flex-between{display:flex;justify-content:space-between;align-items:center}.wrap{flex-wrap:wrap}.gap8{gap:8px}.gap16{gap:16px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:999;opacity:0;pointer-events:none;transition:opacity .3s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+.sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--line);padding:24px;display:flex;flex-direction:column;z-index:1000;position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);transition:transform .3s cubic-bezier(0.4,0,0.2,1);overflow-y:auto}
+.sidebar.open{transform:translateX(0)}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;width:100%}
+.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--bg2);flex-shrink:0}
+.menu-btn{display:flex;align-items:center;gap:10px;background:var(--bg3);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:none}
+.menu-btn:hover{background:var(--bg4);transform:none;box-shadow:none}
+.content{flex:1;overflow-y:auto;padding:32px}
+.page{max-width:1400px;margin:0 auto}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.8px;display:flex;align-items:center;gap:10px;margin-bottom:32px;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo svg{width:28px;height:28px;color:var(--acc);flex-shrink:0}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav-item{padding:12px 16px;border-radius:10px;color:var(--tx2);font-weight:600;font-size:14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:12px}
+.nav-item:hover{background:var(--bg3);color:var(--tx)}
+.nav-item.on{background:linear-gradient(135deg,rgba(0,255,170,.15),rgba(0,180,219,.08));color:var(--acc);border-left:3px solid var(--acc)}
+.nav-item svg{width:18px;height:18px;flex-shrink:0}
+.user-card{margin-top:auto;padding:14px;background:var(--bg3);border-radius:12px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);margin-top:24px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0}
+h1{font-size:28px;font-weight:900;letter-spacing:-.8px;margin-bottom:8px}
+h2{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:16px}
+h3{font-size:16px;font-weight:700;margin-bottom:12px}
+.bento{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px}
+.b-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);padding:24px;transition:.3s;position:relative;overflow:hidden}
+.b-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;transition:.3s}
+.b-card:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--bg4)}
+.b-card:hover::before{opacity:1}
+.b-title{font-size:12px;color:var(--tx2);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.b-val{font-size:38px;font-weight:900;line-height:1;letter-spacing:-1.5px}
+.b-sub{font-size:13px;margin-top:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.grid-clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.client-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);padding:24px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.client-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,170,.05),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.client-card:hover{border-color:var(--acc);box-shadow:0 8px 30px rgba(0,255,170,.12)}
+.client-card:hover::after{opacity:1}
+.client-name{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.client-stats{display:flex;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.stat-item{display:flex;flex-direction:column;gap:4px}
+.stat-val{font-weight:800;font-size:16px}
+.stat-lbl{color:var(--tx2);font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.5px}
+.program-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.day-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.day-card:hover{border-color:var(--bg4)}
+.day-card.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 8px 30px rgba(0,255,170,.15)}
+.day-head{padding:14px 18px;background:var(--bg3);display:flex;justify-content:space-between;align-items:center;font-weight:800;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:-.2px}
+.day-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ex-row{display:flex;align-items:center;gap:10px;padding:12px;background:var(--bg);border-radius:10px;border:1px solid transparent;transition:.2s;flex-wrap:wrap}
+.ex-row:hover{border-color:var(--line);background:var(--bg3)}
+.ex-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:800}
+.ex-info{flex:1;min-width:120px}
+.ex-name{font-weight:700;font-size:13px;letter-spacing:-.2px}
+.ex-desc{font-size:11px;color:var(--tx2);margin-top:3px;font-weight:500}
+.ex-fields{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.ex-field{display:flex;flex-direction:column;gap:2px}
+.ex-field-label{font-size:9px;color:var(--tx2);font-weight:700;text-transform:uppercase;letter-spacing:.3px;text-align:center}
+.ex-input{width:54px;padding:6px 4px;text-align:center;font-weight:800;font-size:12px;background:var(--bg3);border:1px solid var(--line);border-radius:6px}
+.ex-input:focus{border-color:var(--acc)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--line);border-radius:22px;width:100%;max-width:640px;box-shadow:0 30px 80px rgba(0,0,0,.7);animation:pop .25s cubic-bezier(.3,1.5,.5,1);max-height:90vh;display:flex;flex-direction:column}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.m-head{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.m-head b{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.m-body{padding:22px 26px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;flex:1}
+.m-foot{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--line);color:var(--tx);padding:14px 22px;border-radius:12px;font-weight:600;box-shadow:var(--sh);transform:translateY(80px);opacity:0;transition:.4s cubic-bezier(.3,1.3,.5,1);z-index:3000;display:flex;align-items:center;gap:12px;font-size:14px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.toast.bad::before{background:var(--bad)}
+#login{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(800px 400px at 50% 0%,rgba(0,255,170,.08),transparent 70%)}
+.login-box{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:44px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.login-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc))}
+.login-tabs{display:flex;gap:6px;margin-bottom:26px;background:var(--bg);padding:5px;border-radius:12px}
+.login-tab{flex:1;padding:11px;text-align:center;border-radius:8px;cursor:pointer;font-weight:700;color:var(--tx2);transition:.2s;font-size:14px}
+.login-tab.on{background:var(--bg3);color:var(--tx);box-shadow:var(--sh-sm)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tab{padding:12px 20px;cursor:pointer;font-weight:700;color:var(--tx2);border-bottom:2px solid transparent;transition:.2s;font-size:14px;white-space:nowrap}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--acc);border-color:var(--acc)}
+.sticky-note{background:linear-gradient(135deg,rgba(255,184,0,.1),rgba(255,184,0,.05));border:1px solid rgba(255,184,0,.3);padding:16px 20px;border-radius:14px;color:var(--warn);font-size:14px;line-height:1.6;position:relative}
+.week-nav{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(170px,1fr));gap:12px;overflow-x:auto;padding-bottom:12px}
+.day-col{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;min-height:320px;transition:.2s}
+.day-col.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 4px 20px rgba(0,255,170,.15)}
+.day-name{font-weight:800;text-transform:uppercase;font-size:11px;color:var(--tx2);letter-spacing:1.2px}
+.day-date{font-weight:800;font-size:15px;margin-bottom:10px;letter-spacing:-.3px}
+.session-card{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:8px;cursor:pointer;transition:.2s;border-left:3px solid var(--acc)}
+.session-card:hover{background:var(--bg4);transform:translateX(2px)}
+.session-time{font-weight:800;font-size:11px;color:var(--acc);letter-spacing:.5px}
+.session-title{font-weight:700;font-size:13px;margin-top:4px;letter-spacing:-.2px}
+.session-meta{font-size:11px;color:var(--tx2);margin-top:5px;font-weight:600}
+.empty-state{text-align:center;padding:60px 20px;color:var(--tx2)}
+.empty-state svg{width:64px;height:64px;margin-bottom:16px;opacity:.4}
+.empty-state b{display:block;font-size:16px;color:var(--tx);margin-bottom:8px}
+.slider-group{display:flex;flex-direction:column;gap:8px}
+.slider-group label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--tx2)}
+.slider-group label b{color:var(--acc);font-weight:800}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:var(--bg3);border-radius:3px;outline:none;padding:0;border:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--acc);border-radius:50%;cursor:pointer;box-shadow:0 2px 8px rgba(0,255,170,.4)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acc);border-radius:50%;cursor:pointer;border:none}
+.color-swatches{display:flex;gap:8px}
+.swatch{width:36px;height:36px;border-radius:10px;cursor:pointer;transition:.2s;border:2px solid transparent}
+.swatch:hover{transform:scale(1.1)}
+.swatch.on{border-color:var(--tx);box-shadow:0 0 0 2px var(--bg2),0 0 0 4px var(--tx)}
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.goal-card{padding:14px;background:var(--bg);border:2px solid var(--line);border-radius:12px;cursor:pointer;transition:.2s;text-align:center}
+.goal-card:hover{border-color:var(--bg4)}
+.goal-card.on{border-color:var(--acc);background:rgba(0,255,170,.08);box-shadow:0 0 0 3px rgba(0,255,170,.1)}
+.goal-card b{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.goal-card span{font-size:11px;color:var(--tx2)}
+@media(max-width:860px){.week-grid{grid-template-columns:repeat(7,minmax(220px,1fr))}h1{font-size:24px}.content{padding:20px 16px}.topbar{padding:0 16px}}
 </style>
 </head>
-<body>
-<header>
-  <div class="logo">
-    <svg viewBox="0 0 32 32"><circle cx="12" cy="16" r="8" fill="none" stroke="#2f6fed" stroke-width="3"/><circle cx="20" cy="16" r="8" fill="none" stroke="#2e9e5b" stroke-width="3"/></svg>
-    <div><b>Связка</b><span>платформа тренера и клиента</span></div>
+<body data-accent="green">
+
+<div id="login">
+  <div class="login-box">
+    <div class="logo" style="justify-content:center;margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12a4 4 0 004-4h4a4 4 0 010 8h-4a4 4 0 01-4-4z"/></svg>Связка PRO</div>
+    <p class="mut" style="text-align:center;margin-bottom:32px;font-size:14px">Профессиональная платформа тренера-реабилитолога</p>
+    <div class="login-tabs">
+      <div class="login-tab on" onclick="switchLogin('t')">Тренер</div>
+      <div class="login-tab" onclick="switchLogin('c')">Клиент</div>
+    </div>
+    <div id="login-t">
+      <input type="password" id="pass" placeholder="Пароль (admin)" style="text-align:center;margin-bottom:14px;font-size:16px;padding:14px" onkeydown="if(event.key==='Enter')loginT()">
+      <button onclick="loginT()" style="width:100%;padding:14px;font-size:15px">Войти в систему</button>
+    </div>
+    <div id="login-c" style="display:none">
+      <select id="sel-client" style="margin-bottom:14px;padding:14px"></select>
+      <button onclick="loginC()" style="width:100%;padding:14px;font-size:15px">Войти как клиент</button>
+    </div>
   </div>
-  <div>
-    <button id="bT" onclick="setRole('trainer')">Тренер</button>
-    <button id="bC" onclick="setRole('client')">Клиент</button>
-    <button class="sec" onclick="resetAll()">⟳</button>
+</div>
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 12a4 4 0 004-4h4a4 4 0 010 8h-4a4 4 0 01-4-4z"/></svg>Связка PRO</div>
+  <div class="nav" id="nav"></div>
+  <div class="user-card" id="user-card"></div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="row">
+      <button class="menu-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
+      </button>
+      <h1 id="page-title" style="font-size:18px;font-weight:800;margin-left:12px;margin-bottom:0">Дашборд</h1>
+    </div>
+    <div class="row">
+      <button class="sec sm" onclick="toggleTheme()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 1010.5 10.5z"/></svg>
+      </button>
+      <button class="sec sm" style="color:var(--bad)" onclick="logout()">Выйти</button>
+    </div>
   </div>
-</header>
-<main id="app"></main>
+  <div class="content"><div class="page" id="app"></div></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
 <script>
 'use strict';
-/* ================= БИБЛИОТЕКА УПРАЖНЕНИЙ (300) ================= */
-const T = { warm:'Разминка', low:'Низ тела', up:'Верх тела', core:'Кор', cardio:'Кардио', cool:'Заминка' };
 
-/* Разминка — 35 поимённо: [название, инвентарь, теги, схема, подсказка] */
-const WARM = [
- ['Вращения головой','','','1×10','Медленно, без запрокидывания'],
- ['Вращения плечами','','','1×15','—'],
- ['Круги руками','','','1×10','Вперёд и назад'],
- ['Махи руками','','','1×10','—'],
- ['Вращения тазом','','','1×10','—'],
- ['Вращения туловищем','','','1×10','Ноги на месте'],
- ['Наклоны корпуса в стороны','','','1×10','—'],
- ['Полуприседания','','','1×10','Спина прямая'],
- ['Ходьба на месте','','','2 мин','Темп средний'],
- ['Махи ногами вперёд','','','1×10','Держитесь за опору'],
- ['Махи ногами в стороны','','','1×10','Держитесь за опору'],
- ['Вращения коленями','','','1×10','Ладони на коленях'],
- ['Вращения голеностопом','','','1×10','По 10 в каждую сторону'],
- ['Подъёмы на носки в разминке','','осевая','1×15','Легко, без веса'],
- ['Походка на носках','','','2×10 шагов','Спина вытянута'],
- ['Походка на пятках','','','2×10 шагов','—'],
- ['Кошка-корова','коврик','','1×10','Мягко для позвоночника'],
- ['Наклоны к носкам','','согб','1×8','Колени чуть согнуты'],
- ['«Доброе утро» без веса','','согб,осевая','1×10','Руки за головой'],
- ['Вращения запястьями','','','1×10','—'],
- ['«Открывание книги» лёжа','коврик','','спина-лежание','1×8','Медленно'],
- ['Скручивания стоя','','скрут','1×8','Таз на месте'],
- ['Отведение бедра стоя','','','1×12','Без раскачки'],
- ['Шаги с высоким коленом','','удар','1 мин','Можно за опору'],
- ['Лёгкие прыжки на месте','','прыжки,удар','1 мин','Мягко на носки'],
- ['Круги тазом','','','1×10','—'],
- ['Разгибание бедра стоя','','','1×12','—'],
- ['Мах рукой к стопе','','','1×10','Без рывка'],
- ['Динамичные выпады на месте','','осевая','1×6','Неглубоко'],
- ['Вращения плеч с резинкой','резинка','','1×15','Лёгкое натяжение'],
- ['Тяга резинки над головой','резинка','','1×12','—'],
- ['Наклоны вперёд со скруглением спины','коврик','','согб','1×8','Мягко, «кошка» стоя'],
- ['Диафрагмальное дыхание','','','1 мин','Живот надувается на вдохе'],
- ['Вращения шеей сидя','','','1×10','—'],
- ['Отведение плеч назад «сжимая лопатки»','','','1×15','Лопатки вместе']
-];
+/* ================= БАЗА УПРАЖНЕНИЙ ================= */
+const T = { warm:'Разминка', low:'Низ', up:'Верх', core:'Кор', cardio:'Кардио', cool:'Заминка' };
+const CAT_C = { warm:'#ffb800', low:'#00FFAA', up:'#8b5cf6', core:'#ec4899', cardio:'#ff4d6d', cool:'#14b8a6' };
 
-/* Таблицы «движение × вариация» — разворачиваются в упражнения при загрузке */
-function expand(section, bases, variants, prefix){
-  const out=[];
-  bases.forEach((b,bi)=>{
-    variants.forEach((v,vi)=>{
-      const tags=[...(b.tags||[]),...(v.tags||[])];
-      out.push({
-        id:prefix+(bi*variants.length+vi+1),
-        n:b.n+(v.sfx?' '+v.sfx:''),
-        t:section,
-        eq:(v.eq!==undefined?v.eq:(b.eq||'')),
-        tags:tags,
-        s:(v.sets||b.sets||''),
-        c:(v.cue||b.cue||'—')
-      });
-    });
-  });
-  return out;
+function getBaseEx() {
+  const W = [['Вращения головой','1×10'],['Круги руками','1×10'],['Наклоны','1×10'],['Приседания легкие','1×15'],['Ходьба на месте','2 мин'],['Кошка-корова','1×10'],['Скручивания стоя','1×10'],['Махи ногами','1×10'],['Прыжки легкие','1 мин']];
+  const B_L = [{n:'Приседания',t:'осевая'},{n:'Выпады',t:'осевая'},{n:'Становая',t:'осевая,согб'},{n:'Ягодичный мост',t:''},{n:'Зашагивания',t:'степ'},{n:'Румынская тяга',t:'осевая,согб'}];
+  const B_U = [{n:'Отжимания',t:'запястья'},{n:'Тяга в наклоне',t:'согб'},{n:'Жим над головой',t:'жимверх'},{n:'Подтягивания',t:'запястья'},{n:'Жим лежа',t:'спина-лежание'},{n:'Тяга к поясу',t:'натуживание'}];
+  const B_C = [{n:'Скручивания',t:'пресс,скрут'},{n:'Планка',t:'живОт'},{n:'Велосипед',t:'пресс,скрут'},{n:'Подъемы ног',t:'пресс'},{n:'Боковая планка',t:''}];
+  const B_Card = [{n:'Ходьба',t:''},{n:'Бег',t:'бег,удар'},{n:'Скакалка',t:'прыжки,удар'},{n:'Эллипс',t:''},{n:'Велотренажер',t:''}];
+  const B_Cool = [{n:'Растяжка бедер',t:''},{n:'Растяжка спины',t:''},{n:'Растяжка груди',t:''},{n:'Поза ребенка',t:''}];
+  const V = [{sfx:''},{sfx:'с гантелями',t:'осевая'},{sfx:'со штангой',t:'осевая,натуживание'},{sfx:'на одной ноге',t:''}];
+  let id = 0; const ex = [];
+  W.forEach(w => ex.push({ id:'w'+(++id), n:w[0], base:w[0], t:'warm', s:w[1], c:'Спина прямая', tags:[], eq:'', video:'' }));
+  function expand(sec, bases, prefix) {
+    bases.forEach(b => V.forEach(v => {
+      ex.push({ id:prefix+(++id), n:b.n+' '+v.sfx, base:b.n, t:sec, s:'3×12', c:'Выполняйте плавно', tags:[...(b.t?b.t.split(','):[]), ...(v.t?v.t.split(','):[])], eq:v.sfx.includes('гант')?'Гантели':v.sfx.includes('штанг')?'Штанга':'', video:'' });
+    }));
+  }
+  expand('low', B_L, 'l'); expand('up', B_U, 'u'); expand('core', B_C, 'c'); expand('cardio', B_Card, 'k'); expand('cool', B_Cool, 'd');
+  return ex;
 }
-/* Низ тела: 13 баз × 5 вариаций = 65 */
-const B_LOW=[
- {n:'Приседания',tags:['осевая'],sets:'3×12',cue:'Колени за носки не выходят'},
- {n:'Приседания плие',tags:['осевая'],sets:'3×12',cue:'Носки наружу'},
- {n:'Приседания на ящик',eq:'стул',sets:'3×10',cue:'Безопасный вариант приседаний'},
- {n:'Выпады',tags:['осевая'],sets:'3×10',cue:'Колено передней ноги над стопой'},
- {n:'Зашагивания',eq:'платформа',tags:['зашагивания','степ'],sets:'3×10',cue:'Высота 20–30 см'},
- {n:'Зашагивания боковые',eq:'платформа',tags:['зашагивания','степ'],sets:'3×10',cue:'—'},
- {n:'Ягодичный мост',eq:'коврик',sets:'3×15',cue:'Сжимайте ягодицы в верхней точке'},
- {n:'Становая тяга',tags:['осевая','согб'],sets:'3×10',cue:'Спина прямая'},
- {n:'Румынская тяга',tags:['осевая','согб'],sets:'3×10',cue:'Таз назад'},
- {n:'Сгибания ног',eq:'коврик',tags:['живОт'],sets:'3×12',cue:'Пятки к ягодицам'},
- {n:'Отведения ноги',sets:'3×12',cue:'Без раскачки'},
- {n:'Подъёмы на носки',tags:['осевая'],sets:'3×15',cue:'Можно у стены'},
- {n:'Махи ногой',sets:'3×12',cue:'Контролируйте движение'}
-];
-const V_LOW=[
- {},
- {sfx:'с гантелями',tags:['осевая'],eq:'гантели',sets:'3×10'},
- {sfx:'со штангой',tags:['осевая','натуживание'],eq:'штанга',sets:'4×8'},
- {sfx:'на одной ноге',sets:'3×8',cue:'Держите равновесие'},
- {sfx:'с прыжком',tags:['прыжки','удар'],sets:'3×12',cue:'Мягкое приземление'}
-];
-/* Верх тела: 13 баз × 5 вариаций = 65 */
-const B_UP=[
- {n:'Отжимания',tags:['запястья','живОт'],sets:'3×10',cue:'Корпус в линию'},
- {n:'Тяга в наклоне',tags:['согб','натуживание'],sets:'3×12',cue:'Тяните локтем назад'},
- {n:'Жим над головой',tags:['жимверх','натуживание'],sets:'3×10',cue:'Не прогибайте поясницу'},
- {n:'Разведение рук',sets:'3×12',cue:'Лёгкий вес'},
- {n:'Сгибания на бицепс',tags:['натуживание'],sets:'3×12',cue:'Дыхание не задерживайте'},
- {n:'Разгибания на трицепс',tags:['натуживание'],sets:'3×12',cue:'Локти неподвижны'},
- {n:'Подтягивания',tags:['натуживание','запястья'],sets:'3×6',cue:'Хват на ширине плеч'},
- {n:'Отведения руки',sets:'3×15',cue:'—'},
- {n:'Тяга к поясу',tags:['натуживание'],sets:'3×12',cue:'Лопатки вместе'},
- {n:'Пуловер',tags:['спина-лежание','натуживание'],sets:'3×12',cue:'—'},
- {n:'Подъёмы плеч (шраги)',tags:['осевая'],sets:'3×15',cue:'Медленно'},
- {n:'Жим лёжа',tags:['спина-лежание','натуживание'],sets:'3×10',cue:'Страховка обязательна'},
- {n:'Отжимания на брусьях',tags:['запястья','натуживание'],sets:'3×8',cue:'Плечи ниже локтей не опускайте'}
-];
-const V_UP=[
- {},
- {sfx:'с гантелями',tags:['осевая'],eq:'гантели',sets:'3×10'},
- {sfx:'с резинкой',eq:'резинка',sets:'3×15'},
- {sfx:'в тренажёре',eq:'тренажёр',sets:'3×12'},
- {sfx:'одной рукой',sets:'3×10',cue:'Поочерёдно на каждую руку'}
-];
-/* Кор: 10 баз × 4 вариации = 40 */
-const B_CORE=[
- {n:'Скручивания',eq:'коврик',tags:['пресс','скрут','спина-лежание'],sets:'3×12',cue:'Плечи от пола'},
- {n:'Планка',eq:'коврик',tags:['живОт'],sets:'3×30 с',cue:'Прямая линия тела'},
- {n:'Боковая планка',eq:'коврик',sets:'3×20 с',cue:'Таз не провисает'},
- {n:'Велосипед',eq:'коврик',tags:['пресс','скрут','спина-лежание'],sets:'3×20',cue:'Медленно'},
- {n:'Подъёмы ног',eq:'коврик',tags:['пресс','спина-лежание'],sets:'3×10',cue:'Поясница прижата к полу'},
- {n:'Мёртвый жук',eq:'коврик',tags:['пресс','спина-лежание'],sets:'3×10',cue:'—'},
- {n:'Супермен',eq:'коврик',tags:['живОт','согб'],sets:'3×12',cue:'Руки и ноги от пола'},
- {n:'Дровосек',tags:['скрут','пресс'],sets:'3×10',cue:'Поворот корпуса'},
- {n:'Вакуум',sets:'3×20 с',cue:'На выдохе втяните живот'},
- {n:'Диафрагмальное дыхание',sets:'2 мин',cue:'Подходит всем, в том числе беременным'}
-];
-const V_CORE=[
- {},
- {sfx:'с гантелью',eq:'гантели',sets:'3×10'},
- {sfx:'с резинкой',eq:'резинка',sets:'3×12'},
- {sfx:'на мяче',eq:'фитбол',sets:'3×10',cue:'Следите за равновесием'}
-];
-/* Кардио: 11 баз × 5 вариаций = 55 */
-const B_CARDIO=[
- {n:'Быстрая ходьба',cue:'Темп разговорный'},
- {n:'Ходьба в горку',eq:'дорожка',tags:['лестница'],cue:'Уклон 5–8%'},
- {n:'Бег',tags:['бег','удар','инткардио'],cue:'Только без ограничений'},
- {n:'Бег на месте',tags:['бег','удар'],cue:'Мягко на носки'},
- {n:'Джампинг-джеки',tags:['прыжки','удар'],cue:'—'},
- {n:'Скакалка',eq:'скакалка',tags:['прыжки','удар','осевая'],cue:'—'},
- {n:'Велотренажёр',eq:'велотренажёр',cue:'Сопротивление среднее'},
- {n:'Гребной тренажёр',eq:'гребля',tags:['согб'],cue:'Спина прямая'},
- {n:'Эллипсоид',eq:'эллипс',cue:'Мягко для суставов'},
- {n:'Марш с высоким коленом',tags:['удар'],cue:'Можно держась за опору'},
- {n:'Степ-аэробика',eq:'платформа',tags:['степ','зашагивания','удар'],cue:'—'}
-];
-const V_CARDIO=[
- {},
- {sfx:'интервалы',tags:['интервалы','инткардио'],sets:'30 с быстро / 60 с спокойно'},
- {sfx:'лёгкий темп',sets:'непрерывно'},
- {sfx:'высокий темп',tags:['инткардио']},
- {sfx:'на время',sets:'раундами по 3 мин'}
-];
-/* Заминка: 10 баз × 4 вариации = 40 */
-const B_COOL=[
- {n:'Растяжка бёдер',eq:'коврик',sets:'1×30 с',cue:'Без боли'},
- {n:'Растяжка спины',eq:'коврик',sets:'1×30 с',cue:'Плавно'},
- {n:'Растяжка груди',sets:'1×30 с'},
- {n:'Растяжка плеч',sets:'1×30 с'},
- {n:'Растяжка икр',eq:'стена',sets:'1×30 с'},
- {n:'Растяжка задней поверхности бедра',eq:'коврик',sets:'1×30 с',cue:'Колени прямые, без рывков'},
- {n:'Растяжка приводящих',eq:'коврик',sets:'1×30 с'},
- {n:'Растяжка ягодиц',eq:'коврик',sets:'1×30 с'},
- {n:'Скрутка лёжа',eq:'коврик',tags:['спина-лежание'],sets:'1×30 с'},
- {n:'Поза ребёнка',eq:'коврик',sets:'1 мин'}
-];
-const V_COOL=[
- {},
- {sfx:'сидя'},
- {sfx:'стоя'},
- {sfx:'с роликом (МФР)',eq:'МФР-ролик',sets:'1–2 мин',cue:'Медленно перекатывайтесь'}
-];
-/* Сборка библиотеки: 35 + 65 + 65 + 40 + 55 + 40 = 300 */
-const EX = [
-  ...WARM.map((w,i)=>({id:'w'+(i+1), n:w[0], t:'warm', eq:w[1], tags:w[2]?w[2].split(','):[], s:w[3], c:w[4]})),
-  ...expand('low', B_LOW, V_LOW, 'l'),
-  ...expand('up', B_UP, V_UP, 'u'),
-  ...expand('core', B_CORE, V_CORE, 'c'),
-  ...expand('cardio', B_CARDIO, V_CARDIO, 'k'),
-  ...expand('cool', B_COOL, V_COOL, 'd')
-];
-const EX_BY_ID = {}; EX.forEach(e=>{ EX_BY_ID[e.id]=e; });
+const DEF_EX = getBaseEx();
 
-/* ================= ОГРАНИЧЕНИЯ СО СТАДИЯМИ ================= */
-const CONDS = [
- {id:'gonart', n:'Гонартроз (артроз коленей)', pl:'Стадия', opts:['1 ст.','2 ст.','3 ст.','4 ст.'],
-  rules:{'1 ст.':{tags:['прыжки','бег','глубприсед']},'2 ст.':{tags:['прыжки','бег','глубприсед','лестница']},
-         '3 ст.':{tags:['прыжки','бег','глубприсед','лестница','зашагивания','степ']},
-         '4 ст.':{tags:['прыжки','бег','глубприсед','лестница','зашагивания','степ','инткардио'],light:true}}},
- {id:'gipert', n:'Гипертония', pl:'Степень', opts:['1 ст.','2 ст.','3 ст.'],
-  rules:{'1 ст.':{tags:['натуживание']},'2 ст.':{tags:['натуживание','прыжки']},
-         '3 ст.':{tags:['натуживание','прыжки','интервалы','инткардио','бег'],light:true}}},
- {id:'gryzhP', n:'Грыжа/протрузия поясницы', pl:'Фаза', opts:['Обострение','Ремиссия'],
-  rules:{'Обострение':{tags:['согб','скрут','осевая','натуживание'],walkOnly:true},
-         'Ремиссия':{tags:['согб','скрут']}}},
- {id:'shoulder', n:'Импинджмент плеча', pl:'Стадия', opts:['Начальная','Выраженная'],
-  rules:{'Начальная':{tags:['жимверх']},'Выраженная':{tags:['жимверх','натуживание']}}},
- {id:'tunnel', n:'Туннельный синдром запястья', pl:'Степень', opts:['Лёгкая','Выраженная'],
-  rules:{'Лёгкая':{tags:['запястья']},'Выраженная':{tags:['запястья'],light:true}}},
- {id:'preg', n:'Беременность', pl:'Триместр', opts:['1-й триместр (1–13 нед)','2-й триместр (14–27 нед)','3-й триместр (28+ нед)'],
-  rules:{'1-й триместр (1–13 нед)':{tags:['живОт'],light:true,cs:.8},
-         '2-й триместр (14–27 нед)':{tags:['живОт','пресс'],light:true,cs:.7},
-         '3-й триместр (28+ нед)':{tags:['живОт','пресс','спина-лежание'],light:true,cs:.6}}},
- {id:'diast', n:'Диастаз прямых мышц живота', pl:'Расхождение', opts:['до 2 см','2–3 см','больше 3 см'],
-  rules:{'до 2 см':{tags:['пресс']},'2–3 см':{tags:['пресс','скрут']},
-         'больше 3 см':{tags:['пресс','скрут','живОт'],light:true}}},
- {id:'diab', n:'Диабет', pl:'Компенсация', opts:['Компенсирован','Декомпенсирован'],
-  rules:{'Компенсирован':{tags:[]},'Декомпенсирован':{tags:[],light:true}}},
- {id:'astma', n:'Астма', pl:'Степень', opts:['Лёгкая','Средней тяжести','Тяжёлая'],
-  rules:{'Лёгкая':{tags:[]},'Средней тяжести':{tags:['интервалы']},
-         'Тяжёлая':{tags:['интервалы','инткардио','бег'],light:true}}},
- {id:'ow', n:'Значительный лишний вес', pl:'Степень', opts:['I ст.','II ст.','III ст.'],
-  rules:{'I ст.':{tags:['бег']},'II ст.':{tags:['бег','прыжки']},
-         'III ст.':{tags:['бег','прыжки','степ','зашагивания'],light:true}}},
- {id:'varik', n:'Варикоз', pl:'Стадия', opts:['Начальная','Выраженная'],
-  rules:{'Начальная':{tags:['прыжки']},'Выраженная':{tags:['прыжки','бег']}}},
- {id:'osteo', n:'Остеопороз', pl:'Стадия', opts:['Начальная','Выраженная'],
-  rules:{'Начальная':{tags:['скрут','согб']},'Выраженная':{tags:['скрут','согб','осевая'],light:true}}},
- {id:'kneeOp', n:'Восстановление после операции на колене', pl:'Этап', opts:['0–6 нед','6–12 нед','3+ мес'],
-  rules:{'0–6 нед':{tags:['прыжки','бег','глубприсед','лестница','зашагивания','степ'],walkOnly:true},
-         '6–12 нед':{tags:['прыжки','бег','глубприсед']},
-         '3+ мес':{tags:['прыжки','бег']}}},
- {id:'gryzhB', n:'Грыжа брюшной стенки', pl:'Стадия', opts:['Небольшая','Значительная'],
-  rules:{'Небольшая':{tags:['натуживание','пресс']},'Значительная':{tags:['натуживание','пресс','живОт'],light:true}}},
- {id:'miopia', n:'Миопия высокой степени', pl:'Коррекция', opts:['До −6','Свыше −6'],
-  rules:{'До −6':{tags:[]},'Свыше −6':{tags:['натуживание']}}},
- {id:'foot', n:'Проблемы со стопами (плоскостопие, фасциит)', pl:'Стадия', opts:['Начальная','Выраженная'],
-  rules:{'Начальная':{tags:['бег']},'Выраженная':{tags:['бег','прыжки'],light:true}}},
- {id:'back', n:'Боль в пояснице (без диагноза)', pl:'Характер', opts:['Эпизодическая','Постоянная'],
-  rules:{'Эпизодическая':{tags:['согб','скрут']},'Постоянная':{tags:['согб','скрут','осевая'],light:true}}},
- {id:'detren', n:'Детренированность (долгий перерыв)', pl:'Перерыв', opts:['1–3 мес','3–12 мес','12+ мес'],
-  rules:{'1–3 мес':{tags:[],light:true,cs:.8},'3–12 мес':{tags:[],light:true,cs:.6},'12+ мес':{tags:[],light:true,cs:.5}}}
+/* ================= 100 СОСТОЯНИЙ ================= */
+const COND_RAW = [
+  ['gonart','Гонартроз','Ортопедия',['1 ст.','2 ст.','3 ст.','4 ст.'],['прыжки,бег','прыжки,бег,лестница','прыжки,бег,лестница,осевая','прыжки,бег,лестница,осевая,степ|light']],
+  ['coxart','Коксартроз','Ортопедия',['1 ст.','2 ст.','3 ст.','4 ст.'],['прыжки,бег','прыжки,бег,лестница','прыжки,бег,лестница,осевая','прыжки,бег,лестница,осевая,степ,зашагивания|light']],
+  ['shldr_art','Артроз плеча','Ортопедия',['1 ст.','2 ст.','3 ст.'],['жимверх','жимверх,натуживание','жимверх,натуживание|light']],
+  ['ankle_art','Артроз голеностопа','Ортопедия',['1 ст.','2 ст.','3 ст.'],['бег','бег,прыжки','бег,прыжки,удар|light']],
+  ['wrist_art','Артроз лучезапястного','Ортопедия',['1 ст.','2 ст.'],['запястья','запястья|light']],
+  ['osteo_ch','Остеохондроз шейного','Ортопедия',['1 ст.','2 ст.','3 ст.'],['жимверх','жимверх','жимверх,натуживание|light']],
+  ['osteo_th','Остеохондроз грудного','Ортопедия',['1 ст.','2 ст.','3 ст.'],['скрут','скрут,согб','скрут,согб,осевая|light']],
+  ['osteo_l','Остеохондроз поясничного','Ортопедия',['1 ст.','2 ст.','3 ст.'],['согб','согб,скрут','согб,скрут,осевая|light']],
+  ['hernia_l','Грыжа поясницы','Ортопедия',['Обострение','Ремиссия'],['согб,скрут,осевая,натуживание|walkonly','согб,скрут']],
+  ['protr','Протрузия дисков','Ортопедия',['1 ст.','2 ст.'],['согб','согб,скрут|light']],
+  ['scolioz','Сколиоз','Ортопедия',['1 ст.','2 ст.','3 ст.','4 ст.'],['','осевая','осевая,скрут','осевая,скрут,натуживание|light']],
+  ['kifoz','Кифоз','Ортопедия',['1 ст.','2 ст.'],['скрут','скрут,осевая|light']],
+  ['lordoz','Лордоз','Ортопедия',['1 ст.','2 ст.'],['согб','согб|light']],
+  ['radikul','Радикулит','Ортопедия',['Обострение','Ремиссия'],['согб,скрут,осевая|walkonly','согб']],
+  ['ishi','Ишиас','Ортопедия',['Обострение','Ремиссия'],['согб,скрут,осевая|walkonly','согб,скрут']],
+  ['flat','Плоскостопие','Ортопедия',['1 ст.','2 ст.'],['бег','бег,прыжки|light']],
+  ['spur','Пяточная шпора','Ортопедия',['1 ст.','2 ст.'],['прыжки','прыжки,бег|light']],
+  ['ra','Ревматоидный артрит','Ортопедия',['Обострение','Ремиссия'],['натуживание,осевая|walkonly','натуживание']],
+  ['gout','Подагра','Ортопедия',['Обострение','Ремиссия'],['прыжки,натуживание,удар','прыжки,удар']],
+  ['osteopor','Остеопороз','Ортопедия',['1 ст.','2 ст.'],['скрут,согб','скрут,согб,осевая,натуживание|light']],
+  ['spondy','Спондилолистез','Ортопедия',['1 ст.','2 ст.'],['осевая,согб','осевая,согб,скрут|light']],
+  ['tunnel','Туннельный синдром','Ортопедия',['1 ст.','2 ст.'],['запястья','запястья|light']],
+  ['epicond','Эпикондилит локтя','Ортопедия',['1 ст.','2 ст.'],['запястья,жимверх','запястья,жимверх,натуживание|light']],
+  ['periartr','Периартрит плеча','Ортопедия',['1 ст.','2 ст.'],['жимверх','жимверх,натуживание|light']],
+  ['tendin','Тендинит','Ортопедия',['1 ст.','2 ст.'],['прыжки','прыжки|light']],
+  ['giperton','Гипертония','Кардио',['1 ст.','2 ст.','3 ст.'],['натуживание','натуживание,прыжки','натуживание,прыжки,интервалы,инткардио,бег|light']],
+  ['gipoton','Гипотония','Кардио',['1 ст.','2 ст.'],['','|light']],
+  ['ibs','ИБС','Кардио',['1 ст.','2 ст.'],['интервалы','интервалы,инткардио,бег|light']],
+  ['aritm','Аритмия','Кардио',['1 ст.','2 ст.'],['инткардио','инткардио,интервалы|light']],
+  ['tahik','Тахикардия','Кардио',['1 ст.','2 ст.'],['инткардио','инткардио,интервалы,бег|light']],
+  ['brahik','Брадикардия','Кардио',['1 ст.','2 ст.'],['|light','|light']],
+  ['varikoz','Варикоз','Кардио',['1 ст.','2 ст.','3 ст.'],['прыжки','прыжки,бег','прыжки,бег,инткардио|light']],
+  ['tromboz','Тромбоз','Кардио',['1 ст.','2 ст.'],['прыжки,бег','прыжки,бег,осевая|light']],
+  ['infarkt','Инфаркт (реаб.)','Кардио',['0–6 мес','6–12 мес','1+ год'],['|walkonly','|light','|light']],
+  ['insult','Инсульт (реаб.)','Кардио',['0–6 мес','6–12 мес','1+ год'],['|walkonly','|light','|light']],
+  ['atero','Атеросклероз','Кардио',['1 ст.','2 ст.'],['инткардио','инткардио,бег|light']],
+  ['vsd','ВСД','Кардио',['1 ст.','2 ст.'],['|light','|light']],
+  ['astma','Астма','Дыхание',['Лёгкая','Средняя','Тяжёлая'],['','интервалы','интервалы,инткардио,бег|light']],
+  ['bronh','Хронический бронхит','Дыхание',['1 ст.','2 ст.'],['','интервалы|light']],
+  ['hobl','ХОБЛ','Дыхание',['1 ст.','2 ст.'],['интервалы','интервалы,инткардио|light']],
+  ['pnevmon','Пневмония (реаб.)','Дыхание',['0–2 мес','2–6 мес'],['|walkonly','|light']],
+  ['apnoe','Апноэ сна','Дыхание',['1 ст.','2 ст.'],['|light','|light']],
+  ['diab1','Диабет 1 типа','Эндокрин',['Компенсирован','Декомпенсирован'],['','|light']],
+  ['diab2','Диабет 2 типа','Эндокрин',['Компенсирован','Декомпенсирован'],['','|light']],
+  ['gipotir','Гипотиреоз','Эндокрин',['1 ст.','2 ст.'],['|light','|light']],
+  ['gipertir','Гипертиреоз','Эндокрин',['1 ст.','2 ст.'],['инткардио','инткардио,интервалы|light']],
+  ['ojir','Ожирение','Эндокрин',['1 ст.','2 ст.','3 ст.'],['бег','бег,прыжки','бег,прыжки,степ,зашагивания|light']],
+  ['metab','Метаболический синдром','Эндокрин',['1 ст.','2 ст.'],['|light','|light']],
+  ['preg','Беременность','Женское',['1 трим.','2 трим.','3 трим.'],['живОт|light','живОт,пресс|light','живОт,пресс,спина-лежание|light']],
+  ['postp','Послеродовой период','Женское',['0–6 нед','6–12 нед','3+ мес'],['живОт,пресс|light','живОт,пресс|light','пресс|light']],
+  ['diast','Диастаз','Женское',['до 2 см','2–3 см','> 3 см'],['пресс','пресс,скрут','пресс,скрут,живОт|light']],
+  ['klimaks','Климакс','Женское',['1 ст.','2 ст.'],['|light','|light']],
+  ['pms','ПМС','Женское',['1 ст.','2 ст.'],['|light','|light']],
+  ['endometr','Эндометриоз','Женское',['1 ст.','2 ст.'],['|light','пресс,живОт|light']],
+  ['mioma','Миома матки','Женское',['1 ст.','2 ст.'],['|light','пресс,живОт|light']],
+  ['migren','Мигрень','Неврология',['Эпизодическая','Хроническая'],['|light','|light']],
+  ['epilep','Эпилепсия','Неврология',['Компенсир.','Некомпенсир.'],['|light','инткардио,интервалы|walkonly']],
+  ['nevralg','Невралгия','Неврология',['1 ст.','2 ст.'],['|light','|light']],
+  ['polineyr','Полинейропатия','Неврология',['1 ст.','2 ст.'],['|light','|light']],
+  ['carpal','Синдром запястного канала','Неврология',['1 ст.','2 ст.'],['запястья','запястья|light']],
+  ['vestib','Вестибулярные расстройства','Неврология',['1 ст.','2 ст.'],['|light','|walkonly']],
+  ['parkinson','Паркинсон','Неврология',['1 ст.','2 ст.'],['|light','|walkonly']],
+  ['skleroz','Рассеянный склероз','Неврология',['Ремиссия','Обострение'],['|light','|walkonly']],
+  ['gastrit','Гастрит','ЖКТ',['1 ст.','2 ст.'],['|light','|light']],
+  ['ulcer','Язва желудка','ЖКТ',['1 ст.','2 ст.'],['натуживание','натуживание|light']],
+  ['gerb','ГЭРБ (рефлюкс)','ЖКТ',['1 ст.','2 ст.'],['натуживание','натуживание|light']],
+  ['gryzh_b','Грыжа брюшной стенки','ЖКТ',['Небольшая','Значительная'],['натуживание,пресс','натуживание,пресс,живОт|light']],
+  ['holecist','Холецистит','ЖКТ',['1 ст.','2 ст.'],['|light','|light']],
+  ['pankreat','Панкреатит','ЖКТ',['1 ст.','2 ст.'],['|light','|light']],
+  ['miop','Миопия','Зрение',['до −3','−3 до −6','> −6'],['|light','|light','натуживание|light']],
+  ['gipermetr','Гиперметропия','Зрение',['1 ст.','2 ст.'],['|light','|light']],
+  ['glaukoma','Глаукома','Зрение',['1 ст.','2 ст.'],['|light','|walkonly']],
+  ['otsloyka','Отслойка сетчатки','Зрение',['Реабилитация'],['|walkonly']],
+  ['anemiya','Анемия','Прочее',['1 ст.','2 ст.'],['инткардио','инткардио,интервалы|light']],
+  ['hbp','ХБП','Прочее',['1 ст.','2 ст.','3 ст.'],['|light','|light','|walkonly']],
+  ['mkb','Мочекаменная болезнь','Прочее',['1 ст.','2 ст.'],['прыжки','прыжки|light']],
+  ['pielo','Пиелонефрит','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['cistit','Цистит','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['onko_rem','Онкология (ремиссия)','Прочее',['0–6 мес','6–12 мес','1+ год'],['|walkonly','|light','|light']],
+  ['postop','Постоперационный','Прочее',['0–2 нед','2–6 нед','6+ нед'],['|walkonly','|light','|light']],
+  ['hemor','Геморрой','Прочее',['1 ст.','2 ст.'],['натуживание','натуживание|light']],
+  ['prostatit','Простатит','Прочее',['1 ст.','2 ст.'],['прыжки','прыжки|light']],
+  ['detren','Детренированность','Прочее',['1–3 мес','3–12 мес','12+ мес'],['|light','|light','|light']],
+  ['shu','Синдром хр. усталости','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['insomniya','Бессонница','Прочее',['1 ст.','2 ст.'],['|light','инткардио|light']],
+  ['trevoj','Тревожность','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['depress','Депрессия','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['panatak','Панические атаки','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['gipergidr','Гипергидроз','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['psoriaz','Псориаз','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['ekzema','Экзема','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['allergiya','Аллергия','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['autoimm','Аутоиммунные','Прочее',['Ремиссия','Обострение'],['|light','|walkonly']],
+  ['limfostaz','Лимфостаз','Прочее',['1 ст.','2 ст.'],['прыжки','прыжки,бег|light']],
+  ['hrbol','Хроническая боль','Прочее',['1 ст.','2 ст.','3 ст.'],['|light','|light','|walkonly']],
+  ['rak_mzh','Рак МЖ (реаб.)','Прочее',['0–6 мес','6–12 мес','1+ год'],['|walkonly','|light','|light']],
+  ['gest_diab','Гестационный диабет','Прочее',['1 трим.','2–3 трим.'],['|light','|light']],
+  ['pcos','Поликистоз яичников','Прочее',['1 ст.','2 ст.'],['|light','|light']],
+  ['gest_gipotir','Гипотиреоз при бер.','Прочее',['1 трим.','2–3 трим.'],['|light','|light']],
+  ['miasten','Миастения','Прочее',['1 ст.','2 ст.'],['|light','|walkonly']]
 ];
-const GOALS = ['Похудение','Выносливость','Масса','Здоровье спины','Общая форма'];
-const GEN = {
- 'Похудение':     {low:2, up:2, core:1, cardio:18, restCardio:30},
- 'Выносливость':  {low:1, up:2, core:1, cardio:25, restCardio:40},
- 'Масса':         {low:3, up:3, core:1, cardio:10, restCardio:20, massCardioEvery2:true},
- 'Здоровье спины':{low:1, up:1, core:2, cardio:15, restCardio:30},
- 'Общая форма':   {low:2, up:2, core:1, cardio:15, restCardio:30}
+const CONDS = COND_RAW.map(([id,n,cat,opts,rules]) => ({
+  id, n, cat, opts,
+  rules: Object.fromEntries(opts.map((o,i) => {
+    const r = rules[i] || '';
+    const [tagStr, ...flags] = r.split('|');
+    return [o, { tags: tagStr ? tagStr.split(',').filter(Boolean) : [], light: flags.includes('light'), walkOnly: flags.includes('walkonly') }];
+  }))
+}));
+
+/* ================= 18 ЦЕЛЕЙ ================= */
+const GOALS = {
+  'Похудение':         { desc:'Жиросжигание',         low:2, up:2, core:1, cardio:1, sets:3, reps:15, pct:0,   rest:45,  cardioType:'ходьба' },
+  'Жиросжигание HIIT': { desc:'Высокая интенсивность', low:1, up:1, core:1, cardio:2, sets:3, reps:20, pct:0,   rest:30,  cardioType:'интервалы' },
+  'Набор массы':       { desc:'Гипертрофия',          low:3, up:3, core:1, cardio:0, sets:4, reps:10, pct:75,  rest:90,  cardioType:null },
+  'Гипертрофия':       { desc:'Объём мышц',           low:3, up:2, core:1, cardio:0, sets:4, reps:12, pct:70,  rest:75,  cardioType:null },
+  'Сила':              { desc:'Максимальная сила',    low:2, up:2, core:1, cardio:0, sets:5, reps:5,  pct:85,  rest:180, cardioType:null },
+  'Выносливость':      { desc:'Аэробная база',        low:1, up:1, core:1, cardio:2, sets:2, reps:20, pct:50,  rest:30,  cardioType:'длительное' },
+  'Функциональный':    { desc:'Прикладные навыки',    low:2, up:2, core:2, cardio:1, sets:3, reps:12, pct:65,  rest:60,  cardioType:'ходьба' },
+  'Реабилитация':      { desc:'Восстановление',       low:1, up:1, core:2, cardio:1, sets:2, reps:10, pct:40,  rest:60,  cardioType:'ходьба' },
+  'Посттравма':        { desc:'Возврат после травмы', low:1, up:1, core:2, cardio:1, sets:2, reps:12, pct:40,  rest:75,  cardioType:'ходьба' },
+  'Здоровье спины':    { desc:'Профилактика',         low:1, up:1, core:3, cardio:1, sets:3, reps:15, pct:50,  rest:45,  cardioType:'ходьба' },
+  'Мобильность':       { desc:'Гибкость и суставы',   low:2, up:1, core:2, cardio:0, sets:2, reps:15, pct:30,  rest:30,  cardioType:null },
+  'Антистресс':        { desc:'Снятие напряжения',    low:1, up:1, core:2, cardio:1, sets:2, reps:12, pct:40,  rest:45,  cardioType:'ходьба' },
+  'Беременность':      { desc:'Безопасный тренинг',   low:1, up:1, core:2, cardio:1, sets:2, reps:12, pct:30,  rest:60,  cardioType:'ходьба' },
+  'После родов':       { desc:'Восстановление',       low:1, up:1, core:2, cardio:1, sets:2, reps:12, pct:40,  rest:60,  cardioType:'ходьба' },
+  'Для пожилых':       { desc:'Здоровое долголетие',  low:2, up:1, core:2, cardio:1, sets:2, reps:12, pct:40,  rest:60,  cardioType:'ходьба' },
+  'Общая форма':       { desc:'Сбалансированный',     low:2, up:2, core:1, cardio:1, sets:3, reps:12, pct:60,  rest:60,  cardioType:'ходьба' },
+  'Подготовка к старту':{desc:'Соревновательный',     low:3, up:3, core:1, cardio:1, sets:4, reps:8,  pct:80,  rest:120, cardioType:'длительное' },
+  'Реабилитация колена':{desc:'Колено после травмы',  low:1, up:0, core:2, cardio:1, sets:2, reps:15, pct:0,   rest:60,  cardioType:'ходьба' }
 };
-const DAYS = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-const TRAIN_DAYS = [0,2,4];
 
 /* ================= СОСТОЯНИЕ ================= */
-function defState(){
+function defState() {
   return {
-    role:'trainer', active:-1, tab:'prog',
-    clients:[
-      {name:'Анна Петрова', conds:[{id:'gonart',opt:'2 ст.'},{id:'gipert',opt:'2 ст.'}]},
-      {name:'Игорь Смирнов', conds:[{id:'detren',opt:'3–12 мес'},{id:'ow',opt:'II ст.'}]},
-      {name:'Мария Ковалёва', conds:[{id:'preg',opt:'2-й триместр (14–27 нед)'}]}
+    auth: { role:null, ci:0 },
+    view: 'dash', tab: 'prog', activeCi: 0, theme: 'dark', accent: 'green', weekOffset: 0,
+    trainer: { name: 'Тренер', emoji: 'T' },
+    menu: { dash:true, clients:true, schedule:true, lib:true, settings:true },
+    clients: [
+      { name:'Анна Смирнова', xp:450, streak:5, lastActive:0, notes:'Беречь колени, избегать прыжков.', conds:[{id:'gonart',o:'2 ст.'}], measures:[{d:'01.11',w:62.5,waist:70},{d:'15.11',w:61.2,waist:68}] },
+      { name:'Игорь Петров', xp:120, streak:0, lastActive:4, notes:'Поясница — следить за техникой.', conds:[{id:'osteo_l',o:'2 ст.'}], measures:[{d:'01.11',w:88,waist:95}] }
     ],
-    prog:{}, invoices:[], done:{}, hist:{}, wlog:{}, ci:{}, vid:{}
+    prog: {}, exlib: null, schedule: []
   };
 }
-let S;
-function load(){
-  try{ S = JSON.parse(localStorage.getItem('svyazka3')||''); }catch(e){ S=null; }
-  if(!S || !Array.isArray(S.clients)) S = defState();
-  repairState();
-}
-function repairState(){
-  S.clients.forEach(c=>{
-    if(!c || typeof c !== 'object') return;
-    if(!c.name) c.name = 'Без имени';
-    if(!Array.isArray(c.conds)) c.conds = [];
-    c.conds = c.conds.filter(x=>x && CONDS.some(d=>d.id===x.id) && d.opts.includes(x.opt));
-  });
-  if(!['trainer','client'].includes(S.role)) S.role = 'trainer';
-  if(!Number.isInteger(S.active) || S.active < -1 || S.active >= S.clients.length) S.active = -1;
-  if(!['prog','rep','bill'].includes(S.tab)) S.tab = 'prog';
-  ['prog','done','hist','wlog','ci','vid'].forEach(k=>{ if(!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; });
-  if(!Array.isArray(S.invoices)) S.invoices = [];
-}
-function save(){ localStorage.setItem('svyazka3', JSON.stringify(S)); }
-function resetAll(){ if(confirm('Сбросить демо-данные?')){ localStorage.removeItem('svyazka3'); load(); render(); } }
-function setRole(r){ S.role=r; save(); render(); }
+let S = JSON.parse(localStorage.getItem('svyazka_pro_v2') || 'null') || defState();
+if (!S.schedule) S.schedule = [];
+if (!S.menu) S.menu = { dash:true, clients:true, schedule:true, lib:true, settings:true };
+if (!S.trainer) S.trainer = { name:'Тренер', emoji:'T' };
+function save() { localStorage.setItem('svyazka_pro_v2', JSON.stringify(S)); }
 
-/* ================= ЛОГИКА ОГРАНИЧЕНИЙ ================= */
-function blockedTags(cl){
-  const set=new Set();
-  (cl.conds||[]).forEach(c=>{
-    const cd=CONDS.find(x=>x.id===c.id); if(!cd) return;
-    const r=cd.rules[c.opt];
-    if(r && r.tags) r.tags.forEach(t=>set.add(t));
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const getEx = () => S.exlib || DEF_EX;
+const getExById = id => getEx().find(e => e.id === id) || DEF_EX[0];
+const todayDow = () => (new Date().getDay() + 6) % 7;
+const isoDate = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MONTHS = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const DAYS = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+function getMonday(date) { const d = new Date(date); const dow = (d.getDay()+6)%7; d.setDate(d.getDate()-dow); d.setHours(0,0,0,0); return d; }
+
+function toast(msg, type='info') {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type==='bad'?' bad':'');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function closeModal() { $('#overlay').classList.remove('open'); $('#modal').innerHTML=''; }
+function openModal(html) { $('#modal').innerHTML=html; $('#overlay').classList.add('open'); }
+function toggleTheme() { document.body.classList.toggle('light'); S.theme = document.body.classList.contains('light')?'light':'dark'; save(); }
+function toggleSidebar() { $('#sidebar').classList.toggle('open'); $('#sidebar-overlay').classList.toggle('open'); }
+function logout() { S.auth.role=null; save(); location.reload(); }
+
+/* ================= АВТОРИЗАЦИЯ ================= */
+function initAuth() {
+  if (S.theme === 'light') document.body.classList.add('light');
+  document.body.setAttribute('data-accent', S.accent || 'green');
+  if (S.auth.role) { $('#login').style.display='none'; renderApp(); }
+  else $('#sel-client').innerHTML = S.clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
+}
+function switchLogin(m) {
+  document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('on'));
+  if (m==='t') { document.querySelectorAll('.login-tab')[0].classList.add('on'); $('#login-t').style.display='block'; $('#login-c').style.display='none'; }
+  else { document.querySelectorAll('.login-tab')[1].classList.add('on'); $('#login-t').style.display='none'; $('#login-c').style.display='block'; }
+}
+function loginT() { if ($('#pass').value==='admin'||$('#pass').value==='1234') { S.auth.role='trainer'; save(); location.reload(); } else toast('Пароль: admin','bad'); }
+function loginC() { S.auth.role='client'; S.auth.ci=+$('#sel-client').value; save(); location.reload(); }
+
+/* ================= NAV ================= */
+const NAV_ICONS = {
+  dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg>',
+  clients: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 100-6M17.5 14.5c2 .8 3.5 2.9 3.5 5.5"/></svg>',
+  schedule: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  lib: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V6a2 2 0 012-2h12a2 2 0 012 2v13.5M4 19.5h16M4 19.5A2 2 0 006 21.5h12a2 2 0 002-2M8 7h8M8 11h8M8 15h5"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>'
+};
+function renderApp() {
+  renderSidebar();
+  if (S.auth.role === 'trainer') {
+    if (S.view==='dash') renderDash();
+    if (S.view==='clients') renderClients();
+    if (S.view==='client') renderClientDetail();
+    if (S.view==='schedule') renderSchedule();
+    if (S.view==='lib') renderLibrary();
+    if (S.view==='settings') renderSettings();
+  } else renderClientView();
+}
+function renderSidebar() {
+  const isT = S.auth.role === 'trainer';
+  $('#user-card').innerHTML = `<div class="avatar">${isT ? esc(S.trainer.emoji) : esc(S.clients[S.auth.ci].name[0])}</div><div><div style="font-weight:800;font-size:14px">${isT?esc(S.trainer.name):esc(S.clients[S.auth.ci].name)}</div><div class="mut" style="font-size:11px;margin-top:2px;font-weight:600">${isT?'PRO аккаунт':'Клиент'}</div></div>`;
+  if (isT) {
+    let h = '';
+    if (S.menu.dash) h += `<div class="nav-item ${S.view==='dash'?'on':''}" onclick="nav('dash')">${NAV_ICONS.dash}Дашборд</div>`;
+    if (S.menu.clients) h += `<div class="nav-item ${S.view==='clients'?'on':''}" onclick="nav('clients')">${NAV_ICONS.clients}Клиенты</div>`;
+    if (S.menu.schedule) h += `<div class="nav-item ${S.view==='schedule'?'on':''}" onclick="nav('schedule')">${NAV_ICONS.schedule}Расписание</div>`;
+    if (S.menu.lib) h += `<div class="nav-item ${S.view==='lib'?'on':''}" onclick="nav('lib')">${NAV_ICONS.lib}База знаний</div>`;
+    if (S.menu.settings) h += `<div class="nav-item ${S.view==='settings'?'on':''}" onclick="nav('settings')">${NAV_ICONS.settings}Настройки</div>`;
+    $('#nav').innerHTML = h;
+  } else $('#nav').innerHTML = `<div class="nav-item on">${NAV_ICONS.lib}Мой план</div>`;
+}
+function nav(v) { S.view = v; save(); renderApp(); if ($('#sidebar').classList.contains('open')) toggleSidebar(); }
+
+/* ================= DASHBOARD ================= */
+function renderDash() {
+  $('#page-title').textContent = 'Обзор';
+  const asleep = S.clients.filter(c=>c.lastActive>=3).length;
+  const activeProgs = Object.values(S.prog).filter(p=>p.sent).length;
+  const weekSessions = (S.schedule||[]).filter(s => { const d=new Date(s.date); const mon=getMonday(new Date()); return d>=mon && d<new Date(mon.getTime()+7*86400000); }).length;
+  let h = `<h1>Дашборд</h1><p class="mut" style="margin-bottom:28px">Ключевые показатели вашей практики</p>
+  <div class="bento">
+    <div class="b-card"><div class="b-title">Всего клиентов</div><div class="b-val">${S.clients.length}</div><div class="b-sub" style="color:var(--acc)">↑ 12% к прошлому месяцу</div></div>
+    <div class="b-card"><div class="b-title">Активные программы</div><div class="b-val">${activeProgs}</div><div class="b-sub" style="color:${S.clients.length-activeProgs>0?'var(--warn)':'var(--acc)'}">${S.clients.length-activeProgs} без плана</div></div>
+    <div class="b-card" style="border-color:${asleep>0?'rgba(255,77,109,.4)':'var(--line)'}"><div class="b-title" style="color:${asleep>0?'var(--bad)':''}">Требуют внимания</div><div class="b-val">${asleep}</div><div class="b-sub" style="color:${asleep>0?'var(--bad)':'var(--tx2)'}">${asleep>0?'Клиенты пропали на 3+ дня':'Все на связи'}</div></div>
+    <div class="b-card"><div class="b-title">Занятий на неделе</div><div class="b-val">${weekSessions}</div><div class="b-sub" style="color:var(--acc)">📅 в расписании</div></div>
+  </div>`;
+  if (asleep > 0) {
+    h += `<h2>Требуют внимания</h2><div class="grid-clients">`;
+    S.clients.filter(c=>c.lastActive>=3).forEach(c=>{
+      h += `<div class="client-card" style="border-color:rgba(255,77,109,.4)" onclick="openClient(${S.clients.indexOf(c)})">
+        <div class="flex-between" style="margin-bottom:12px"><div class="client-name">${esc(c.name)}</div><div class="badge bad">Спит ${c.lastActive} дн.</div></div>
+        <div class="mut" style="font-size:14px">${esc(c.notes||'')}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  $('#app').innerHTML = h;
+}
+
+/* ================= CLIENTS ================= */
+function renderClients() {
+  $('#page-title').textContent = 'Клиенты';
+  let h = `<div class="flex-between" style="margin-bottom:24px"><div><h1>Клиенты</h1><p class="mut">Управление вашими подопечными</p></div><button onclick="addClient()">+ Добавить клиента</button></div><div class="grid-clients">`;
+  S.clients.forEach((c,i)=>{
+    const hasProg = S.prog[i] && S.prog[i].sent;
+    h += `<div class="client-card" onclick="openClient(${i})">
+      <div class="flex-between" style="margin-bottom:16px"><div class="client-name">${esc(c.name)} ${c.lastActive>=3?'<span class="badge bad" style="margin-left:8px">!</span>':''}</div><div class="badge ${hasProg?'acc':''}">${hasProg?'План активен':'Нет плана'}</div></div>
+      <div class="client-stats"><div class="stat-item"><div class="stat-val">${c.xp}</div><div class="stat-lbl">XP</div></div><div class="stat-item"><div class="stat-val">🔥${c.streak}</div><div class="stat-lbl">Стрик</div></div><div class="stat-item"><div class="stat-val">${c.measures.length?c.measures[c.measures.length-1].w+' кг':'—'}</div><div class="stat-lbl">Вес</div></div></div>
+    </div>`;
   });
+  $('#app').innerHTML = h + `</div>`;
+}
+function openClient(i) { S.activeCi = i; nav('client'); }
+function addClient() { const n = prompt('Имя клиента:'); if(!n) return; S.clients.push({name:n,xp:0,streak:0,lastActive:0,notes:'',conds:[],measures:[]}); save(); renderApp(); toast('Клиент добавлен'); }
+
+/* ================= CLIENT DETAIL ================= */
+function renderClientDetail() {
+  const ci = S.activeCi, cl = S.clients[ci];
+  const p = S.prog[ci] || (S.prog[ci] = {goal:'Общая форма', week:1, days:null, sent:false, intensity:1.0, volume:1.0, frequency:3});
+  $('#page-title').textContent = cl.name;
+  let h = `<div class="row" style="margin-bottom:24px"><button class="sec" onclick="nav('clients')">← Назад</button><div style="flex:1"></div><button class="dan" onclick="delClient()">Удалить</button></div>`;
+  h += `<div class="b-card" style="margin-bottom:20px;padding:22px">
+    <div class="flex-between" style="margin-bottom:14px"><b style="font-size:15px">Медицинские ограничения</b><span class="mut" style="font-size:12px">${cl.conds.length} активно</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      ${cl.conds.length ? cl.conds.map((c,i)=>{
+        const cd = CONDS.find(x=>x.id===c.id);
+        return cd ? `<span class="badge">${esc(cd.n)} · ${esc(c.opt)} <span class="x" onclick="delCond(${i})">✕</span></span>` : '';
+      }).join('') : '<span class="mut">Ограничений не добавлено</span>'}
+    </div>
+    <select onchange="onCondPick(this.value)"><option value="">— добавить ограничение —</option>${groupedCondOptions(cl)}</select>
+  </div>`;
+  if (cl.notes) h += `<div class="sticky-note" style="margin-bottom:20px">📌 <b>Заметка:</b> ${esc(cl.notes)} <button class="icon" style="float:right;color:var(--warn)" onclick="editNote()">✎</button></div>`;
+  else h += `<button class="sec" style="margin-bottom:20px" onclick="editNote()">+ Добавить заметку</button>`;
+  h += `<div class="tabs"><div class="tab ${S.tab==='prog'?'on':''}" onclick="switchTab('prog')">Программа</div><div class="tab ${S.tab==='stats'?'on':''}" onclick="switchTab('stats')">Аналитика</div></div>`;
+  if (S.tab==='prog') h += renderProgEditor(ci, cl, p);
+  else h += renderStats(ci, cl);
+  $('#app').innerHTML = h;
+}
+function groupedCondOptions(cl) {
+  const byCat = {};
+  CONDS.forEach(cd => { if (!cl.conds.some(c=>c.id===cd.id)) (byCat[cd.cat]=byCat[cd.cat]||[]).push(cd); });
+  return Object.entries(byCat).sort((a,b)=>a[0].localeCompare(b[0])).map(([cat,items]) =>
+    `<optgroup label="${esc(cat)}">${items.map(cd => cd.opts.map(o => `<option value="${esc(cd.id)}|${esc(o)}">${esc(cd.n)} · ${esc(o)}</option>`).join('')).join('')}</optgroup>`
+  ).join('');
+}
+function onCondPick(v) { if(!v) return; const [id,...rest]=v.split('|'); S.clients[S.activeCi].conds.push({id,opt:rest.join('|')}); if(S.prog[S.activeCi]) S.prog[S.activeCi].sent=false; save(); renderApp(); }
+function delCond(i) { S.clients[S.activeCi].conds.splice(i,1); if(S.prog[S.activeCi]) S.prog[S.activeCi].sent=false; save(); renderApp(); }
+function editNote() { const n = prompt('Заметка:', S.clients[S.activeCi].notes); if(n!==null) { S.clients[S.activeCi].notes=n; save(); renderApp(); } }
+function delClient() { if(!confirm('Удалить?')) return; S.clients.splice(S.activeCi,1); S.activeCi=0; nav('clients'); }
+function switchTab(t) { S.tab=t; save(); renderApp(); }
+
+function renderProgEditor(ci, cl, p) {
+  const goal = GOALS[p.goal] || GOALS['Общая форма'];
+  let h = `<div class="b-card" style="margin-bottom:20px;padding:22px">
+    <div class="row wrap" style="gap:16px;margin-bottom:16px">
+      <div><div class="b-title" style="margin-bottom:6px">Цель</div><select style="width:auto;min-width:220px" onchange="setGoal(this.value)">${Object.entries(GOALS).map(([g,d])=>`<option value="${g}" ${p.goal===g?'selected':''}>${g} — ${d.desc}</option>`).join('')}</select></div>
+      <div><div class="b-title" style="margin-bottom:6px">Неделя</div><select style="width:120px" onchange="setWeek(this.value)">${[1,2,3,4].map(w=>`<option value="${w}" ${p.week==w?'selected':''}>${w===4?'Разгрузка':w}</option>`).join('')}</select></div>
+    </div>
+    <div class="row wrap" style="gap:20px">
+      <div class="slider-group" style="flex:1;min-width:200px"><label>Интенсивность <b>${Math.round(p.intensity*100)}%</b></label><input type="range" min="30" max="120" value="${p.intensity*100}" oninput="setInt(this.value)"></div>
+      <div class="slider-group" style="flex:1;min-width:200px"><label>Объём <b>${Math.round(p.volume*100)}%</b></label><input type="range" min="50" max="150" value="${p.volume*100}" oninput="setVol(this.value)"></div>
+      <div class="slider-group" style="flex:1;min-width:200px"><label>Частота <b>${p.frequency} дн/нед</b></label><input type="range" min="2" max="6" value="${p.frequency}" oninput="setFreq(this.value)"></div>
+    </div>
+    <div class="row" style="margin-top:16px;gap:10px">
+      <button class="sec" onclick="cloneProg()">📋 Скопировать</button>
+      <button onclick="genDraft(${ci})">⚡ Сгенерировать</button>
+    </div>
+  </div>`;
+  if (!p.days) return h + `<div class="b-card empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Программа ещё не создана</b><span>Настройте параметры и нажмите «Сгенерировать»</span></div>`;
+  h += `<div class="program-grid">`;
+  p.days.forEach((d, di) => {
+    const isToday = di === todayDow();
+    h += `<div class="day-card ${isToday?'today':''}"><div class="day-head"><span>${DAYS[di]} ${isToday?'· сегодня':''}</span><span class="badge">${d.type==='rest'?'Отдых':d.items.length+' упр.'}</span></div><div class="day-body">`;
+    if (d.type==='rest') h += `<div class="mut" style="text-align:center;padding:30px 0">Восстановление</div>`;
+    else d.items.forEach((it, ii) => {
+      const ex = getExById(it.eid);
+      h += `<div class="ex-row"><div class="ex-icon" style="color:${CAT_C[ex.t]};background:${CAT_C[ex.t]}22">${ex.t[0].toUpperCase()}</div>
+        <div class="ex-info"><div class="ex-name">${esc(ex.n)}</div><div class="ex-desc">${T[ex.t]}${ex.eq?' · '+ex.eq:''}</div></div>
+        <div class="ex-fields">
+          <div class="ex-field"><div class="ex-field-label">Подх</div><input class="ex-input" value="${it.sets}" onchange="setIt(${di},${ii},'sets',this.value)"></div>
+          <div class="ex-field"><div class="ex-field-label">Повт</div><input class="ex-input" value="${it.reps}" onchange="setIt(${di},${ii},'reps',this.value)"></div>
+          <div class="ex-field"><div class="ex-field-label">Кг</div><input class="ex-input" value="${it.weight||0}" onchange="setIt(${di},${ii},'weight',this.value)"></div>
+        </div>
+        <button class="icon" onclick="rmEx(${di},${ii})">✕</button></div>`;
+    });
+    h += `</div></div>`;
+  });
+  h += `</div><div style="margin-top:28px">${p.sent?`<div class="badge acc" style="padding:12px 20px;font-size:14px">✓ Программа активна</div>`:`<button onclick="publish()" style="padding:14px 28px;font-size:15px">🚀 Отправить клиенту</button>`}</div>`;
+  return h;
+}
+function setGoal(v) { S.prog[S.activeCi].goal=v; S.prog[S.activeCi].sent=false; save(); renderApp(); }
+function setWeek(v) { S.prog[S.activeCi].week=+v; save(); }
+function setInt(v) { S.prog[S.activeCi].intensity=+v/100; save(); }
+function setVol(v) { S.prog[S.activeCi].volume=+v/100; save(); }
+function setFreq(v) { S.prog[S.activeCi].frequency=+v; save(); }
+function setIt(di,ii,key,v) { S.prog[S.activeCi].days[di].items[ii][key]=v; save(); }
+function rmEx(di,ii) { S.prog[S.activeCi].days[di].items.splice(ii,1); save(); renderApp(); }
+function publish() { S.prog[S.activeCi].sent=true; save(); renderApp(); toast('Программа отправлена','ok'); }
+function cloneProg() {
+  const others = S.clients.filter((_,i)=>i!==S.activeCi);
+  if (!others.length) return toast('Нет других клиентов','bad');
+  const name = prompt('Кому скопировать? ('+others.map(c=>c.name).join(', ')+')');
+  const tIdx = S.clients.findIndex(c=>c.name===name);
+  if (tIdx===-1) return toast('Не найдено','bad');
+  const targetBlocked = new Set();
+  S.clients[tIdx].conds.forEach(c => {
+    const cd = CONDS.find(x=>x.id===c.id); if (cd && cd.rules[c.opt]) cd.rules[c.opt].tags.forEach(t=>targetBlocked.add(t));
+  });
+  const prog = JSON.parse(JSON.stringify(S.prog[S.activeCi])); prog.sent=false;
+  prog.days.forEach(d => { if (d.items) d.items = d.items.filter(it => !getExById(it.eid).tags.some(t=>targetBlocked.has(t))); });
+  S.prog[tIdx] = prog; save(); toast('Скопировано с адаптацией','ok');
+}
+function renderStats(ci, cl) {
+  return `<div class="bento">
+    <div class="b-card"><div class="b-title">Опыт (XP)</div><div class="b-val" style="color:var(--acc)">${cl.xp}</div></div>
+    <div class="b-card"><div class="b-title">Серия</div><div class="b-val">🔥 ${cl.streak}</div></div>
+    <div class="b-card"><div class="b-title">Замеры</div><div class="row wrap" style="margin-top:12px">${cl.measures.map(m=>`<div class="badge" style="padding:6px 12px">${m.d}: <b>${m.w}кг</b> / ${m.waist}см</div>`).join('')||'<span class="mut">Нет данных</span>'}</div></div>
+  </div>`;
+}
+
+/* ================= SCHEDULE ================= */
+function renderSchedule() {
+  $('#page-title').textContent = 'Расписание';
+  const mon = getMonday(new Date());
+  mon.setDate(mon.getDate() + (S.weekOffset||0) * 7);
+  const today = isoDate(new Date());
+  const end = new Date(mon.getTime() + 6*86400000);
+  const fmtD = d => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  let h = `<div class="flex-between" style="margin-bottom:24px;flex-wrap:wrap;gap:12px">
+    <div><h1>Расписание</h1><p class="mut">Планируйте занятия для всех клиентов сразу</p></div>
+    <button onclick="openSessionModal(null,'${today}')">+ Новое занятие</button>
+  </div>
+  <div class="week-nav">
+    <button class="sec sm" onclick="changeWeek(-1)">‹</button>
+    <b style="font-size:16px">${fmtD(mon)} — ${fmtD(end)} ${end.getFullYear()}</b>
+    <button class="sec sm" onclick="changeWeek(1)">›</button>
+    ${S.weekOffset!==0?'<button class="sec sm" onclick="S.weekOffset=0;save();renderApp()">Сегодня</button>':''}
+  </div>
+  <div class="week-grid">`;
+  for (let i=0; i<7; i++) {
+    const d = new Date(mon); d.setDate(d.getDate()+i);
+    const dateStr = isoDate(d);
+    const sessions = (S.schedule||[]).filter(s=>s.date===dateStr).sort((a,b)=>a.time.localeCompare(b.time));
+    const isToday = dateStr === today;
+    h += `<div class="day-col ${isToday?'today':''}"><div class="day-name">${DAYS[i]}</div><div class="day-date">${d.getDate()} ${MONTHS[d.getMonth()]}</div>`;
+    sessions.forEach(s => {
+      h += `<div class="session-card" onclick="openSessionModal('${s.id}')">
+        <div class="session-time">${s.time}</div>
+        <div class="session-title">${esc(s.title)}</div>
+        <div class="session-meta">${s.clients.length} кл. · ${s.exercises.length} упр.</div>
+      </div>`;
+    });
+    h += `<button class="sec sm" style="width:100%;margin-top:auto;font-size:12px;padding:6px" onclick="openSessionModal(null,'${dateStr}')">+</button></div>`;
+  }
+  $('#app').innerHTML = h + `</div>`;
+}
+function changeWeek(dir) { S.weekOffset = (S.weekOffset||0)+dir; save(); renderApp(); }
+
+window._sessTab = 'clients';
+function openSessionModal(id, dateStr) {
+  let s;
+  if (id) s = JSON.parse(JSON.stringify(S.schedule.find(x=>x.id===id)));
+  else s = { id:'s'+Date.now(), date:dateStr||isoDate(new Date()), time:'10:00', title:'Тренировка', clients:[], exercises:[], isNew:true };
+  window._editSess = s;
+  window._sessTab = 'clients';
+  renderSessionModal();
+}
+function renderSessionModal() {
+  const s = window._editSess;
+  let h = `<div class="m-head"><b>${s.isNew?'Новое занятие':'Редактирование'}</b><button class="icon" onclick="closeModal()">✕</button></div>
+  <div class="m-body">
+    <div class="row"><div style="flex:1"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ДАТА</label><input type="date" value="${s.date}" onchange="_editSess.date=this.value"></div>
+      <div style="width:130px"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ВРЕМЯ</label><input type="time" value="${s.time}" onchange="_editSess.time=this.value"></div></div>
+    <div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">НАЗВАНИЕ</label><input value="${esc(s.title)}" onchange="_editSess.title=this.value;renderSessionModal()"></div>
+    <div class="tabs" style="margin:8px 0">
+      <div class="tab ${_sessTab==='clients'?'on':''}" onclick="_sessTab='clients';renderSessionModal()">👥 Клиенты (${s.clients.length})</div>
+      <div class="tab ${_sessTab==='exercises'?'on':''}" onclick="_sessTab='exercises';renderSessionModal()">🏋️ Упражнения (${s.exercises.length})</div>
+      <div class="tab ${_sessTab==='import'?'on':''}" onclick="_sessTab='import';renderSessionModal()">📥 Импорт</div>
+    </div>
+    <div id="sess-tab-content"></div>
+  </div>
+  <div class="m-foot">${!s.isNew?`<button class="dan" onclick="deleteSession()">Удалить</button>`:'<div></div>'}<button onclick="saveSession()">Сохранить</button></div>`;
+  openModal(h);
+  renderSessTab();
+}
+function renderSessTab() {
+  const s = window._editSess;
+  const el = $('#sess-tab-content'); if (!el) return;
+  if (_sessTab === 'clients') {
+    el.innerHTML = `<div style="max-height:280px;overflow-y:auto;background:var(--bg);border-radius:10px;padding:8px">${S.clients.map((c,i)=>`<label style="display:flex;align-items:center;gap:12px;padding:10px;cursor:pointer;border-radius:8px;${s.clients.includes(i)?'background:var(--bg3)':''}"><input type="checkbox" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--acc)" ${s.clients.includes(i)?'checked':''} onchange="toggleSessClient(${i})"> <span style="font-weight:600">${esc(c.name)}</span></label>`).join('')}</div>`;
+  } else if (_sessTab === 'exercises') {
+    el.innerHTML = `<div style="max-height:280px;overflow-y:auto">
+      ${s.exercises.map((ex,j)=>{ const e=getExById(ex.eid); return `<div class="ex-row" style="margin-bottom:6px"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div></div><input class="ex-input" value="${ex.sets}" placeholder="Подх" onchange="_editSess.exercises[${j}].sets=this.value"><button class="icon" onclick="_editSess.exercises.splice(${j},1);renderSessionModal()">✕</button></div>`; }).join('')||'<div class="mut" style="text-align:center;padding:20px">Пока нет упражнений</div>'}
+    </div>
+    <input placeholder="🔍 Поиск упражнения..." oninput="filterSessSearch(this.value)" style="margin-top:12px">
+    <div id="sess-search" style="max-height:200px;overflow-y:auto;margin-top:8px"></div>`;
+  } else if (_sessTab === 'import') {
+    el.innerHTML = `<div class="mut" style="margin-bottom:12px">Импортировать программу другого клиента или отдельный день</div>
+    ${S.clients.map((c,i)=>{
+      const p = S.prog[i];
+      if (!p || !p.sent) return '';
+      return `<div style="margin-bottom:12px;background:var(--bg);border-radius:10px;padding:12px">
+        <b>${esc(c.name)}</b>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+        ${p.days.map((d,di)=>d.type==='train'?`<button class="sec sm" onclick="importDay(${i},${di})">${DAYS[di]} · ${d.items.length} упр.</button>`:'').join('')}
+        </div>
+      </div>`;
+    }).join('')||'<div class="mut">Нет опубликованных программ</div>'}`;
+  }
+}
+function toggleSessClient(i) { const arr=_editSess.clients, idx=arr.indexOf(i); if(idx>=0) arr.splice(idx,1); else arr.push(i); renderSessTab(); }
+function filterSessSearch(q) {
+  const found = q ? getEx().filter(e=>e.n.toLowerCase().includes(q.toLowerCase())).slice(0,20) : [];
+  $('#sess-search').innerHTML = found.map(e=>`<div class="ex-row" style="cursor:pointer;margin-bottom:4px" onclick="addExToSess('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div><div class="ex-desc">${T[e.t]}</div></div></div>`).join('') || (q?'<div class="mut">Не найдено</div>':'');
+}
+function addExToSess(eid) { const e=getExById(eid); _editSess.exercises.push({eid, sets:'3×12'}); renderSessionModal(); toast('Добавлено: '+e.n,'ok'); }
+function importDay(ci, di) {
+  const prog = S.prog[ci];
+  if (!prog || !prog.days[di]) return;
+  prog.days[di].items.forEach(it=>_editSess.exercises.push({eid:it.eid, sets:`${it.sets}×${it.reps}`}));
+  renderSessionModal(); toast('Импортировано','ok');
+}
+function saveSession() {
+  const s = window._editSess;
+  delete s.isNew;
+  const idx = S.schedule.findIndex(x=>x.id===s.id);
+  if (idx>=0) S.schedule[idx] = s; else S.schedule.push(s);
+  save(); closeModal(); renderApp(); toast('Сохранено','ok');
+}
+function deleteSession() { S.schedule = S.schedule.filter(x=>x.id!==_editSess.id); save(); closeModal(); renderApp(); toast('Удалено'); }
+
+/* ================= SETTINGS ================= */
+function renderSettings() {
+  $('#page-title').textContent = 'Настройки';
+  let h = `<h1>Настройки</h1><p class="mut" style="margin-bottom:28px">Настройте приложение под себя</p>`;
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>Профиль тренера</h3>
+    <div class="row" style="margin-top:14px"><div style="width:70px"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px">ЭМОДЗИ</label><input value="${esc(S.trainer.emoji)}" maxlength="2" style="text-align:center;font-size:20px" onchange="S.trainer.emoji=this.value||'T';save();renderApp()"></div>
+    <div style="flex:1"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px">ИМЯ</label><input value="${esc(S.trainer.name)}" onchange="S.trainer.name=this.value||'Тренер';save();renderApp()"></div></div>
+  </div>`;
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>Акцентный цвет</h3>
+    <div class="color-swatches" style="margin-top:14px">
+      ${[['green','#00FFAA'],['violet','#a855f7'],['orange','#f97316'],['blue','#3b82f6'],['pink','#ec4899']].map(([id,color])=>`<div class="swatch ${S.accent===id?'on':''}" style="background:${color}" onclick="setAccent('${id}')"></div>`).join('')}
+    </div>
+  </div>`;
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>Пункты меню</h3><div style="margin-top:14px">`;
+  ['dash','clients','schedule','lib','settings'].forEach(k=>{
+    const labels = {dash:'Дашборд', clients:'Клиенты', schedule:'Расписание', lib:'База знаний', settings:'Настройки'};
+    h += `<div class="flex-between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${labels[k]}</span><label style="cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--acc)" ${S.menu[k]?'checked':''} onchange="S.menu.${k}=this.checked;save();renderApp()"></label></div>`;
+  });
+  h += `</div></div>`;
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>Данные</h3>
+    <div class="row" style="margin-top:14px;gap:10px">
+      <button class="sec" onclick="exportData()">💾 Экспорт JSON</button>
+      <button class="sec" onclick="importData()">📥 Импорт JSON</button>
+      <button class="dan" onclick="resetAll()">⚠️ Сбросить всё</button>
+    </div>
+    <p class="mut" style="font-size:12px;margin-top:12px">Все данные хранятся в этом браузере. Регулярно делайте резервные копии.</p>
+  </div>`;
+  $('#app').innerHTML = h;
+}
+function setAccent(id) { S.accent=id; save(); document.body.setAttribute('data-accent', id); renderApp(); }
+function exportData() { const blob = new Blob([JSON.stringify(S,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`svyazka-${isoDate(new Date())}.json`; a.click(); toast('Экспортировано','ok'); }
+function importData() { const inp = document.createElement('input'); inp.type='file'; inp.accept='.json'; inp.onchange = e => { const f=e.target.files[0]; const r=new FileReader(); r.onload=ev=>{ try{ const d=JSON.parse(ev.target.result); if(!d.clients) throw 0; localStorage.setItem('svyazka_pro_v2', JSON.stringify(d)); location.reload(); }catch(err){ toast('Ошибка','bad'); } }; r.readAsText(f); }; inp.click(); }
+function resetAll() { if(!confirm('Удалить все данные?')) return; localStorage.removeItem('svyazka_pro_v2'); location.reload(); }
+
+/* ================= LIBRARY ================= */
+function renderLibrary() {
+  $('#page-title').textContent = 'База знаний';
+  let h = `<div class="flex-between" style="margin-bottom:24px"><div><h1>База знаний</h1><p class="mut">${getEx().length} упражнений</p></div></div>
+  <input placeholder="🔍 Поиск упражнений..." oninput="filterLib(this.value)" style="margin-bottom:20px;max-width:400px;padding:14px">
+  <div id="lib-list">${getEx().map(e=>`
+    <div class="ex-row" style="margin-bottom:8px;background:var(--bg2);padding:14px;cursor:pointer" onclick="editEx('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div><div class="ex-desc">${T[e.t]}${e.video?' · 🎬 видео':''}</div></div><button class="icon">✎</button></div>
+  `).join('')}</div>`;
+  $('#app').innerHTML = h;
+}
+function filterLib(q) {
+  const filtered = q ? getEx().filter(e=>e.n.toLowerCase().includes(q.toLowerCase())) : getEx();
+  $('#lib-list').innerHTML = filtered.map(e=>`<div class="ex-row" style="margin-bottom:8px;background:var(--bg2);padding:14px;cursor:pointer" onclick="editEx('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div><div class="ex-desc">${T[e.t]}</div></div><button class="icon">✎</button></div>`).join('');
+}
+function editEx(id) {
+  const e = getExById(id);
+  openModal(`<div class="m-head"><b>Редактирование</b><button class="icon" onclick="closeModal()">✕</button></div>
+    <div class="m-body">
+      <div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">НАЗВАНИЕ</label><input id="ex-n" value="${esc(e.n)}"></div>
+      <div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ТЕХНИКА</label><textarea id="ex-c" style="height:90px">${esc(e.c)}</textarea></div>
+      <div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ВИДЕО (YouTube/Rutube)</label><input id="ex-v" value="${esc(e.video)}" placeholder="https://youtu.be/..."></div>
+      <div style="background:var(--bg3);padding:16px;border-radius:12px"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:10px">КАЛЬКУЛЯТОР 1ПМ</label><div class="row"><input type="number" id="rm-w" placeholder="Вес" style="flex:1" oninput="calcRM()"><input type="number" id="rm-r" placeholder="Повторы" style="flex:1" oninput="calcRM()"><div id="rm-res" style="font-weight:900;color:var(--acc);font-size:22px;min-width:80px;text-align:center">—</div></div></div>
+    </div>
+    <div class="m-foot"><button onclick="saveEx('${id}')">Сохранить</button></div>`);
+}
+function calcRM() { const w=+$('#rm-w').value,r=+$('#rm-r').value; $('#rm-res').textContent=(w>0&&r>0)?Math.round(w*(1+r/30))+' кг':'—'; }
+function saveEx(id) { if(!S.exlib) S.exlib=JSON.parse(JSON.stringify(DEF_EX)); const e=S.exlib.find(x=>x.id===id); e.n=$('#ex-n').value; e.c=$('#ex-c').value; e.video=$('#ex-v').value; save(); closeModal(); renderApp(); toast('Сохранено','ok'); }
+
+/* ================= CLIENT VIEW ================= */
+function renderClientView() {
+  $('#page-title').textContent = 'Мой план';
+  const ci = S.auth.ci, cl = S.clients[ci], p = S.prog[ci];
+  const today = isoDate(new Date());
+  const todaySess = (S.schedule||[]).filter(s=>s.date===today && s.clients.includes(ci));
+  let h = `<div class="bento" style="grid-template-columns:1fr">
+    <div class="b-card" style="background:linear-gradient(135deg,rgba(0,255,170,.1),transparent 60%)">
+      <div class="flex-between"><div><div class="b-title">Твой прогресс</div><div class="b-val">${cl.xp} XP</div></div><div style="text-align:right"><div class="b-title">Серия</div><div class="b-val">🔥 ${cl.streak}</div></div></div>
+    </div></div>`;
+  if (todaySess.length) {
+    h += `<h2>Занятия от тренера</h2>`;
+    todaySess.forEach(s => {
+      h += `<div class="day-card" style="margin-bottom:12px"><div class="day-head"><span>${s.time} — ${esc(s.title)}</span><span class="badge acc">${s.exercises.length} упр.</span></div><div class="day-body">${s.exercises.map(ex=>`<div class="ex-row"><div class="ex-info"><div class="ex-name">${esc(getExById(ex.eid).n)}</div><div class="ex-desc">${esc(ex.sets)}</div></div></div>`).join('')||'<div class="mut">Без упражнений</div>'}</div></div>`;
+    });
+  }
+  if (!p || !p.sent) { h += `<div class="b-card empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Программа ещё готовится</b><span>Тренер скоро опубликует ваш план</span></div>`; $('#app').innerHTML = h; return; }
+  const wd = todayDow(), day = p.days[wd];
+  h += `<h2 style="margin-top:24px">Программа на сегодня (${DAYS[wd]})</h2>`;
+  if (!day || day.type==='rest') h += `<div class="b-card empty-state"><b>Отдых</b><span>Восстановление — часть прогресса</span></div>`;
+  else {
+    h += `<div class="day-card" style="max-width:600px"><div class="day-head"><span>План</span><span class="badge">${day.items.length} упр.</span></div><div class="day-body">`;
+    day.items.forEach(it=>{
+      const ex = getExById(it.eid);
+      h += `<div class="ex-row" style="padding:14px"><input type="checkbox" style="width:22px;height:22px;accent-color:var(--acc)"><div class="ex-info"><div class="ex-name" style="font-size:14px">${esc(ex.n)}</div><div class="ex-desc">${it.sets}×${it.reps}${it.weight>0?' · '+it.weight+' кг':''}</div></div>${ex.video?`<button class="icon" onclick="watch('${ex.id}')">🎬</button>`:''}</div>`;
+    });
+    h += `</div><div style="padding:20px;border-top:1px solid var(--line);text-align:center"><button onclick="finishDay()" style="padding:14px 32px;font-size:15px">Завершить тренировку</button></div></div>`;
+  }
+  $('#app').innerHTML = h;
+}
+function watch(id) {
+  const ex = getExById(id), url = ex.video;
+  const yt = url && url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+  openModal(`<div class="m-head"><b>${esc(ex.n)}</b><button class="icon" onclick="closeModal()">✕</button></div><div class="m-body">${yt?`<iframe width="100%" height="280" src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" frameborder="0" allowfullscreen style="border-radius:12px"></iframe>`:`<a href="${url}" target="_blank" style="color:var(--acc)">Открыть видео</a>`}</div>`);
+}
+function finishDay() { const ci = S.auth.ci; S.clients[ci].xp+=50; S.clients[ci].streak+=1; S.clients[ci].lastActive=0; save(); renderApp(); toast('Тренировка завершена! +50 XP','ok'); }
+
+/* ================= AI GENERATOR ================= */
+function blockedTags(cl) {
+  const set = new Set();
+  cl.conds.forEach(c => { const cd=CONDS.find(x=>x.id===c.id); if(cd && cd.rules[c.opt]) cd.rules[c.opt].tags.forEach(t=>set.add(t)); });
   return set;
 }
-function modes(cl){
-  let light=false, cs=1, walkOnly=false;
-  (cl.conds||[]).forEach(c=>{
-    const cd=CONDS.find(x=>x.id===c.id); if(!cd) return;
-    const r=cd.rules[c.opt]; if(!r) return;
-    if(r.light) light=true;
-    if(r.cs!==undefined) cs=Math.min(cs,r.cs);
-    if(r.walkOnly) walkOnly=true;
-  });
-  return {light, cs, walkOnly};
-}
-function isBlocked(ex,set){ return ex.tags.some(t=>set.has(t)); }
-function whyBlocked(ex,set){ return ex.tags.filter(t=>set.has(t)).join(', '); }
-
-/* ================= ИИ-ЧЕРНОВИК ================= */
-function pick(pool, used, blocked, n){
-  const out=[]; const free=pool.filter(e=>!isBlocked(e,blocked));
-  for(const e of free){ if(out.length>=n) break; if(!used.has(e.id)){ out.push(e); used.add(e.id); } }
-  let i=0; while(out.length<n && i<free.length){ if(!out.includes(free[i])) out.push(free[i]); i++; }
-  return out;
-}
-function genDraft(ci){
-  const cl=S.clients[ci];
-  const goal=S.prog[ci].goal;
-  const g=GEN[goal]||GEN['Общая форма'];
-  const bl=blockedTags(cl); const m=modes(cl); const used=new Set();
-  const days=[];
-  const cardioMin=Math.max(5,Math.round(g.cardio*m.cs));
-  const sForce=m.light?'2×8-12':'3×10-12';
-  const sMass='4×8-10';
-  for(let d=0;d<7;d++){
-    if(!TRAIN_DAYS.includes(d)){
-      let rec='Быстрая ходьба '+g.restCardio+' минут в разговорном темпе';
-      if(cl.conds.some(c=>c.id==='diab'&&c.opt==='Декомпенсирован')) rec+='; прогулка через 30–60 мин после еды';
-      if(cl.conds.some(c=>c.id==='preg')) rec+='; следите за дыханием, без перегрева';
-      days.push({type:'rest', rec:rec});
-      continue;
-    }
-    if(m.walkOnly){
-      days.push({type:'train', items:[
-        {eid:'k1', mins:Math.max(10,Math.round(20*m.cs)), sets:''},
-        {eid:'d1', sets:'1×30 с'}
-      ]});
-      continue;
-    }
-    const items=[];
-    pick(EX.filter(e=>e.t==='warm'),used,bl,2).forEach(e=>items.push({eid:e.id, sets:e.s}));
-    pick(EX.filter(e=>e.t==='low'),used,bl,g.low).forEach(e=>items.push({eid:e.id, sets:goal==='Масса'?sMass:sForce}));
-    pick(EX.filter(e=>e.t==='up'),used,bl,g.up).forEach(e=>items.push({eid:e.id, sets:goal==='Масса'?sMass:sForce}));
-    pick(EX.filter(e=>e.t==='core'),used,bl,g.core).forEach(e=>items.push({eid:e.id, sets:e.s.includes('с')?e.s:(m.light?'2×10':'3×12')}));
-    let addCardio=true;
-    if(g.massCardioEvery2 && TRAIN_DAYS.indexOf(d)%2===1) addCardio=false;
-    if(addCardio){
-      const pool=EX.filter(e=>e.t==='cardio'&&!isBlocked(e,bl));
-      let ex=null;
-      if(goal==='Выносливость') ex=pool.find(e=>e.tags.includes('интервалы'))||pool[0];
-      else ex=pool.find(e=>!e.tags.includes('интервалы'))||pool[0];
-      if(ex) items.push({eid:ex.id, mins:cardioMin, sets:''});
-    }
-    const cool=EX.filter(e=>e.t==='cool'&&!isBlocked(e,bl))[0]||EX_BY_ID['d1'];
-    items.push({eid:cool.id, sets:cool.s});
-    if(items.length>10) items.length=10;
-    days.push({type:'train', items:items});
-  }
-  S.prog[ci]={goal:goal, days:days, sent:true};
-  save(); render();
+function modes(cl) {
+  let light=false, walkOnly=false;
+  cl.conds.forEach(c => { const cd=CONDS.find(x=>x.id===c.id); if(cd && cd.rules[c.opt]) { if(cd.rules[c.opt].light) light=true; if(cd.rules[c.opt].walkOnly) walkOnly=true; } });
+  return { light, walkOnly };
 }
 
-/* ================= РЕНДЕР: ОБЩЕЕ ================= */
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function render(){
-  document.getElementById('bT').className=S.role==='trainer'?'':'sec';
-  document.getElementById('bC').className=S.role==='client'?'':'sec';
-  const app=document.getElementById('app');
-  app.innerHTML = S.role==='trainer' ? renderTrainer() : renderClient();
-}
-function condBadges(ci,editable){
-  const cl=S.clients[ci]; let h='';
-  (cl.conds||[]).forEach((c,i)=>{
-    const cd=CONDS.find(x=>x.id===c.id);
-    h+='<span class="badge">'+esc(cd.n+' · '+c.opt)+(editable?' <b class="x" onclick="delCond('+i+')">✕</b>':'')+'</span>';
-  });
-  if((cl.conds||[]).length===0) h+='<span class="mut">ограничений нет</span>';
-  return h;
-}
-function condSelect(ci){
-  const cl = ci>=0 ? S.clients[ci] : {conds:newConds};
-  let h='<select onchange="onCondPick(this.value)"><option value="">— выбрать из перечня —</option>';
-  CONDS.forEach(cd=>{
-    cd.opts.forEach(o=>{
-      if(!cl.conds.some(c=>c.id===cd.id&&c.opt===o))
-        h+='<option value="'+cd.id+'|'+o+'">'+esc(cd.n+' · '+o)+'</option>';
-    });
-  });
-  return h+'</select>';
-}
-function onCondPick(v){
-  if(!v) return;
-  const parts=v.split('|'); const id=parts[0], opt=parts.slice(1).join('|');
-  if(S.active>=0){ S.clients[S.active].conds.push({id:id,opt:opt}); save(); render(); }
-  else { newConds.push({id:id,opt:opt}); render(); }
-}
-function delCond(i){ S.clients[S.active].conds.splice(i,1); save(); render(); }
-
-/* ================= РЕНДЕР: ТРЕНЕР ================= */
-let newConds=[];
-let srch={di:null, q:''}; // панель поиска упражнений для дня
-function renderTrainer(){
-  if(S.active<0 || !S.clients[S.active]) return renderClientList();
-  const ci=S.active, cl=S.clients[ci];
-  let h='<div class="card"><div class="row" style="justify-content:space-between">'
-    +'<div><h2 style="margin:0">'+esc(cl.name)+'</h2><div style="margin-top:6px">'+condBadges(ci,true)+'</div>'
-    +'<div class="row" style="margin-top:8px">'+condSelect(ci)+'</div></div>'
-    +'<button class="sec" onclick="S.active=-1;save();render()">← Клиенты</button></div></div>';
-  h+='<div class="tabbar">'
-    +'<div class="tab '+(S.tab==='prog'?'on':'')+'" onclick="S.tab=\'prog\';save();render()">Программы</div>'
-    +'<div class="tab '+(S.tab==='rep'?'on':'')+'" onclick="S.tab=\'rep\';save();render()">Отчёты</div>'
-    +'<div class="tab '+(S.tab==='bill'?'on':'')+'" onclick="S.tab=\'bill\';save();render()">Счета</div></div>';
-  if(S.tab==='prog') h+=tabProg(ci);
-  if(S.tab==='rep') h+=tabRep(ci);
-  if(S.tab==='bill') h+=tabBill(ci);
-  return h;
-}
-function renderClientList(){
-  let h='<div class="card"><h2>Клиенты</h2><div class="grid">';
-  S.clients.forEach((c,i)=>{
-    const p=S.prog[i];
-    h+='<div class="day" style="cursor:pointer" onclick="S.active='+i+';save();render()">'
-      +'<h4>'+esc(c.name)+'</h4><div>'+condBadges(i,false)+'</div>'
-      +'<div class="mut" style="margin-top:6px">'+(p&&p.sent?'программа отправлена':'программы нет')+'</div></div>';
-  });
-  h+='</div></div>';
-  h+='<div class="card"><h3>Новый клиент</h3>'
-    +'<div class="row"><input id="ncName" placeholder="Имя клиента"></div>'
-    +'<div class="row" style="margin-top:8px">'+condSelect(-1)
-    +'<div id="ncBadges">'+newConds.map((c,i)=>{
-      const cd=CONDS.find(x=>x.id===c.id); return '<span class="badge">'+esc(cd.n+' · '+c.opt)+' <b class="x" onclick="rmNewCond('+i+')">✕</b></span>';
-    }).join('')+'</div></div>'
-    +'<div style="margin-top:10px"><button onclick="addClient()">Добавить</button></div></div>';
-  return h;
-}
-function rmNewCond(i){ newConds.splice(i,1); render(); }
-function addClient(){
-  const n=document.getElementById('ncName').value.trim();
-  if(!n){ alert('Введите имя'); return; }
-  S.clients.push({name:n, conds:newConds.slice()}); newConds=[];
-  save(); render();
-}
-function tabProg(ci){
-  const p=S.prog[ci]||(S.prog[ci]={goal:'Похудение', days:null, sent:false});
-  const bl=blockedTags(S.clients[ci]); const m=modes(S.clients[ci]);
-  let h='<div class="card"><div class="row"><b>Цель:</b>'
-    +'<select onchange="setGoal(this.value)">'+GOALS.map(g=>'<option '+(p.goal===g?'selected':'')+'>'+g+'</option>').join('')+'</select>'
-    +'<button onclick="genDraft('+ci+')">Сгенерировать черновик</button>'
-    +(m.walkOnly?'<span class="badge b">острая фаза: только ходьба и восстановление</span>':'')
-    +(m.light?'<span class="badge info">облегчённый режим: подходы и кардио снижены</span>':'')
-    +'</div><div class="mut" style="margin-top:6px">Библиотека: '+EX.length+' упражнений. Заблокировано по ограничениям: '+EX.filter(e=>isBlocked(e,bl)).length+' из '+EX.length+'</div></div>';
-  if(!p.days){ h+='<div class="card"><div class="mut">Черновик ещё не сгенерирован. Нажмите кнопку выше или соберите неделю вручную.</div></div>'; return h; }
-  h+='<div class="grid">';
-  p.days.forEach((d,di)=>{
-    if(d.type==='rest'){
-      h+='<div class="day rest"><h4>'+DAYS[di]+' · отдых</h4>'
-        +'<input style="width:100%" value="'+esc(d.rec)+'" onchange="setRec('+di+',this.value)"></div>';
-    } else {
-      h+='<div class="day"><h4>'+DAYS[di]+' · тренировка <span class="mut">('+d.items.length+'/10)</span></h4>';
-      d.items.forEach((it,ii)=>{
-        const ex=EX_BY_ID[it.eid]; if(!ex) return;
-        h+='<div class="item"><div><div>'+esc(ex.n)+'</div><div class="mut">'+esc(T[ex.t])+(it.mins?' · '+it.mins+' мин':'')+'</div></div>'
-          +'<div class="row"><input type="text" style="width:64px" value="'+esc(it.sets)+'" onchange="setSets('+di+','+ii+',this.value)">'
-          +'<button class="mini dan" onclick="rmItem('+di+','+ii+')">✕</button></div></div>';
-      });
-      if(srch.di===di){
-        h+='<div class="srch"><div class="row"><b>Поиск по '+EX.length+' упражнениям</b>'
-          +'<button class="mini sec" onclick="closeSearch()">Закрыть</button></div>'
-          +'<input id="srIn" placeholder="Начните печатать: прис…, планка, ходьба…" oninput="upSearch(this.value)" onfocus="this.select()">'
-          +'<div class="srList" id="srList">'+searchListHTML()+'</div></div>';
-      } else {
-        h+='<button class="mini sec" style="margin-top:6px;width:100%" onclick="openSearch('+di+')">+ Добавить упражнение</button>';
+function genDraft(ci) {
+  const cl = S.clients[ci];
+  const blocked = blockedTags(cl);
+  const m = modes(cl);
+  const goalKey = S.prog[ci]?.goal || 'Общая форма';
+  const goal = GOALS[goalKey] || GOALS['Общая форма'];
+  const intensity = S.prog[ci]?.intensity || 1.0;
+  const volume = S.prog[ci]?.volume || 1.0;
+  const frequency = S.prog[ci]?.frequency || 3;
+  const exs = getEx();
+  const days = [];
+  
+  // Выбор дней недели в зависимости от частоты
+  const allDays = [0,1,2,3,4,5,6];
+  const trainDays = allDays.filter((_,i) => i % Math.ceil(7/frequency) === 0).slice(0, frequency);
+  
+  for (let d = 0; d < 7; d++) {
+    if (!trainDays.includes(d)) { days.push({ type:'rest', rec:'Прогулка' }); continue; }
+    if (m.walkOnly) { days.push({ type:'train', items:[{eid:'k1', sets:1, reps:1, weight:0, mins:30}] }); continue; }
+    const usedBase = new Set();
+    const items = [];
+    
+    function pick(sec, count) {
+      const pool = exs.filter(e => e.t===sec && !e.tags.some(t=>blocked.has(t)));
+      let c = 0;
+      for (const e of pool) {
+        if (c >= Math.max(1, Math.round(count*volume))) break;
+        if (usedBase.has(e.base)) continue;
+        // Расчёт параметров
+        let sets = goal.sets, reps = goal.reps, weight = 0;
+        if (m.light) { sets = Math.max(1, sets-1); reps = Math.round(reps*0.8); }
+        sets = Math.max(1, Math.round(sets*intensity));
+        reps = Math.max(3, Math.round(reps*intensity));
+        if (goal.pct > 0 && sec !== 'warm' && sec !== 'cool' && sec !== 'cardio') {
+          // Приблизительный вес — от среднего, тренер потом поправит
+          weight = Math.round(goal.pct * 0.4);
+        }
+        items.push({ eid:e.id, sets, reps, weight });
+        usedBase.add(e.base); c++;
       }
-      h+='</div>';
     }
-  });
-  h+='</div><div class="card" style="margin-top:14px"><div class="row">'
-    +'<button onclick="S.prog['+ci+'].sent=true;save();render()">Сохранить и отправить клиенту</button>'
-    +(p.sent?'<span class="okbox" style="margin:0">Отправлено: клиент видит план у себя</span>':'')
-    +'</div><div class="mut" style="margin-top:6px">В реальном продукте клиент получает ссылку/пуш-уведомление.</div></div>';
-  return h;
-}
-function openSearch(di){ srch.di=di; srch.q=''; render(); setTimeout(()=>{ const el=document.getElementById('srIn'); if(el) el.focus(); },0); }
-function closeSearch(){ srch.di=null; render(); }
-function searchListHTML(){
-  const bl=blockedTags(S.clients[S.active]);
-  const q=srch.q.trim().toLowerCase();
-  let pool=EX;
-  if(q) pool=EX.filter(e=>e.n.toLowerCase().includes(q));
-  const found=pool.slice(0,60);
-  let h='';
-  if(found.length===0) h='<div class="mut">Ничего не найдено</div>';
-  Object.keys(T).forEach(t=>{
-    const grp=found.filter(e=>e.t===t);
-    if(!grp.length) return;
-    h+='<div class="sg">'+T[t]+' ('+grp.length+')</div>';
-    grp.forEach(e=>{
-      const bl_=isBlocked(e,bl);
-      h+='<div class="sx'+(bl_?' blocked':'')+'" '+(bl_?'onclick="blockWarn(\''+e.id+'\')"':'onclick="addFromSearch(\''+e.id+'\')"')+'>'+esc(e.n)+' <span class="mut">'+esc(e.s)+'</span>'+(bl_?' — противопоказано':'')+'</div>';
-    });
-  });
-  if(pool.length>found.length) h+='<div class="mut" style="margin-top:4px">Показаны первые 60 из '+pool.length+' — уточните запрос</div>';
-  return h;
-}
-function upSearch(q){
-  srch.q=q;
-  const box=document.getElementById('srList');
-  if(box) box.innerHTML=searchListHTML();
-}
-function blockWarn(eid){
-  const bl=blockedTags(S.clients[S.active]);
-  alert('Противопоказано этому клиенту: '+whyBlocked(EX_BY_ID[eid],bl));
-}
-function addFromSearch(eid){
-  const di=srch.di; if(di===null) return;
-  const p=S.prog[S.active];
-  if(p.days[di].items.length>=10){ alert('Максимум 10 упражнений на день — тренировка перегружена.'); return; }
-  const ex=EX_BY_ID[eid];
-  p.days[di].items.push({eid:eid, sets:ex.s||'3×10'});
-  save(); render();
-}
-function setGoal(v){ S.prog[S.active].goal=v; save(); }
-function setRec(di,v){ S.prog[S.active].days[di].rec=v; save(); }
-function setSets(di,ii,v){ S.prog[S.active].days[di].items[ii].sets=v; save(); }
-function rmItem(di,ii){ S.prog[S.active].days[di].items.splice(ii,1); save(); render(); }
-function tabRep(ci){
-  const wl=S.wlog[ci]||[];
-  let h='<div class="card"><h2>Отчёты: '+esc(S.clients[ci].name)+'</h2>';
-  if(wl.length>1){
-    const ws=wl.map(x=>x.w), mn=Math.min(...ws)-2, mx=Math.max(...ws)+2;
-    let pts=wl.map((x,i)=>(i/(wl.length-1)*260+10)+','+(120-((x.w-mn)/(mx-mn))*100)).join(' ');
-    h+='<h3>Вес</h3><svg class="chart" viewBox="0 0 280 140"><polyline fill="none" stroke="#2f6fed" stroke-width="2" points="'+pts+'"/>'
-      +wl.map((x,i)=>'<circle cx="'+(i/(wl.length-1)*260+10)+'" cy="'+(120-((x.w-mn)/(mx-mn))*100)+'" r="3" fill="#2f6fed"/>').join('')+'</svg>'
-      +'<div class="mut">от '+ws[0]+' до '+ws[ws.length-1]+' кг</div>';
-  } else h+='<div class="mut">Записей веса пока мало — график появится, когда клиент заполнит вес хотя бы дважды.</div>';
-  const hist=S.hist[ci]||[];
-  h+='<h3 style="margin-top:14px">Активность</h3><div class="mut">Выполнено дней с активностью: '+hist.length+'</div>';
-  const cis=S.ci[ci]||[];
-  h+='<h3 style="margin-top:14px">Чек-ины клиента</h3><ul class="feed">';
-  if(cis.length===0) h+='<li class="mut">Пока пусто</li>';
-  cis.slice(-5).reverse().forEach(x=>{ h+='<li><b>'+esc(x.d)+'</b> — '+esc(x.feel)+(x.note?', «'+esc(x.note)+'»':'')+'</li>'; });
-  h+='</ul>';
-  const vs=S.vid[ci]||[];
-  h+='<h3 style="margin-top:14px">Видео техники</h3>';
-  if(vs.length===0) h+='<div class="mut">Видео пока не загружены</div>';
-  vs.forEach((v,vi)=>{
-    h+='<div class="row" style="margin:8px 0"><div class="frame" id="fr'+vi+'" onclick="addMark('+vi+',event)">кадр видео: '+esc(v.name)
-      +v.marks.map(mk=>'<span class="cnum" style="left:'+mk.x+'%;top:'+mk.y+'%">'+mk.n+'</span>').join('')
-      +'</div><div><ul class="feed">'+v.marks.map(mk=>'<li><b>'+mk.n+'.</b> '+esc(mk.txt)+'</li>').join('')+'</ul></div></div>';
-  });
-  return h+'</div>';
-}
-function addMark(vi,ev){
-  const txt=prompt('Замечание по технике:'); if(!txt) return;
-  const fr=ev.currentTarget.getBoundingClientRect();
-  const x=Math.round((ev.clientX-fr.left)/fr.width*100), y=Math.round((ev.clientY-fr.top)/fr.height*100);
-  const v=S.vid[S.active][vi]; const n=v.marks.length+1;
-  v.marks.push({x:x,y:y,n:n,txt:txt}); save(); render();
-}
-function tabBill(ci){
-  let h='<div class="card"><h2>Счета</h2><div class="row"><input id="biAmt" type="number" placeholder="Сумма, ₽"><input id="biCmt" placeholder="Комментарий (например: абонемент на месяц)"><button onclick="mkBill()">Выставить счёт</button></div><ul class="feed" style="margin-top:10px">';
-  const bills=S.invoices.filter(b=>b.ci===ci);
-  if(bills.length===0) h+='<li class="mut">Счетов нет</li>';
-  bills.forEach(b=>{ h+='<li><b>'+b.amt+' ₽</b> — '+esc(b.cmt)+' · '+(b.paid?'<span style="color:var(--ok)">оплачен</span>':'ожидает оплаты')+'</li>'; });
-  return h+'</ul></div>';
-}
-function mkBill(){
-  const a=+document.getElementById('biAmt').value, c=document.getElementById('biCmt').value;
-  if(!a){ alert('Укажите сумму'); return; }
-  S.invoices.push({ci:S.active, amt:a, cmt:c, paid:false}); save(); render();
+    pick('warm', 2); pick('low', goal.low); pick('up', goal.up); pick('core', goal.core);
+    if (goal.cardio > 0) pick('cardio', goal.cardio);
+    pick('cool', 1);
+    days.push({ type:'train', items });
+  }
+  S.prog[ci] = { goal: goalKey, week: S.prog[ci]?.week || 1, days, sent:false, intensity, volume, frequency };
+  save(); renderApp(); toast('Программа сгенерирована','ok');
 }
 
-/* ================= РЕНДЕР: КЛИЕНТ ================= */
-let ci0=0;
-function renderClient(){
-  if(ci0>=S.clients.length) ci0=0;
-  const cl=S.clients[ci0]; const p=S.prog[ci0];
-  const wd=(new Date().getDay()+6)%7; const day=p&&p.days?p.days[wd]:null;
-  let h='<div class="card"><h2>'+esc(cl.name)+' — план на сегодня ('+DAYS[wd]+')</h2>';
-  h+=condBadges(ci0,false);
-  if(!day){ h+='<div class="mut" style="margin-top:10px">Программа ещё не назначена.</div></div>'; h+=clientExtras(ci0); return h; }
-  if(day.type==='rest'){
-    h+='<div class="okbox" style="margin-top:10px">Сегодня день отдыха. Рекомендация: '+esc(day.rec)+'</div>'
-      +'<div class="row" style="margin-top:8px"><button class="sec" onclick="doneRest()">Я выполнил прогулку ✓</button></div>';
-  } else {
-    const done=S.done[ci0]&&S.done[ci0][wd]?S.done[ci0][wd]:{};
-    const nd=day.items.filter((_,i)=>done[i]).length;
-    h+='<div class="okbox" style="margin-top:10px">Выполнено '+nd+' из '+day.items.length+'</div>';
-    day.items.forEach((it,i)=>{
-      const ex=EX_BY_ID[it.eid]; if(!ex) return;
-      h+='<div class="item"><div><label><input type="checkbox" '+(done[i]?'checked':'')+' onchange="toggleDone('+wd+','+i+')"> '+esc(ex.n)+'</label>'
-        +'<div class="mut">'+esc(T[ex.t])+' · '+(it.mins?it.mins+' мин':esc(it.sets))+(ex.eq?' · инвентарь: '+esc(ex.eq):'')+'</div>'
-        +'<div class="mut">'+esc(ex.c)+'</div></div>'
-        +(ex.t==='cardio'?'':'<button class="mini sec" onclick="startTimer(60,\'tm'+i+'\')">Отдых</button><span id="tm'+i+'" class="big mut">—</span>')
-        +'</div>';
-    });
-    h+='<h3 style="margin-top:12px">Как самочувствие?</h3><div class="row">'
-      +'<select id="ciFeel"><option>Отлично</option><option>Нормально</option><option>Устал(а)</option><option>Что-то болит</option></select>'
-      +'<input id="ciNote" placeholder="Комментарий (необязательно)"><button onclick="sendCheckin()">Отправить тренеру</button></div>';
-    h+='<h3 style="margin-top:12px">Видео техники</h3><div class="row"><input type="file" id="vidIn" onchange="upVideo(this)"></div>';
-  }
-  h+='</div>';
-  h+=clientExtras(ci0);
-  return h;
-}
-function clientExtras(ci){
-  let h='<div class="card"><h3>Мой вес</h3><div class="row"><input id="wIn" type="number" step="0.1" placeholder="кг"><button onclick="logWeight()">Записать</button></div>'
-    +((S.wlog[ci]||[]).length?'<div class="mut" style="margin-top:6px">Последняя запись: '+S.wlog[ci][S.wlog[ci].length-1].w+' кг</div>':'')+'</div>';
-  const bills=S.invoices.filter(b=>b.ci===ci&&!b.paid);
-  if(bills.length){ h+='<div class="card"><h3>Счета к оплате</h3><ul class="feed">';
-    bills.forEach(b=>{ h+='<li><b>'+b.amt+' ₽</b> — '+esc(b.cmt)+' <button class="mini" onclick="payBill('+S.invoices.indexOf(b)+')">Оплатить</button></li>'; });
-    h+='</ul></div>'; }
-  const vs=S.vid[ci]||[];
-  if(vs.length){ h+='<div class="card"><h3>Разбор от тренера</h3>';
-    vs.forEach(v=>{ h+='<div class="frame" style="cursor:default">кадр видео: '+esc(v.name)
-      +v.marks.map(mk=>'<span class="cnum" style="cursor:default;left:'+mk.x+'%;top:'+mk.y+'%">'+mk.n+'</span>').join('')
-      +'</div><ul class="feed">'+v.marks.map(mk=>'<li><b>'+mk.n+'.</b> '+esc(mk.txt)+'</li>').join('')+'</ul>'; });
-    h+='</div>'; }
-  return h;
-}
-function toggleDone(wd,i){
-  S.done[ci0]=S.done[ci0]||{};
-  const dd=S.done[ci0]; dd[wd]=dd[wd]||{}; dd[wd][i]=!dd[wd][i];
-  const day=S.prog[ci0].days[wd];
-  if(day.items.every((_,k)=>dd[wd][k])){
-    const d=new Date().toLocaleDateString('ru-RU');
-    S.hist[ci0]=S.hist[ci0]||[];
-    if(!S.hist[ci0].includes(d)) S.hist[ci0].push(d);
-  }
-  save(); render();
-}
-function doneRest(){
-  const d=new Date().toLocaleDateString('ru-RU');
-  S.hist[ci0]=S.hist[ci0]||[]; if(!S.hist[ci0].includes(d)) S.hist[ci0].push(d);
-  save(); render();
-}
-function sendCheckin(){
-  const f=document.getElementById('ciFeel').value, n=document.getElementById('ciNote').value;
-  S.ci[ci0]=S.ci[ci0]||[];
-  S.ci[ci0].push({d:new Date().toLocaleDateString('ru-RU'), feel:f, note:n});
-  save(); render();
-}
-function logWeight(){
-  const w=+document.getElementById('wIn').value; if(!w) return;
-  S.wlog[ci0]=S.wlog[ci0]||[];
-  S.wlog[ci0].push({d:new Date().toLocaleDateString('ru-RU'), w:w});
-  save(); render();
-}
-function upVideo(inp){
-  if(!inp.files[0]) return;
-  S.vid[ci0]=S.vid[ci0]||[];
-  S.vid[ci0].push({name:inp.files[0].name, marks:[]});
-  save(); render();
-}
-function payBill(bi){ S.invoices[bi].paid=true; save(); render(); }
-let tmr=null;
-function startTimer(sec,spanId){
-  if(tmr) clearInterval(tmr);
-  let left=sec; const el=document.getElementById(spanId);
-  el.textContent=left+' с';
-  tmr=setInterval(()=>{ left--; if(left<=0){ clearInterval(tmr); el.textContent='Готово'; } else el.textContent=left+' с'; },1000);
-}
-
-/* ================= ЗАПУСК ================= */
-load();
-try{ render(); }catch(e){
-  document.getElementById('app').innerHTML='<div class="err"><b>Ошибка запуска:</b> '+esc(e.message)
-    +'<div style="margin-top:10px"><button onclick="resetAll()">Сбросить демо-данные</button></div></div>';
-}
+initAuth();
 </script>
 </body>
 </html>
