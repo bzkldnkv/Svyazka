@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Связка PRO","short_name":"Связка","start_url":"./","display":"standalone","background_color":"%230a0a0f","theme_color":"%2300FFAA"}'>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 16a6 6 0 016-6h4a6 6 0 010 12h-4a6 6 0 01-6-6z' fill='none' stroke='%2300FFAA' stroke-width='3'/%3E%3C/svg%3E">
 <title>Связка PRO — Платформа тренера</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1c1c28;--bg4:#252533;--tx:#fff;--tx2:#8b8b9a;--line:#2a2a3a;--acc:#00FFAA;--acc2:#00B4DB;--bad:#ff4d6d;--warn:#ffb800;--info:#4f9eff;--rad:18px;--rad-sm:10px;--sh:0 10px 40px rgba(0,0,0,.6);--sh-sm:0 4px 12px rgba(0,0,0,.3);--sidebar-w:280px}
-body.light{--bg:#f8f9fb;--bg2:#fff;--bg3:#f0f1f5;--bg4:#e4e6ec;--tx:#0a0a0f;--tx2:#6b6b7b;--line:#e0e2ea;--acc:#0891b2;--acc2:#14b8a6;--sh:0 10px 40px rgba(0,0,0,.08);--sh-sm:0 4px 12px rgba(0,0,0,.06)}
+:root{--bg:#0a0a0f;--bg2:#12121a;--bg3:#1c1c28;--bg4:#252533;--tx:#fff;--tx2:#8b8b9a;--line:#2a2a3a;--acc:#00FFAA;--acc2:#00B4DB;--bad:#ff4d6d;--warn:#ffb800;--info:#4f9eff;--rad:18px;--sh:0 10px 40px rgba(0,0,0,.6);--sh-sm:0 4px 12px rgba(0,0,0,.3)}
+body.light{--bg:#f8f9fb;--bg2:#fff;--bg3:#f0f1f5;--bg4:#e4e6ec;--tx:#0a0a0f;--tx2:#6b6b7b;--line:#e0e2ea;--acc:#0891b2;--acc2:#14b8a6}
 body[data-accent="violet"]{--acc:#a855f7;--acc2:#d946ef}
 body[data-accent="orange"]{--acc:#f97316;--acc2:#fb923c}
 body[data-accent="blue"]{--acc:#3b82f6;--acc2:#06b6d4}
@@ -21,24 +25,22 @@ button:active{transform:scale(.97)}
 button.sec{background:var(--bg3);color:var(--tx);border:1px solid var(--line);box-shadow:none}
 button.sec:hover{border-color:var(--tx2);transform:translateY(-1px);box-shadow:var(--sh-sm)}
 button.dan{background:rgba(255,77,109,.12);color:var(--bad);border:1px solid rgba(255,77,109,.25);box-shadow:none}
-button.dan:hover{background:rgba(255,77,109,.2)}
 button.icon{padding:8px;border-radius:8px;background:transparent;color:var(--tx2);border:1px solid transparent;box-shadow:none}
 button.icon:hover{background:var(--bg3);color:var(--tx);transform:none;box-shadow:none}
 button.sm{padding:7px 14px;font-size:13px}
 input,select,textarea{background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--tx);font-size:14px;outline:none;transition:.2s;width:100%;font-family:inherit}
 input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(0,255,170,.1)}
-select{cursor:pointer;padding-right:32px}
-textarea{resize:vertical}
+select{cursor:pointer;padding-right:32px}textarea{resize:vertical}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;background:var(--bg3);border:1px solid var(--line)}
 .badge.acc{background:rgba(0,255,170,.12);color:var(--acc);border-color:rgba(0,255,170,.3)}
 .badge.bad{background:rgba(255,77,109,.12);color:var(--bad);border-color:rgba(255,77,109,.3)}
 .badge.warn{background:rgba(255,184,0,.12);color:var(--warn);border-color:rgba(255,184,0,.3)}
 .badge.info{background:rgba(79,158,255,.12);color:var(--info);border-color:rgba(79,158,255,.3)}
 .badge .x{cursor:pointer;opacity:.7}.badge .x:hover{opacity:1}
-.mut{color:var(--tx2)}.row{display:flex;gap:12px;align-items:center}.flex-between{display:flex;justify-content:space-between;align-items:center}.wrap{flex-wrap:wrap}.gap8{gap:8px}.gap16{gap:16px}
-.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:999;opacity:0;pointer-events:none;transition:opacity .3s}
+.mut{color:var(--tx2)}.row{display:flex;gap:12px;align-items:center}.flex-between{display:flex;justify-content:space-between;align-items:center}.wrap{flex-wrap:wrap}.gap8{gap:8px}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:999;opacity:0;pointer-events:none;transition:.3s}
 .sidebar-overlay.open{opacity:1;pointer-events:auto}
-.sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--line);padding:24px;display:flex;flex-direction:column;z-index:1000;position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);transition:transform .3s cubic-bezier(0.4,0,0.2,1);overflow-y:auto}
+.sidebar{width:280px;background:var(--bg2);border-right:1px solid var(--line);padding:24px;display:flex;flex-direction:column;z-index:1000;position:fixed;top:0;bottom:0;left:0;transform:translateX(-100%);transition:transform .3s cubic-bezier(0.4,0,0.2,1);overflow-y:auto}
 .sidebar.open{transform:translateX(0)}
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;width:100%}
 .topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--bg2);flex-shrink:0}
@@ -49,10 +51,11 @@ textarea{resize:vertical}
 .logo{font-size:22px;font-weight:900;letter-spacing:-.8px;display:flex;align-items:center;gap:10px;margin-bottom:32px;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo svg{width:28px;height:28px;color:var(--acc);flex-shrink:0}
 .nav{display:flex;flex-direction:column;gap:4px}
-.nav-item{padding:12px 16px;border-radius:10px;color:var(--tx2);font-weight:600;font-size:14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:12px}
+.nav-item{padding:12px 16px;border-radius:10px;color:var(--tx2);font-weight:600;font-size:14px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:12px;position:relative}
 .nav-item:hover{background:var(--bg3);color:var(--tx)}
 .nav-item.on{background:linear-gradient(135deg,rgba(0,255,170,.15),rgba(0,180,219,.08));color:var(--acc);border-left:3px solid var(--acc)}
 .nav-item svg{width:18px;height:18px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--bad);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:10px;min-width:20px;text-align:center}
 .user-card{margin-top:auto;padding:14px;background:var(--bg3);border-radius:12px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);margin-top:24px}
 .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0}
 h1{font-size:28px;font-weight:900;letter-spacing:-.8px;margin-bottom:8px}
@@ -68,9 +71,7 @@ h3{font-size:16px;font-weight:700;margin-bottom:12px}
 .b-sub{font-size:13px;margin-top:12px;font-weight:600;display:flex;align-items:center;gap:6px}
 .grid-clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .client-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);padding:24px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
-.client-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,170,.05),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
 .client-card:hover{border-color:var(--acc);box-shadow:0 8px 30px rgba(0,255,170,.12)}
-.client-card:hover::after{opacity:1}
 .client-name{font-size:18px;font-weight:800;letter-spacing:-.3px}
 .client-stats{display:flex;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .stat-item{display:flex;flex-direction:column;gap:4px}
@@ -79,20 +80,21 @@ h3{font-size:16px;font-weight:700;margin-bottom:12px}
 .program-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
 .day-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
 .day-card:hover{border-color:var(--bg4)}
-.day-card.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 8px 30px rgba(0,255,170,.15)}
+.day-card.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .day-head{padding:14px 18px;background:var(--bg3);display:flex;justify-content:space-between;align-items:center;font-weight:800;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:-.2px}
 .day-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
 .ex-row{display:flex;align-items:center;gap:10px;padding:12px;background:var(--bg);border-radius:10px;border:1px solid transparent;transition:.2s;flex-wrap:wrap}
 .ex-row:hover{border-color:var(--line);background:var(--bg3)}
+.ex-row[draggable]{cursor:grab}
+.ex-row.dragging{opacity:.3;border:2px dashed var(--acc)}
 .ex-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:800}
 .ex-info{flex:1;min-width:120px}
-.ex-name{font-weight:700;font-size:13px;letter-spacing:-.2px}
+.ex-name{font-weight:700;font-size:13px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ex-desc{font-size:11px;color:var(--tx2);margin-top:3px;font-weight:500}
 .ex-fields{display:flex;gap:6px;align-items:center;flex-shrink:0}
 .ex-field{display:flex;flex-direction:column;gap:2px}
 .ex-field-label{font-size:9px;color:var(--tx2);font-weight:700;text-transform:uppercase;letter-spacing:.3px;text-align:center}
 .ex-input{width:54px;padding:6px 4px;text-align:center;font-weight:800;font-size:12px;background:var(--bg3);border:1px solid var(--line);border-radius:6px}
-.ex-input:focus{border-color:var(--acc)}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
 .overlay.open{display:flex}
 .modal{background:var(--bg2);border:1px solid var(--line);border-radius:22px;width:100%;max-width:640px;box-shadow:0 30px 80px rgba(0,0,0,.7);animation:pop .25s cubic-bezier(.3,1.5,.5,1);max-height:90vh;display:flex;flex-direction:column}
@@ -101,31 +103,40 @@ h3{font-size:16px;font-weight:700;margin-bottom:12px}
 .m-head b{font-size:18px;font-weight:800;letter-spacing:-.3px}
 .m-body{padding:22px 26px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;flex:1}
 .m-foot{padding:18px 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--line);color:var(--tx);padding:14px 22px;border-radius:12px;font-weight:600;box-shadow:var(--sh);transform:translateY(80px);opacity:0;transition:.4s cubic-bezier(.3,1.3,.5,1);z-index:3000;display:flex;align-items:center;gap:12px;font-size:14px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg3);border:1px solid var(--line);color:var(--tx);padding:14px 22px;border-radius:12px;font-weight:600;box-shadow:var(--sh);transform:translateY(80px);opacity:0;transition:.4s cubic-bezier(.3,1.3,.5,1);z-index:3000;display:flex;align-items:center;gap:12px;font-size:14px;max-width:340px}
 .toast.show{transform:translateY(0);opacity:1}
 .toast::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);flex-shrink:0}
 .toast.bad::before{background:var(--bad)}
-#login{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(800px 400px at 50% 0%,rgba(0,255,170,.08),transparent 70%)}
-.login-box{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:44px;width:100%;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative;overflow:hidden}
-.login-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc))}
+.toast.warn::before{background:var(--warn)}
+#login,#onboarding{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(800px 400px at 50% 0%,rgba(0,255,170,.08),transparent 70%);padding:20px;overflow-y:auto}
+.login-box,.onb-box{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:44px;width:100%;max-width:440px;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.login-box::before,.onb-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc))}
 .login-tabs{display:flex;gap:6px;margin-bottom:26px;background:var(--bg);padding:5px;border-radius:12px}
 .login-tab{flex:1;padding:11px;text-align:center;border-radius:8px;cursor:pointer;font-weight:700;color:var(--tx2);transition:.2s;font-size:14px}
 .login-tab.on{background:var(--bg3);color:var(--tx);box-shadow:var(--sh-sm)}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
-.tab{padding:12px 20px;cursor:pointer;font-weight:700;color:var(--tx2);border-bottom:2px solid transparent;transition:.2s;font-size:14px;white-space:nowrap}
-.tab:hover{color:var(--tx)}
-.tab.on{color:var(--acc);border-color:var(--acc)}
+.onb-progress{display:flex;gap:6px;margin-bottom:32px}
+.onb-progress span{flex:1;height:4px;background:var(--bg3);border-radius:2px;transition:.3s}
+.onb-progress span.on{background:var(--acc)}
+.onb-step{display:none}.onb-step.on{display:block;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.onb-icon{font-size:64px;text-align:center;margin-bottom:20px}
+.onb-title{font-size:26px;font-weight:900;letter-spacing:-.8px;margin-bottom:10px;text-align:center}
+.onb-sub{color:var(--tx2);font-size:14px;text-align:center;margin-bottom:28px;line-height:1.6}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 18px;cursor:pointer;font-weight:700;color:var(--tx2);border-bottom:2px solid transparent;transition:.2s;font-size:14px;white-space:nowrap}
+.tab:hover{color:var(--tx)}.tab.on{color:var(--acc);border-color:var(--acc)}
 .sticky-note{background:linear-gradient(135deg,rgba(255,184,0,.1),rgba(255,184,0,.05));border:1px solid rgba(255,184,0,.3);padding:16px 20px;border-radius:14px;color:var(--warn);font-size:14px;line-height:1.6;position:relative}
 .week-nav{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
 .week-grid{display:grid;grid-template-columns:repeat(7,minmax(170px,1fr));gap:12px;overflow-x:auto;padding-bottom:12px}
-.day-col{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;min-height:320px;transition:.2s}
-.day-col.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 4px 20px rgba(0,255,170,.15)}
+.day-col{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;min-height:320px}
+.day-col.today{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .day-name{font-weight:800;text-transform:uppercase;font-size:11px;color:var(--tx2);letter-spacing:1.2px}
-.day-date{font-weight:800;font-size:15px;margin-bottom:10px;letter-spacing:-.3px}
+.day-date{font-weight:800;font-size:15px;margin-bottom:10px}
 .session-card{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:8px;cursor:pointer;transition:.2s;border-left:3px solid var(--acc)}
-.session-card:hover{background:var(--bg4);transform:translateX(2px)}
+.session-card:hover{background:var(--bg4)}
 .session-time{font-weight:800;font-size:11px;color:var(--acc);letter-spacing:.5px}
-.session-title{font-weight:700;font-size:13px;margin-top:4px;letter-spacing:-.2px}
+.session-title{font-weight:700;font-size:13px;margin-top:4px}
 .session-meta{font-size:11px;color:var(--tx2);margin-top:5px;font-weight:600}
 .empty-state{text-align:center;padding:60px 20px;color:var(--tx2)}
 .empty-state svg{width:64px;height:64px;margin-bottom:16px;opacity:.4}
@@ -135,67 +146,168 @@ h3{font-size:16px;font-weight:700;margin-bottom:12px}
 .slider-group label b{color:var(--acc);font-weight:800}
 input[type=range]{-webkit-appearance:none;width:100%;height:6px;background:var(--bg3);border-radius:3px;outline:none;padding:0;border:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--acc);border-radius:50%;cursor:pointer;box-shadow:0 2px 8px rgba(0,255,170,.4)}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acc);border-radius:50%;cursor:pointer;border:none}
 .color-swatches{display:flex;gap:8px}
 .swatch{width:36px;height:36px;border-radius:10px;cursor:pointer;transition:.2s;border:2px solid transparent}
 .swatch:hover{transform:scale(1.1)}
 .swatch.on{border-color:var(--tx);box-shadow:0 0 0 2px var(--bg2),0 0 0 4px var(--tx)}
-.goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.goal-card{padding:14px;background:var(--bg);border:2px solid var(--line);border-radius:12px;cursor:pointer;transition:.2s;text-align:center}
-.goal-card:hover{border-color:var(--bg4)}
-.goal-card.on{border-color:var(--acc);background:rgba(0,255,170,.08);box-shadow:0 0 0 3px rgba(0,255,170,.1)}
-.goal-card b{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
-.goal-card span{font-size:11px;color:var(--tx2)}
-@media(max-width:860px){.week-grid{grid-template-columns:repeat(7,minmax(220px,1fr))}h1{font-size:24px}.content{padding:20px 16px}.topbar{padding:0 16px}}
+.tmpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tmpl-card{padding:18px;background:var(--bg);border:2px solid var(--line);border-radius:14px;cursor:pointer;transition:.2s;text-align:center}
+.tmpl-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.tmpl-card .icon{font-size:32px;margin-bottom:8px}
+.tmpl-card b{display:block;font-size:14px;font-weight:800;margin-bottom:4px}
+.tmpl-card span{font-size:11px;color:var(--tx2)}
+.chat-box{display:flex;flex-direction:column;height:calc(100vh - 250px);min-height:400px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.chat-header{padding:16px 20px;border-bottom:1px solid var(--line);background:var(--bg3)}
+.chat-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{max-width:75%;padding:11px 15px;border-radius:14px;font-size:14px;line-height:1.5;word-wrap:break-word}
+.chat-msg.me{background:var(--acc);color:#000;margin-left:auto;border-bottom-right-radius:4px;font-weight:500}
+.chat-msg.them{background:var(--bg3);color:var(--tx);border-bottom-left-radius:4px;border:1px solid var(--line)}
+.chat-msg-time{font-size:10px;opacity:.6;margin-top:4px;display:block}
+.chat-input{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:10px;background:var(--bg3)}
+.chat-input input{flex:1;background:var(--bg2)}
+.chat-list{display:flex;flex-direction:column;gap:8px}
+.chat-item{padding:14px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.2s}
+.chat-item:hover{border-color:var(--acc)}
+.chat-item.unread{border-color:var(--acc);background:rgba(0,255,170,.04)}
+.chat-preview{font-size:13px;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+.chart-container{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rad);padding:20px;margin-bottom:16px}
+.chart-svg{width:100%;height:180px}
+.measure-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.measure-form label{font-size:11px;color:var(--tx2);font-weight:700;text-transform:uppercase;display:block;margin-bottom:4px;letter-spacing:.3px}
+/* NEW: Client components */
+.quote-card{background:linear-gradient(135deg,rgba(0,255,170,.12),rgba(0,180,219,.06));border:1px solid rgba(0,255,170,.2);border-radius:var(--rad);padding:20px 24px;margin-bottom:20px;position:relative}
+.quote-card .q-text{font-size:15px;font-weight:600;line-height:1.6;font-style:italic;margin-bottom:8px}
+.quote-card .q-author{font-size:12px;color:var(--tx2);font-weight:600}
+.mood-picker{display:flex;gap:8px;margin-bottom:16px}
+.mood-btn{flex:1;padding:14px 4px;background:var(--bg3);border:2px solid transparent;border-radius:12px;cursor:pointer;text-align:center;transition:.2s;user-select:none}
+.mood-btn:hover{background:var(--bg4);transform:translateY(-2px)}
+.mood-btn.on{border-color:var(--acc);background:rgba(0,255,170,.1)}
+.mood-btn .emoji{font-size:26px;display:block;margin-bottom:4px}
+.mood-btn .lbl{font-size:10px;font-weight:700;color:var(--tx2)}
+.rpe-scale{display:flex;gap:4px}
+.rpe-btn{flex:1;padding:10px 2px;background:var(--bg3);border:2px solid transparent;border-radius:8px;cursor:pointer;text-align:center;font-weight:800;font-size:13px;transition:.2s;color:var(--tx2)}
+.rpe-btn:hover{background:var(--bg4)}
+.rpe-btn.on{border-color:var(--acc);background:rgba(0,255,170,.1);color:var(--acc)}
+.rpe-btn.low.on{border-color:var(--info);background:rgba(79,158,255,.1);color:var(--info)}
+.rpe-btn.high.on{border-color:var(--bad);background:rgba(255,77,109,.1);color:var(--bad)}
+.water-widget{background:linear-gradient(135deg,rgba(79,158,255,.12),rgba(79,158,255,.04));border:1px solid rgba(79,158,255,.2);border-radius:var(--rad);padding:20px}
+.water-bar{height:12px;background:var(--bg3);border-radius:6px;overflow:hidden;margin:12px 0}
+.water-fill{height:100%;background:linear-gradient(90deg,#4f9eff,#06b6d4);border-radius:6px;transition:.3s;width:0}
+.water-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.water-buttons button{padding:8px 14px;font-size:12px;flex:1;min-width:60px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.photo-card{aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;cursor:pointer;border:2px solid var(--line);transition:.2s}
+.photo-card:hover{border-color:var(--acc);transform:scale(1.02)}
+.photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-card .date{position:absolute;bottom:0;left:0;right:0;padding:6px 8px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;font-size:11px;font-weight:700}
+.photo-upload{border:2px dashed var(--line);border-radius:12px;padding:30px;text-align:center;cursor:pointer;transition:.2s;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.photo-upload:hover{border-color:var(--acc);background:rgba(0,255,170,.04)}
+.photo-upload .icon{font-size:32px;margin-bottom:8px;opacity:.6}
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.achievement{padding:20px 14px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;text-align:center;transition:.3s;position:relative}
+.achievement.on{border-color:var(--acc);background:linear-gradient(135deg,rgba(0,255,170,.1),transparent);box-shadow:0 0 20px rgba(0,255,170,.15)}
+.achievement.off{opacity:.35;filter:grayscale(1)}
+.achievement .icon{font-size:40px;margin-bottom:10px;display:block}
+.achievement b{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
+.achievement span{font-size:10px;color:var(--tx2);font-weight:600;line-height:1.4;display:block}
+.achievement .progress-bar{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-top:8px}
+.achievement .progress-fill{height:100%;background:var(--acc);border-radius:2px;transition:.3s}
+.streak-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.streak-cell{aspect-ratio:1;border-radius:8px;background:var(--bg3);position:relative;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tx2);font-weight:700;transition:.2s}
+.streak-cell.on{background:var(--acc);color:#000;font-weight:900}
+.streak-cell.today{box-shadow:0 0 0 2px var(--acc),0 0 0 4px var(--bg2)}
+.streak-cell.future{opacity:.3}
+.pr-card{background:linear-gradient(135deg,rgba(255,184,0,.12),transparent);border:1px solid rgba(255,184,0,.3);border-radius:14px;padding:16px 20px;margin-bottom:10px;display:flex;align-items:center;gap:16px}
+.pr-card .trophy{font-size:32px}
+.pr-card .info{flex:1}
+.pr-card b{font-size:14px;font-weight:800;display:block;margin-bottom:2px}
+.pr-card span{font-size:12px;color:var(--tx2)}
+.pr-card .val{font-size:18px;font-weight:900;color:var(--warn)}
+.goal-item{padding:14px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.goal-item .g-title{font-size:14px;font-weight:700;margin-bottom:8px}
+.goal-item .g-progress{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;position:relative}
+.goal-item .g-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:4px;transition:.5s;width:0}
+.goal-item .g-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--tx2);font-weight:600}
+.stat-mini{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.stat-mini .v{font-size:24px;font-weight:900;color:var(--acc);letter-spacing:-.5px}
+.stat-mini .l{font-size:11px;color:var(--tx2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.ex-history-row{padding:10px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;font-size:13px}
+.ex-history-row:last-child{border-bottom:none}
+.client-tabs-mobile{display:flex;gap:4px;overflow-x:auto;margin-bottom:16px;padding-bottom:8px;scrollbar-width:none}
+.client-tabs-mobile::-webkit-scrollbar{display:none}
+.client-tabs-mobile .tab{font-size:12px;padding:8px 12px}
+@media(max-width:860px){.week-grid{grid-template-columns:repeat(7,minmax(220px,1fr))}h1{font-size:24px}.content{padding:20px 16px}.topbar{padding:0 16px}.measure-form{grid-template-columns:1fr 1fr}.mood-picker{flex-wrap:wrap}.mood-btn{flex:1 1 30%}}
 </style>
 </head>
 <body data-accent="green">
 
-<div id="login">
-  <div class="login-box">
-    <div class="logo" style="justify-content:center;margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12a4 4 0 004-4h4a4 4 0 010 8h-4a4 4 0 01-4-4z"/></svg>Связка PRO</div>
-    <p class="mut" style="text-align:center;margin-bottom:32px;font-size:14px">Профессиональная платформа тренера-реабилитолога</p>
-    <div class="login-tabs">
-      <div class="login-tab on" onclick="switchLogin('t')">Тренер</div>
-      <div class="login-tab" onclick="switchLogin('c')">Клиент</div>
+<!-- ONBOARDING -->
+<div id="onboarding" style="display:none">
+  <div class="onb-box">
+    <div class="onb-progress"><span id="op1"></span><span id="op2"></span><span id="op3"></span><span id="op4"></span></div>
+    <div class="onb-step on" id="step1">
+      <div class="onb-icon">👋</div>
+      <div class="onb-title">Добро пожаловать в Связку PRO</div>
+      <div class="onb-sub">Профессиональная платформа для тренеров и их клиентов. Настроим всё за 30 секунд.</div>
+      <button onclick="onbNext(2)" style="width:100%;padding:14px;font-size:15px">Начать настройку →</button>
     </div>
-    <div id="login-t">
-      <input type="password" id="pass" placeholder="Пароль (admin)" style="text-align:center;margin-bottom:14px;font-size:16px;padding:14px" onkeydown="if(event.key==='Enter')loginT()">
-      <button onclick="loginT()" style="width:100%;padding:14px;font-size:15px">Войти в систему</button>
+    <div class="onb-step" id="step2">
+      <div class="onb-icon">🧑‍⚕️</div>
+      <div class="onb-title">Как вас зовут?</div>
+      <div class="onb-sub">Это увидят ваши клиенты</div>
+      <div class="row" style="margin-bottom:16px">
+        <div style="width:80px"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px;font-weight:700">ЭМОДЗИ</label><input id="onb-emoji" value="💪" maxlength="2" style="text-align:center;font-size:24px;padding:14px 8px"></div>
+        <div style="flex:1"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px;font-weight:700">ИМЯ</label><input id="onb-name" placeholder="Иван Иванов" style="font-size:15px;padding:14px"></div>
+      </div>
+      <button onclick="onbNext(3)" style="width:100%;padding:14px;font-size:15px">Далее →</button>
     </div>
-    <div id="login-c" style="display:none">
-      <select id="sel-client" style="margin-bottom:14px;padding:14px"></select>
-      <button onclick="loginC()" style="width:100%;padding:14px;font-size:15px">Войти как клиент</button>
+    <div class="onb-step" id="step3">
+      <div class="onb-icon">👥</div>
+      <div class="onb-title">Первый клиент</div>
+      <div class="onb-sub">Создайте первого клиента — сможете добавить ещё позже</div>
+      <div style="margin-bottom:16px"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px;font-weight:700">ИМЯ КЛИЕНТА</label><input id="onb-client" placeholder="Анна Смирнова" style="font-size:15px;padding:14px"></div>
+      <div style="margin-bottom:16px"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px;font-weight:700">ЦЕЛЬ</label><select id="onb-goal" style="font-size:15px;padding:14px"><option>Общая форма</option><option>Похудение</option><option>Набор массы</option><option>Реабилитация</option><option>Здоровье спины</option></select></div>
+      <div class="row"><button class="sec" onclick="onbNext(4)" style="flex:1;padding:14px">Пропустить</button><button onclick="onbCreateClient()" style="flex:2;padding:14px;font-size:15px">Создать →</button></div>
+    </div>
+    <div class="onb-step" id="step4">
+      <div class="onb-icon">🎉</div>
+      <div class="onb-title">Всё готово!</div>
+      <div class="onb-sub" id="onb-final-text">Ваша платформа настроена.</div>
+      <button onclick="onbFinish()" style="width:100%;padding:16px;font-size:16px">Открыть дашборд 🚀</button>
     </div>
   </div>
 </div>
 
-<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<!-- LOGIN -->
+<div id="login" style="display:none">
+  <div class="login-box">
+    <div class="logo" style="justify-content:center;margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 12a4 4 0 004-4h4a4 4 0 010 8h-4a4 4 0 01-4-4z"/></svg>Связка PRO</div>
+    <p class="mut" style="text-align:center;margin-bottom:32px;font-size:14px">Профессиональная платформа тренера</p>
+    <div class="login-tabs"><div class="login-tab on" onclick="switchLogin('t')">Тренер</div><div class="login-tab" onclick="switchLogin('c')">Клиент</div></div>
+    <div id="login-t"><input type="password" id="pass" placeholder="Пароль (admin)" style="text-align:center;margin-bottom:14px;font-size:16px;padding:14px" onkeydown="if(event.key==='Enter')loginT()"><button onclick="loginT()" style="width:100%;padding:14px;font-size:15px">Войти в систему</button></div>
+    <div id="login-c" style="display:none"><select id="sel-client" style="margin-bottom:14px;padding:14px"></select><button onclick="loginC()" style="width:100%;padding:14px;font-size:15px">Войти как клиент</button></div>
+  </div>
+</div>
 
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
 <aside class="sidebar" id="sidebar">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 12a4 4 0 004-4h4a4 4 0 010 8h-4a4 4 0 01-4-4z"/></svg>Связка PRO</div>
   <div class="nav" id="nav"></div>
   <div class="user-card" id="user-card"></div>
 </aside>
-
 <div class="main">
   <div class="topbar">
     <div class="row">
-      <button class="menu-btn" onclick="toggleSidebar()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню
-      </button>
+      <button class="menu-btn" onclick="toggleSidebar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню</button>
       <h1 id="page-title" style="font-size:18px;font-weight:800;margin-left:12px;margin-bottom:0">Дашборд</h1>
     </div>
     <div class="row">
-      <button class="sec sm" onclick="toggleTheme()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 1010.5 10.5z"/></svg>
-      </button>
+      <button class="sec sm" onclick="toggleTheme()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 1010.5 10.5z"/></svg></button>
       <button class="sec sm" style="color:var(--bad)" onclick="logout()">Выйти</button>
     </div>
   </div>
   <div class="content"><div class="page" id="app"></div></div>
 </div>
-
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -205,7 +317,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--acc)
 /* ================= БАЗА УПРАЖНЕНИЙ ================= */
 const T = { warm:'Разминка', low:'Низ', up:'Верх', core:'Кор', cardio:'Кардио', cool:'Заминка' };
 const CAT_C = { warm:'#ffb800', low:'#00FFAA', up:'#8b5cf6', core:'#ec4899', cardio:'#ff4d6d', cool:'#14b8a6' };
-
 function getBaseEx() {
   const W = [['Вращения головой','1×10'],['Круги руками','1×10'],['Наклоны','1×10'],['Приседания легкие','1×15'],['Ходьба на месте','2 мин'],['Кошка-корова','1×10'],['Скручивания стоя','1×10'],['Махи ногами','1×10'],['Прыжки легкие','1 мин']];
   const B_L = [{n:'Приседания',t:'осевая'},{n:'Выпады',t:'осевая'},{n:'Становая',t:'осевая,согб'},{n:'Ягодичный мост',t:''},{n:'Зашагивания',t:'степ'},{n:'Румынская тяга',t:'осевая,согб'}];
@@ -216,11 +327,7 @@ function getBaseEx() {
   const V = [{sfx:''},{sfx:'с гантелями',t:'осевая'},{sfx:'со штангой',t:'осевая,натуживание'},{sfx:'на одной ноге',t:''}];
   let id = 0; const ex = [];
   W.forEach(w => ex.push({ id:'w'+(++id), n:w[0], base:w[0], t:'warm', s:w[1], c:'Спина прямая', tags:[], eq:'', video:'' }));
-  function expand(sec, bases, prefix) {
-    bases.forEach(b => V.forEach(v => {
-      ex.push({ id:prefix+(++id), n:b.n+' '+v.sfx, base:b.n, t:sec, s:'3×12', c:'Выполняйте плавно', tags:[...(b.t?b.t.split(','):[]), ...(v.t?v.t.split(','):[])], eq:v.sfx.includes('гант')?'Гантели':v.sfx.includes('штанг')?'Штанга':'', video:'' });
-    }));
-  }
+  function expand(sec, bases, prefix) { bases.forEach(b => V.forEach(v => { ex.push({ id:prefix+(++id), n:b.n+' '+v.sfx, base:b.n, t:sec, s:'3×12', c:'Выполняйте плавно', tags:[...(b.t?b.t.split(','):[]), ...(v.t?v.t.split(','):[])], eq:v.sfx.includes('гант')?'Гантели':v.sfx.includes('штанг')?'Штанга':'', video:'' }); })); }
   expand('low', B_L, 'l'); expand('up', B_U, 'u'); expand('core', B_C, 'c'); expand('cardio', B_Card, 'k'); expand('cool', B_Cool, 'd');
   return ex;
 }
@@ -338,47 +445,98 @@ const CONDS = COND_RAW.map(([id,n,cat,opts,rules]) => ({
   }))
 }));
 
-/* ================= 18 ЦЕЛЕЙ ================= */
+/* ================= ЦЕЛИ ================= */
 const GOALS = {
-  'Похудение':         { desc:'Жиросжигание',         low:2, up:2, core:1, cardio:1, sets:3, reps:15, pct:0,   rest:45,  cardioType:'ходьба' },
-  'Жиросжигание HIIT': { desc:'Высокая интенсивность', low:1, up:1, core:1, cardio:2, sets:3, reps:20, pct:0,   rest:30,  cardioType:'интервалы' },
-  'Набор массы':       { desc:'Гипертрофия',          low:3, up:3, core:1, cardio:0, sets:4, reps:10, pct:75,  rest:90,  cardioType:null },
-  'Гипертрофия':       { desc:'Объём мышц',           low:3, up:2, core:1, cardio:0, sets:4, reps:12, pct:70,  rest:75,  cardioType:null },
-  'Сила':              { desc:'Максимальная сила',    low:2, up:2, core:1, cardio:0, sets:5, reps:5,  pct:85,  rest:180, cardioType:null },
-  'Выносливость':      { desc:'Аэробная база',        low:1, up:1, core:1, cardio:2, sets:2, reps:20, pct:50,  rest:30,  cardioType:'длительное' },
-  'Функциональный':    { desc:'Прикладные навыки',    low:2, up:2, core:2, cardio:1, sets:3, reps:12, pct:65,  rest:60,  cardioType:'ходьба' },
-  'Реабилитация':      { desc:'Восстановление',       low:1, up:1, core:2, cardio:1, sets:2, reps:10, pct:40,  rest:60,  cardioType:'ходьба' },
-  'Посттравма':        { desc:'Возврат после травмы', low:1, up:1, core:2, cardio:1, sets:2, reps:12, pct:40,  rest:75,  cardioType:'ходьба' },
-  'Здоровье спины':    { desc:'Профилактика',         low:1, up:1, core:3, cardio:1, sets:3, reps:15, pct:50,  rest:45,  cardioType:'ходьба' },
-  'Мобильность':       { desc:'Гибкость и суставы',   low:2, up:1, core:2, cardio:0, sets:2, reps:15, pct:30,  rest:30,  cardioType:null },
-  'Антистресс':        { desc:'Снятие напряжения',    low:1, up:1, core:2, cardio:1, sets:2, reps:12, pct:40,  rest:45,  cardioType:'ходьба' },
-  'Беременность':      { desc:'Безопасный тренинг',   low:1, up:1, core:2, cardio:1, sets:2, reps:12, pct:30,  rest:60,  cardioType:'ходьба' },
-  'После родов':       { desc:'Восстановление',       low:1, up:1, core:2, cardio:1, sets:2, reps:12, pct:40,  rest:60,  cardioType:'ходьба' },
-  'Для пожилых':       { desc:'Здоровое долголетие',  low:2, up:1, core:2, cardio:1, sets:2, reps:12, pct:40,  rest:60,  cardioType:'ходьба' },
-  'Общая форма':       { desc:'Сбалансированный',     low:2, up:2, core:1, cardio:1, sets:3, reps:12, pct:60,  rest:60,  cardioType:'ходьба' },
-  'Подготовка к старту':{desc:'Соревновательный',     low:3, up:3, core:1, cardio:1, sets:4, reps:8,  pct:80,  rest:120, cardioType:'длительное' },
-  'Реабилитация колена':{desc:'Колено после травмы',  low:1, up:0, core:2, cardio:1, sets:2, reps:15, pct:0,   rest:60,  cardioType:'ходьба' }
+  'Похудение':{desc:'Жиросжигание',low:2,up:2,core:1,cardio:1,sets:3,reps:15,pct:0,rest:45,cardioType:'ходьба'},
+  'Жиросжигание HIIT':{desc:'Высокая интенсивность',low:1,up:1,core:1,cardio:2,sets:3,reps:20,pct:0,rest:30,cardioType:'интервалы'},
+  'Набор массы':{desc:'Гипертрофия',low:3,up:3,core:1,cardio:0,sets:4,reps:10,pct:75,rest:90,cardioType:null},
+  'Гипертрофия':{desc:'Объём мышц',low:3,up:2,core:1,cardio:0,sets:4,reps:12,pct:70,rest:75,cardioType:null},
+  'Сила':{desc:'Максимальная сила',low:2,up:2,core:1,cardio:0,sets:5,reps:5,pct:85,rest:180,cardioType:null},
+  'Выносливость':{desc:'Аэробная база',low:1,up:1,core:1,cardio:2,sets:2,reps:20,pct:50,rest:30,cardioType:'длительное'},
+  'Функциональный':{desc:'Прикладные навыки',low:2,up:2,core:2,cardio:1,sets:3,reps:12,pct:65,rest:60,cardioType:'ходьба'},
+  'Реабилитация':{desc:'Восстановление',low:1,up:1,core:2,cardio:1,sets:2,reps:10,pct:40,rest:60,cardioType:'ходьба'},
+  'Посттравма':{desc:'Возврат после травмы',low:1,up:1,core:2,cardio:1,sets:2,reps:12,pct:40,rest:75,cardioType:'ходьба'},
+  'Здоровье спины':{desc:'Профилактика',low:1,up:1,core:3,cardio:1,sets:3,reps:15,pct:50,rest:45,cardioType:'ходьба'},
+  'Мобильность':{desc:'Гибкость и суставы',low:2,up:1,core:2,cardio:0,sets:2,reps:15,pct:30,rest:30,cardioType:null},
+  'Антистресс':{desc:'Снятие напряжения',low:1,up:1,core:2,cardio:1,sets:2,reps:12,pct:40,rest:45,cardioType:'ходьба'},
+  'Беременность':{desc:'Безопасный тренинг',low:1,up:1,core:2,cardio:1,sets:2,reps:12,pct:30,rest:60,cardioType:'ходьба'},
+  'После родов':{desc:'Восстановление',low:1,up:1,core:2,cardio:1,sets:2,reps:12,pct:40,rest:60,cardioType:'ходьба'},
+  'Для пожилых':{desc:'Здоровое долголетие',low:2,up:1,core:2,cardio:1,sets:2,reps:12,pct:40,rest:60,cardioType:'ходьба'},
+  'Общая форма':{desc:'Сбалансированный',low:2,up:2,core:1,cardio:1,sets:3,reps:12,pct:60,rest:60,cardioType:'ходьба'},
+  'Подготовка к старту':{desc:'Соревновательный',low:3,up:3,core:1,cardio:1,sets:4,reps:8,pct:80,rest:120,cardioType:'длительное'},
+  'Реабилитация колена':{desc:'Колено после травмы',low:1,up:0,core:2,cardio:1,sets:2,reps:15,pct:0,rest:60,cardioType:'ходьба'}
 };
+const TEMPLATES = {
+  fullbody:{icon:'🏋️',name:'Фулбоди 3×3',desc:'Классика 3 раза в неделю',goal:'Общая форма',intensity:1.0,volume:1.0,frequency:3},
+  hiit:{icon:'🔥',name:'HIIT',desc:'Жиросжигание, интервалы',goal:'Жиросжигание HIIT',intensity:1.2,volume:0.8,frequency:4},
+  strength:{icon:'💪',name:'5×5 Сила',desc:'Максимальная сила',goal:'Сила',intensity:1.1,volume:1.0,frequency:3},
+  split:{icon:'🔀',name:'Сплит верх/низ',desc:'Классический сплит',goal:'Гипертрофия',intensity:1.0,volume:1.2,frequency:4},
+  mob:{icon:'🧘',name:'Мобильность',desc:'Гибкость и суставы',goal:'Мобильность',intensity:0.8,volume:1.0,frequency:3},
+  rehab:{icon:'🩹',name:'Реабилитация',desc:'После травмы',goal:'Реабилитация',intensity:0.7,volume:0.8,frequency:2},
+  preg:{icon:'🤰',name:'Беременные',desc:'Безопасный тренинг',goal:'Беременность',intensity:0.7,volume:0.8,frequency:3},
+  senior:{icon:'👴',name:'60+',desc:'Здоровое долголетие',goal:'Для пожилых',intensity:0.7,volume:1.0,frequency:3}
+};
+
+/* ================= ДОСТИЖЕНИЯ ================= */
+const ACHIEVEMENTS = {
+  first_workout:{icon:'🎯',name:'Первый шаг',desc:'Завершить первую тренировку',check:(c)=>c.workoutLogs.length>=1,progress:(c)=>Math.min(1,c.workoutLogs.length/1)},
+  streak_7:{icon:'🔥',name:'Неделя силы',desc:'7 дней подряд',check:(c)=>c.streak>=7,progress:(c)=>Math.min(1,c.streak/7)},
+  streak_30:{icon:'💎',name:'Месяц стабильности',desc:'30 дней подряд',check:(c)=>c.streak>=30,progress:(c)=>Math.min(1,c.streak/30)},
+  workouts_10:{icon:'🏆',name:'10 тренировок',desc:'Завершить 10 тренировок',check:(c)=>c.workoutLogs.length>=10,progress:(c)=>Math.min(1,c.workoutLogs.length/10)},
+  workouts_50:{icon:'👑',name:'50 тренировок',desc:'Завершить 50 тренировок',check:(c)=>c.workoutLogs.length>=50,progress:(c)=>Math.min(1,c.workoutLogs.length/50)},
+  water_7:{icon:'💧',name:'Гидратация',desc:'7 дней пить 2л воды',check:(c)=>Object.values(c.water||{}).filter(v=>v>=2000).length>=7,progress:(c)=>Math.min(1,Object.values(c.water||{}).filter(v=>v>=2000).length/7)},
+  photo_first:{icon:'📸',name:'Первый кадр',desc:'Загрузить первое фото',check:(c)=>c.photos.length>=1,progress:(c)=>Math.min(1,c.photos.length/1)},
+  photo_10:{icon:'🎬',name:'Фотоистория',desc:'10 фото прогресса',check:(c)=>c.photos.length>=10,progress:(c)=>Math.min(1,c.photos.length/10)},
+  pr_first:{icon:'🎖',name:'Новый рекорд',desc:'Первый личный рекорд',check:(c)=>Object.keys(c.prs||{}).length>=1,progress:(c)=>Math.min(1,Object.keys(c.prs||{}).length/1)},
+  checkin_7:{icon:'📝',name:'Дневник',desc:'7 дней подряд заполнять check-in',check:(c)=>c.checkins.length>=7,progress:(c)=>Math.min(1,c.checkins.length/7)},
+  perfect_week:{icon:'⭐',name:'Идеальная неделя',desc:'Все тренировки недели выполнены',check:(c)=>hasPerfectWeek(c),progress:(c)=>hasPerfectWeek(c)?1:0.5},
+  measure_5:{icon:'📏',name:'Замеры',desc:'5 замеров тела',check:(c)=>c.measures.length>=5,progress:(c)=>Math.min(1,c.measures.length/5)}
+};
+
+/* ================= ЦИТАТЫ ================= */
+const QUOTES = [
+  ['Дисциплина — это выбор между тем, что хочется сейчас, и тем, что хочешь больше всего.', 'Авраам Линкольн'],
+  ['Мы то, что мы делаем постоянно. Совершенство — не действие, а привычка.', 'Аристотель'],
+  ['Не имеет значения, как медленно ты идёшь, главное — не останавливаешься.', 'Конфуций'],
+  ['Тело достигает того, во что верит разум.', 'Наполеон Хилл'],
+  ['Единственная плохая тренировка — та, которая не состоялась.', 'Неизвестный'],
+  ['Сила не приходит от побед. Сила приходит от борьбы.', 'Арнольд Шварценеггер'],
+  ['Разница между обычным и экстраординарным — это немного больше усилий.', 'Джимми Джонсон'],
+  ['Прогресс — это прогресс, каким бы медленным он ни был.', 'Неизвестный'],
+  ['Успех — это сумма маленьких усилий, повторяемых день за днём.', 'Роберт Кольер'],
+  ['Боль, которую ты чувствуешь сегодня, будет силой, которую ты почувствуешь завтра.', 'Неизвестный']
+];
 
 /* ================= СОСТОЯНИЕ ================= */
 function defState() {
   return {
-    auth: { role:null, ci:0 },
-    view: 'dash', tab: 'prog', activeCi: 0, theme: 'dark', accent: 'green', weekOffset: 0,
-    trainer: { name: 'Тренер', emoji: 'T' },
-    menu: { dash:true, clients:true, schedule:true, lib:true, settings:true },
-    clients: [
-      { name:'Анна Смирнова', xp:450, streak:5, lastActive:0, notes:'Беречь колени, избегать прыжков.', conds:[{id:'gonart',o:'2 ст.'}], measures:[{d:'01.11',w:62.5,waist:70},{d:'15.11',w:61.2,waist:68}] },
-      { name:'Игорь Петров', xp:120, streak:0, lastActive:4, notes:'Поясница — следить за техникой.', conds:[{id:'osteo_l',o:'2 ст.'}], measures:[{d:'01.11',w:88,waist:95}] }
-    ],
-    prog: {}, exlib: null, schedule: []
+    auth:{role:null,ci:0}, view:'dash', tab:'prog', activeCi:0, theme:'dark', accent:'green', weekOffset:0,
+    onboarded:false, trainer:{name:'Тренер',emoji:'💪'},
+    menu:{dash:true,clients:true,schedule:true,messages:true,lib:true,settings:true},
+    clients:[], prog:{}, exlib:null, schedule:[], messages:[]
   };
 }
-let S = JSON.parse(localStorage.getItem('svyazka_pro_v2') || 'null') || defState();
+function migrateClient(c) {
+  if (!c.checkins) c.checkins = [];
+  if (!c.workoutLogs) c.workoutLogs = [];
+  if (!c.water) c.water = {};
+  if (!c.steps) c.steps = {};
+  if (!c.photos) c.photos = [];
+  if (!c.prs) c.prs = {};
+  if (!c.achievements) c.achievements = [];
+  if (!c.goals) c.goals = [];
+  if (!c.favorites) c.favorites = [];
+  if (!c.notes) c.notes = '';
+  if (!c.measures) c.measures = [];
+}
+let S = JSON.parse(localStorage.getItem('svyazka_pro_v3')||'null') || defState();
 if (!S.schedule) S.schedule = [];
-if (!S.menu) S.menu = { dash:true, clients:true, schedule:true, lib:true, settings:true };
-if (!S.trainer) S.trainer = { name:'Тренер', emoji:'T' };
-function save() { localStorage.setItem('svyazka_pro_v2', JSON.stringify(S)); }
+if (!S.messages) S.messages = [];
+if (!S.menu) S.menu = {dash:true,clients:true,schedule:true,messages:true,lib:true,settings:true};
+if (!S.trainer) S.trainer = {name:'Тренер',emoji:'💪'};
+if (S.onboarded === undefined) S.onboarded = S.clients.length > 0;
+S.clients.forEach(migrateClient);
+function save() { localStorage.setItem('svyazka_pro_v3', JSON.stringify(S)); }
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -386,20 +544,15 @@ const getEx = () => S.exlib || DEF_EX;
 const getExById = id => getEx().find(e => e.id === id) || DEF_EX[0];
 const todayDow = () => (new Date().getDay() + 6) % 7;
 const isoDate = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayIso = () => isoDate(new Date());
 const MONTHS = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const DAYS = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-function getMonday(date) { const d = new Date(date); const dow = (d.getDay()+6)%7; d.setDate(d.getDate()-dow); d.setHours(0,0,0,0); return d; }
+function getMonday(date) { const d=new Date(date); const dow=(d.getDay()+6)%7; d.setDate(d.getDate()-dow); d.setHours(0,0,0,0); return d; }
 
-function toast(msg, type='info') {
-  const t = $('#toast');
-  t.textContent = msg;
-  t.className = 'toast show' + (type==='bad'?' bad':'');
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove('show'), 2800);
-}
+function toast(msg, type='info') { const t=$('#toast'); t.textContent=msg; t.className='toast show'+(type==='bad'?' bad':type==='warn'?' warn':''); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.remove('show'),2800); }
 function closeModal() { $('#overlay').classList.remove('open'); $('#modal').innerHTML=''; }
 function openModal(html) { $('#modal').innerHTML=html; $('#overlay').classList.add('open'); }
-function toggleTheme() { document.body.classList.toggle('light'); S.theme = document.body.classList.contains('light')?'light':'dark'; save(); }
+function toggleTheme() { document.body.classList.toggle('light'); S.theme=document.body.classList.contains('light')?'light':'dark'; save(); }
 function toggleSidebar() { $('#sidebar').classList.toggle('open'); $('#sidebar-overlay').classList.toggle('open'); }
 function logout() { S.auth.role=null; save(); location.reload(); }
 
@@ -407,121 +560,151 @@ function logout() { S.auth.role=null; save(); location.reload(); }
 function initAuth() {
   if (S.theme === 'light') document.body.classList.add('light');
   document.body.setAttribute('data-accent', S.accent || 'green');
+  if (!S.onboarded) { $('#onboarding').style.display='flex'; $('#login').style.display='none'; onbShow(1); return; }
   if (S.auth.role) { $('#login').style.display='none'; renderApp(); }
-  else $('#sel-client').innerHTML = S.clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');
+  else { $('#login').style.display='flex'; $('#sel-client').innerHTML = S.clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('') || '<option>Нет клиентов</option>'; }
 }
-function switchLogin(m) {
-  document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('on'));
-  if (m==='t') { document.querySelectorAll('.login-tab')[0].classList.add('on'); $('#login-t').style.display='block'; $('#login-c').style.display='none'; }
-  else { document.querySelectorAll('.login-tab')[1].classList.add('on'); $('#login-t').style.display='none'; $('#login-c').style.display='block'; }
+function onbShow(n) { for (let i=1;i<=4;i++) { $('#step'+i).classList.toggle('on', i===n); $('#op'+i).classList.toggle('on', i<=n); } }
+function onbNext(n) { if (n===3) { S.trainer.name=$('#onb-name').value.trim()||'Тренер'; S.trainer.emoji=$('#onb-emoji').value||'💪'; save(); } onbShow(n); }
+function onbCreateClient() {
+  const n = $('#onb-client').value.trim();
+  if (n) { S.clients.push({name:n,xp:0,streak:0,lastActive:0,notes:'',conds:[],measures:[]}); migrateClient(S.clients[S.clients.length-1]); save(); }
+  $('#onb-final-text').textContent = n ? `Клиент «${n}» создан. Сгенерируйте программу!` : 'Платформа настроена.';
+  onbShow(4);
 }
+function onbFinish() { S.onboarded=true; S.auth.role='trainer'; save(); location.reload(); }
+function switchLogin(m) { document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('on')); if (m==='t') { document.querySelectorAll('.login-tab')[0].classList.add('on'); $('#login-t').style.display='block'; $('#login-c').style.display='none'; } else { document.querySelectorAll('.login-tab')[1].classList.add('on'); $('#login-t').style.display='none'; $('#login-c').style.display='block'; } }
 function loginT() { if ($('#pass').value==='admin'||$('#pass').value==='1234') { S.auth.role='trainer'; save(); location.reload(); } else toast('Пароль: admin','bad'); }
 function loginC() { S.auth.role='client'; S.auth.ci=+$('#sel-client').value; save(); location.reload(); }
 
 /* ================= NAV ================= */
 const NAV_ICONS = {
-  dash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg>',
-  clients: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 100-6M17.5 14.5c2 .8 3.5 2.9 3.5 5.5"/></svg>',
-  schedule: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-  lib: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V6a2 2 0 012-2h12a2 2 0 012 2v13.5M4 19.5h16M4 19.5A2 2 0 006 21.5h12a2 2 0 002-2M8 7h8M8 11h8M8 15h5"/></svg>',
-  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>'
+  dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg>',
+  clients:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 100-6M17.5 14.5c2 .8 3.5 2.9 3.5 5.5"/></svg>',
+  schedule:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  messages:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>',
+  lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V6a2 2 0 012-2h12a2 2 0 012 2v13.5M4 19.5h16M4 19.5A2 2 0 006 21.5h12a2 2 0 002-2"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg>',
+  progress:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>',
+  photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v2a2 2 0 01-2 2h-2M6 9v6a6 6 0 0012 0V9M9 21h6"/></svg>',
+  profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>'
 };
 function renderApp() {
   renderSidebar();
-  if (S.auth.role === 'trainer') {
+  if (S.auth.role==='trainer') {
     if (S.view==='dash') renderDash();
     if (S.view==='clients') renderClients();
     if (S.view==='client') renderClientDetail();
     if (S.view==='schedule') renderSchedule();
+    if (S.view==='messages') renderMessages();
     if (S.view==='lib') renderLibrary();
     if (S.view==='settings') renderSettings();
   } else renderClientView();
+  setTimeout(()=>initDnD(), 50);
 }
+function unreadMessages() { return S.messages.filter(m=>m.from==='client' && !m.read).length; }
 function renderSidebar() {
-  const isT = S.auth.role === 'trainer';
-  $('#user-card').innerHTML = `<div class="avatar">${isT ? esc(S.trainer.emoji) : esc(S.clients[S.auth.ci].name[0])}</div><div><div style="font-weight:800;font-size:14px">${isT?esc(S.trainer.name):esc(S.clients[S.auth.ci].name)}</div><div class="mut" style="font-size:11px;margin-top:2px;font-weight:600">${isT?'PRO аккаунт':'Клиент'}</div></div>`;
+  const isT = S.auth.role==='trainer';
+  $('#user-card').innerHTML = `<div class="avatar">${isT?esc(S.trainer.emoji):esc(S.clients[S.auth.ci].name[0])}</div><div><div style="font-weight:800;font-size:14px">${isT?esc(S.trainer.name):esc(S.clients[S.auth.ci].name)}</div><div class="mut" style="font-size:11px;margin-top:2px;font-weight:600">${isT?'PRO аккаунт':'Клиент'}</div></div>`;
   if (isT) {
-    let h = '';
+    let h = '', ur = unreadMessages();
     if (S.menu.dash) h += `<div class="nav-item ${S.view==='dash'?'on':''}" onclick="nav('dash')">${NAV_ICONS.dash}Дашборд</div>`;
     if (S.menu.clients) h += `<div class="nav-item ${S.view==='clients'?'on':''}" onclick="nav('clients')">${NAV_ICONS.clients}Клиенты</div>`;
     if (S.menu.schedule) h += `<div class="nav-item ${S.view==='schedule'?'on':''}" onclick="nav('schedule')">${NAV_ICONS.schedule}Расписание</div>`;
+    if (S.menu.messages) h += `<div class="nav-item ${S.view==='messages'?'on':''}" onclick="nav('messages')">${NAV_ICONS.messages}Сообщения${ur>0?`<span class="nav-badge">${ur}</span>`:''}</div>`;
     if (S.menu.lib) h += `<div class="nav-item ${S.view==='lib'?'on':''}" onclick="nav('lib')">${NAV_ICONS.lib}База знаний</div>`;
     if (S.menu.settings) h += `<div class="nav-item ${S.view==='settings'?'on':''}" onclick="nav('settings')">${NAV_ICONS.settings}Настройки</div>`;
     $('#nav').innerHTML = h;
-  } else $('#nav').innerHTML = `<div class="nav-item on">${NAV_ICONS.lib}Мой план</div>`;
+  } else {
+    const ci = S.auth.ci;
+    const cl = S.clients[ci];
+    // Badges for unread
+    const ur = S.messages.filter(m=>m.cid===ci && m.from==='trainer' && !m.read).length;
+    const views = [
+      ['today','Сегодня',NAV_ICONS.home,''],
+      ['progress','Прогресс',NAV_ICONS.progress,''],
+      ['photos','Фото',NAV_ICONS.photo,''],
+      ['achievements','Достижения',NAV_ICONS.trophy,cl.achievements.length>0?cl.achievements.length:''],
+      ['chat','Чат',NAV_ICONS.messages,ur>0?ur:''],
+      ['profile','Профиль',NAV_ICONS.profile,'']
+    ];
+    $('#nav').innerHTML = views.map(([k,l,ic,badge])=>`<div class="nav-item ${S.view===k?'on':''}" onclick="nav('${k}')">${ic}${l}${badge?`<span class="nav-badge">${badge}</span>`:''}</div>`).join('');
+  }
 }
-function nav(v) { S.view = v; save(); renderApp(); if ($('#sidebar').classList.contains('open')) toggleSidebar(); }
+function nav(v) { S.view=v; save(); renderApp(); if ($('#sidebar').classList.contains('open')) toggleSidebar(); }
 
-/* ================= DASHBOARD ================= */
+/* ================= TRAINER: DASHBOARD ================= */
 function renderDash() {
   $('#page-title').textContent = 'Обзор';
   const asleep = S.clients.filter(c=>c.lastActive>=3).length;
   const activeProgs = Object.values(S.prog).filter(p=>p.sent).length;
   const weekSessions = (S.schedule||[]).filter(s => { const d=new Date(s.date); const mon=getMonday(new Date()); return d>=mon && d<new Date(mon.getTime()+7*86400000); }).length;
+  const newReports = S.clients.filter((c,i)=>c.checkins.some(ci=>ci.d===todayIso())).length;
   let h = `<h1>Дашборд</h1><p class="mut" style="margin-bottom:28px">Ключевые показатели вашей практики</p>
   <div class="bento">
     <div class="b-card"><div class="b-title">Всего клиентов</div><div class="b-val">${S.clients.length}</div><div class="b-sub" style="color:var(--acc)">↑ 12% к прошлому месяцу</div></div>
     <div class="b-card"><div class="b-title">Активные программы</div><div class="b-val">${activeProgs}</div><div class="b-sub" style="color:${S.clients.length-activeProgs>0?'var(--warn)':'var(--acc)'}">${S.clients.length-activeProgs} без плана</div></div>
-    <div class="b-card" style="border-color:${asleep>0?'rgba(255,77,109,.4)':'var(--line)'}"><div class="b-title" style="color:${asleep>0?'var(--bad)':''}">Требуют внимания</div><div class="b-val">${asleep}</div><div class="b-sub" style="color:${asleep>0?'var(--bad)':'var(--tx2)'}">${asleep>0?'Клиенты пропали на 3+ дня':'Все на связи'}</div></div>
+    <div class="b-card" style="border-color:${newReports>0?'rgba(0,255,170,.4)':'var(--line)'}"><div class="b-title" style="color:${newReports>0?'var(--acc)':''}">Отчёты за сегодня</div><div class="b-val">${newReports}</div><div class="b-sub" style="color:${newReports>0?'var(--acc)':'var(--tx2)'}">${newReports>0?'Проверьте check-in\'ы':'Пока нет'}</div></div>
     <div class="b-card"><div class="b-title">Занятий на неделе</div><div class="b-val">${weekSessions}</div><div class="b-sub" style="color:var(--acc)">📅 в расписании</div></div>
   </div>`;
-  if (asleep > 0) {
+  if (asleep>0) {
     h += `<h2>Требуют внимания</h2><div class="grid-clients">`;
     S.clients.filter(c=>c.lastActive>=3).forEach(c=>{
-      h += `<div class="client-card" style="border-color:rgba(255,77,109,.4)" onclick="openClient(${S.clients.indexOf(c)})">
-        <div class="flex-between" style="margin-bottom:12px"><div class="client-name">${esc(c.name)}</div><div class="badge bad">Спит ${c.lastActive} дн.</div></div>
-        <div class="mut" style="font-size:14px">${esc(c.notes||'')}</div></div>`;
+      h += `<div class="client-card" style="border-color:rgba(255,77,109,.4)" onclick="openClient(${S.clients.indexOf(c)})"><div class="flex-between" style="margin-bottom:12px"><div class="client-name">${esc(c.name)}</div><div class="badge bad">Спит ${c.lastActive} дн.</div></div><div class="mut" style="font-size:14px">${esc(c.notes||'')}</div></div>`;
     });
     h += `</div>`;
   }
   $('#app').innerHTML = h;
 }
 
-/* ================= CLIENTS ================= */
+/* ================= TRAINER: CLIENTS ================= */
 function renderClients() {
   $('#page-title').textContent = 'Клиенты';
   let h = `<div class="flex-between" style="margin-bottom:24px"><div><h1>Клиенты</h1><p class="mut">Управление вашими подопечными</p></div><button onclick="addClient()">+ Добавить клиента</button></div><div class="grid-clients">`;
   S.clients.forEach((c,i)=>{
     const hasProg = S.prog[i] && S.prog[i].sent;
-    h += `<div class="client-card" onclick="openClient(${i})">
-      <div class="flex-between" style="margin-bottom:16px"><div class="client-name">${esc(c.name)} ${c.lastActive>=3?'<span class="badge bad" style="margin-left:8px">!</span>':''}</div><div class="badge ${hasProg?'acc':''}">${hasProg?'План активен':'Нет плана'}</div></div>
-      <div class="client-stats"><div class="stat-item"><div class="stat-val">${c.xp}</div><div class="stat-lbl">XP</div></div><div class="stat-item"><div class="stat-val">🔥${c.streak}</div><div class="stat-lbl">Стрик</div></div><div class="stat-item"><div class="stat-val">${c.measures.length?c.measures[c.measures.length-1].w+' кг':'—'}</div><div class="stat-lbl">Вес</div></div></div>
-    </div>`;
+    const hasNewReport = c.checkins.some(ci=>ci.d===todayIso());
+    h += `<div class="client-card" onclick="openClient(${i})"><div class="flex-between" style="margin-bottom:16px"><div class="client-name">${esc(c.name)} ${hasNewReport?'<span class="badge acc" style="margin-left:8px">📝 отчёт</span>':''} ${c.lastActive>=3?'<span class="badge bad">!</span>':''}</div><div class="badge ${hasProg?'acc':''}">${hasProg?'План активен':'Нет плана'}</div></div><div class="client-stats"><div class="stat-item"><div class="stat-val">${c.xp}</div><div class="stat-lbl">XP</div></div><div class="stat-item"><div class="stat-val">🔥${c.streak}</div><div class="stat-lbl">Стрик</div></div><div class="stat-item"><div class="stat-val">${c.measures.length?c.measures[c.measures.length-1].w+' кг':'—'}</div><div class="stat-lbl">Вес</div></div></div></div>`;
   });
+  if (!S.clients.length) h += `<div class="b-card empty-state" style="grid-column:1/-1"><b>Пока нет клиентов</b><span>Нажмите «+ Добавить клиента», чтобы начать</span></div>`;
   $('#app').innerHTML = h + `</div>`;
 }
-function openClient(i) { S.activeCi = i; nav('client'); }
-function addClient() { const n = prompt('Имя клиента:'); if(!n) return; S.clients.push({name:n,xp:0,streak:0,lastActive:0,notes:'',conds:[],measures:[]}); save(); renderApp(); toast('Клиент добавлен'); }
+function openClient(i) { S.activeCi=i; nav('client'); }
+function addClient() { const n = prompt('Имя клиента:'); if(!n) return; const c = { name:n, xp:0, streak:0, lastActive:0, notes:'', conds:[], measures:[] }; migrateClient(c); S.clients.push(c); save(); renderApp(); toast('Клиент добавлен'); }
 
-/* ================= CLIENT DETAIL ================= */
+/* ================= TRAINER: CLIENT DETAIL ================= */
 function renderClientDetail() {
   const ci = S.activeCi, cl = S.clients[ci];
-  const p = S.prog[ci] || (S.prog[ci] = {goal:'Общая форма', week:1, days:null, sent:false, intensity:1.0, volume:1.0, frequency:3});
+  const p = S.prog[ci] || (S.prog[ci]={goal:'Общая форма', week:1, days:null, sent:false, intensity:1.0, volume:1.0, frequency:3});
+  if (!p.intensity) p.intensity = 1.0; if (!p.volume) p.volume = 1.0; if (!p.frequency) p.frequency = 3;
   $('#page-title').textContent = cl.name;
   let h = `<div class="row" style="margin-bottom:24px"><button class="sec" onclick="nav('clients')">← Назад</button><div style="flex:1"></div><button class="dan" onclick="delClient()">Удалить</button></div>`;
-  h += `<div class="b-card" style="margin-bottom:20px;padding:22px">
-    <div class="flex-between" style="margin-bottom:14px"><b style="font-size:15px">Медицинские ограничения</b><span class="mut" style="font-size:12px">${cl.conds.length} активно</span></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-      ${cl.conds.length ? cl.conds.map((c,i)=>{
-        const cd = CONDS.find(x=>x.id===c.id);
-        return cd ? `<span class="badge">${esc(cd.n)} · ${esc(c.opt)} <span class="x" onclick="delCond(${i})">✕</span></span>` : '';
-      }).join('') : '<span class="mut">Ограничений не добавлено</span>'}
-    </div>
+  h += `<div class="b-card" style="margin-bottom:20px;padding:22px"><div class="flex-between" style="margin-bottom:14px"><b style="font-size:15px">Медицинские ограничения</b><span class="mut" style="font-size:12px">${cl.conds.length} активно</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">${cl.conds.length ? cl.conds.map((c,i)=>{const cd=CONDS.find(x=>x.id===c.id); return cd?`<span class="badge">${esc(cd.n)} · ${esc(c.opt)} <span class="x" onclick="delCond(${i})">✕</span></span>`:''}).join('') : '<span class="mut">Ограничений не добавлено</span>'}</div>
     <select onchange="onCondPick(this.value)"><option value="">— добавить ограничение —</option>${groupedCondOptions(cl)}</select>
   </div>`;
   if (cl.notes) h += `<div class="sticky-note" style="margin-bottom:20px">📌 <b>Заметка:</b> ${esc(cl.notes)} <button class="icon" style="float:right;color:var(--warn)" onclick="editNote()">✎</button></div>`;
   else h += `<button class="sec" style="margin-bottom:20px" onclick="editNote()">+ Добавить заметку</button>`;
-  h += `<div class="tabs"><div class="tab ${S.tab==='prog'?'on':''}" onclick="switchTab('prog')">Программа</div><div class="tab ${S.tab==='stats'?'on':''}" onclick="switchTab('stats')">Аналитика</div></div>`;
+  h += `<div class="tabs">
+    <div class="tab ${S.tab==='prog'?'on':''}" onclick="switchTab('prog')">Программа</div>
+    <div class="tab ${S.tab==='reports'?'on':''}" onclick="switchTab('reports')">Отчёты</div>
+    <div class="tab ${S.tab==='stats'?'on':''}" onclick="switchTab('stats')">Аналитика</div>
+    <div class="tab ${S.tab==='photos'?'on':''}" onclick="switchTab('photos')">Фото (${cl.photos.length})</div>
+    <div class="tab ${S.tab==='achievements'?'on':''}" onclick="switchTab('achievements')">Достижения (${cl.achievements.length})</div>
+  </div>`;
   if (S.tab==='prog') h += renderProgEditor(ci, cl, p);
-  else h += renderStats(ci, cl);
+  else if (S.tab==='reports') h += renderReports(ci, cl);
+  else if (S.tab==='stats') h += renderStats(ci, cl);
+  else if (S.tab==='photos') h += renderTrainerPhotos(ci, cl);
+  else if (S.tab==='achievements') h += renderTrainerAchievements(ci, cl);
   $('#app').innerHTML = h;
 }
 function groupedCondOptions(cl) {
   const byCat = {};
   CONDS.forEach(cd => { if (!cl.conds.some(c=>c.id===cd.id)) (byCat[cd.cat]=byCat[cd.cat]||[]).push(cd); });
-  return Object.entries(byCat).sort((a,b)=>a[0].localeCompare(b[0])).map(([cat,items]) =>
-    `<optgroup label="${esc(cat)}">${items.map(cd => cd.opts.map(o => `<option value="${esc(cd.id)}|${esc(o)}">${esc(cd.n)} · ${esc(o)}</option>`).join('')).join('')}</optgroup>`
-  ).join('');
+  return Object.entries(byCat).sort((a,b)=>a[0].localeCompare(b[0])).map(([cat,items])=>`<optgroup label="${esc(cat)}">${items.map(cd => cd.opts.map(o => `<option value="${esc(cd.id)}|${esc(o)}">${esc(cd.n)} · ${esc(o)}</option>`).join('')).join('')}</optgroup>`).join('');
 }
 function onCondPick(v) { if(!v) return; const [id,...rest]=v.split('|'); S.clients[S.activeCi].conds.push({id,opt:rest.join('|')}); if(S.prog[S.activeCi]) S.prog[S.activeCi].sent=false; save(); renderApp(); }
 function delCond(i) { S.clients[S.activeCi].conds.splice(i,1); if(S.prog[S.activeCi]) S.prog[S.activeCi].sent=false; save(); renderApp(); }
@@ -529,40 +712,20 @@ function editNote() { const n = prompt('Заметка:', S.clients[S.activeCi].
 function delClient() { if(!confirm('Удалить?')) return; S.clients.splice(S.activeCi,1); S.activeCi=0; nav('clients'); }
 function switchTab(t) { S.tab=t; save(); renderApp(); }
 
+/* --- Trainer: Program Editor --- */
 function renderProgEditor(ci, cl, p) {
-  const goal = GOALS[p.goal] || GOALS['Общая форма'];
   let h = `<div class="b-card" style="margin-bottom:20px;padding:22px">
-    <div class="row wrap" style="gap:16px;margin-bottom:16px">
-      <div><div class="b-title" style="margin-bottom:6px">Цель</div><select style="width:auto;min-width:220px" onchange="setGoal(this.value)">${Object.entries(GOALS).map(([g,d])=>`<option value="${g}" ${p.goal===g?'selected':''}>${g} — ${d.desc}</option>`).join('')}</select></div>
-      <div><div class="b-title" style="margin-bottom:6px">Неделя</div><select style="width:120px" onchange="setWeek(this.value)">${[1,2,3,4].map(w=>`<option value="${w}" ${p.week==w?'selected':''}>${w===4?'Разгрузка':w}</option>`).join('')}</select></div>
-    </div>
-    <div class="row wrap" style="gap:20px">
-      <div class="slider-group" style="flex:1;min-width:200px"><label>Интенсивность <b>${Math.round(p.intensity*100)}%</b></label><input type="range" min="30" max="120" value="${p.intensity*100}" oninput="setInt(this.value)"></div>
-      <div class="slider-group" style="flex:1;min-width:200px"><label>Объём <b>${Math.round(p.volume*100)}%</b></label><input type="range" min="50" max="150" value="${p.volume*100}" oninput="setVol(this.value)"></div>
-      <div class="slider-group" style="flex:1;min-width:200px"><label>Частота <b>${p.frequency} дн/нед</b></label><input type="range" min="2" max="6" value="${p.frequency}" oninput="setFreq(this.value)"></div>
-    </div>
-    <div class="row" style="margin-top:16px;gap:10px">
-      <button class="sec" onclick="cloneProg()">📋 Скопировать</button>
-      <button onclick="genDraft(${ci})">⚡ Сгенерировать</button>
-    </div>
+    <div class="row wrap" style="gap:16px;margin-bottom:16px"><div><div class="b-title" style="margin-bottom:6px">Цель</div><select style="width:auto;min-width:240px" onchange="setGoal(this.value)">${Object.entries(GOALS).map(([g,d])=>`<option value="${g}" ${p.goal===g?'selected':''}>${g} — ${d.desc}</option>`).join('')}</select></div><div><div class="b-title" style="margin-bottom:6px">Неделя</div><select style="width:120px" onchange="setWeek(this.value)">${[1,2,3,4].map(w=>`<option value="${w}" ${p.week==w?'selected':''}>${w===4?'Разгрузка':w}</option>`).join('')}</select></div></div>
+    <div class="row wrap" style="gap:20px"><div class="slider-group" style="flex:1;min-width:200px"><label>Интенсивность <b>${Math.round(p.intensity*100)}%</b></label><input type="range" min="30" max="120" value="${p.intensity*100}" oninput="setInt(this.value)"></div><div class="slider-group" style="flex:1;min-width:200px"><label>Объём <b>${Math.round(p.volume*100)}%</b></label><input type="range" min="50" max="150" value="${p.volume*100}" oninput="setVol(this.value)"></div><div class="slider-group" style="flex:1;min-width:200px"><label>Частота <b>${p.frequency} дн/нед</b></label><input type="range" min="2" max="6" value="${p.frequency}" oninput="setFreq(this.value)"></div></div>
+    <div class="row" style="margin-top:16px;gap:10px;flex-wrap:wrap"><button class="sec" onclick="openTemplates(${ci})">📋 Шаблоны</button><button class="sec" onclick="cloneProg()">📄 Скопировать</button><button class="sec" onclick="exportPDF(${ci})">📄 PDF</button><button onclick="genDraft(${ci})">⚡ Сгенерировать</button></div>
   </div>`;
-  if (!p.days) return h + `<div class="b-card empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Программа ещё не создана</b><span>Настройте параметры и нажмите «Сгенерировать»</span></div>`;
+  if (!p.days) return h + `<div class="b-card empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Программа ещё не создана</b><span>Настройте параметры и нажмите «Сгенерировать», или выберите готовый шаблон</span></div>`;
   h += `<div class="program-grid">`;
   p.days.forEach((d, di) => {
-    const isToday = di === todayDow();
+    const isToday = di===todayDow();
     h += `<div class="day-card ${isToday?'today':''}"><div class="day-head"><span>${DAYS[di]} ${isToday?'· сегодня':''}</span><span class="badge">${d.type==='rest'?'Отдых':d.items.length+' упр.'}</span></div><div class="day-body">`;
     if (d.type==='rest') h += `<div class="mut" style="text-align:center;padding:30px 0">Восстановление</div>`;
-    else d.items.forEach((it, ii) => {
-      const ex = getExById(it.eid);
-      h += `<div class="ex-row"><div class="ex-icon" style="color:${CAT_C[ex.t]};background:${CAT_C[ex.t]}22">${ex.t[0].toUpperCase()}</div>
-        <div class="ex-info"><div class="ex-name">${esc(ex.n)}</div><div class="ex-desc">${T[ex.t]}${ex.eq?' · '+ex.eq:''}</div></div>
-        <div class="ex-fields">
-          <div class="ex-field"><div class="ex-field-label">Подх</div><input class="ex-input" value="${it.sets}" onchange="setIt(${di},${ii},'sets',this.value)"></div>
-          <div class="ex-field"><div class="ex-field-label">Повт</div><input class="ex-input" value="${it.reps}" onchange="setIt(${di},${ii},'reps',this.value)"></div>
-          <div class="ex-field"><div class="ex-field-label">Кг</div><input class="ex-input" value="${it.weight||0}" onchange="setIt(${di},${ii},'weight',this.value)"></div>
-        </div>
-        <button class="icon" onclick="rmEx(${di},${ii})">✕</button></div>`;
-    });
+    else d.items.forEach((it, ii) => { const ex = getExById(it.eid); h += `<div class="ex-row" draggable="true" data-di="${di}" data-ii="${ii}"><div class="ex-icon" style="color:${CAT_C[ex.t]};background:${CAT_C[ex.t]}22">${ex.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(ex.n)}</div><div class="ex-desc">${T[ex.t]}${ex.eq?' · '+ex.eq:''}</div></div><div class="ex-fields"><div class="ex-field"><div class="ex-field-label">Подх</div><input class="ex-input" value="${it.sets}" onchange="setIt(${di},${ii},'sets',this.value)"></div><div class="ex-field"><div class="ex-field-label">Повт</div><input class="ex-input" value="${it.reps}" onchange="setIt(${di},${ii},'reps',this.value)"></div><div class="ex-field"><div class="ex-field-label">Кг</div><input class="ex-input" value="${it.weight||0}" onchange="setIt(${di},${ii},'weight',this.value)"></div></div><button class="icon" onclick="rmEx(${di},${ii})">✕</button></div>`; });
     h += `</div></div>`;
   });
   h += `</div><div style="margin-top:28px">${p.sent?`<div class="badge acc" style="padding:12px 20px;font-size:14px">✓ Программа активна</div>`:`<button onclick="publish()" style="padding:14px 28px;font-size:15px">🚀 Отправить клиенту</button>`}</div>`;
@@ -576,6 +739,14 @@ function setFreq(v) { S.prog[S.activeCi].frequency=+v; save(); }
 function setIt(di,ii,key,v) { S.prog[S.activeCi].days[di].items[ii][key]=v; save(); }
 function rmEx(di,ii) { S.prog[S.activeCi].days[di].items.splice(ii,1); save(); renderApp(); }
 function publish() { S.prog[S.activeCi].sent=true; save(); renderApp(); toast('Программа отправлена','ok'); }
+function initDnD() {
+  document.querySelectorAll('.ex-row[draggable]').forEach(el => {
+    el.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', JSON.stringify({di:+el.dataset.di, ii:+el.dataset.ii})); el.classList.add('dragging'); });
+    el.addEventListener('dragend', () => el.classList.remove('dragging'));
+    el.addEventListener('dragover', e => e.preventDefault());
+    el.addEventListener('drop', e => { e.preventDefault(); try { const src = JSON.parse(e.dataTransfer.getData('text/plain')); const dst = {di:+el.dataset.di, ii:+el.dataset.ii}; if (src.di===dst.di && src.ii!==dst.ii) { const items = S.prog[S.activeCi].days[src.di].items; [items[src.ii], items[dst.ii]] = [items[dst.ii], items[src.ii]]; save(); renderApp(); } } catch(err) {} });
+  });
+}
 function cloneProg() {
   const others = S.clients.filter((_,i)=>i!==S.activeCi);
   if (!others.length) return toast('Нет других клиентов','bad');
@@ -583,19 +754,117 @@ function cloneProg() {
   const tIdx = S.clients.findIndex(c=>c.name===name);
   if (tIdx===-1) return toast('Не найдено','bad');
   const targetBlocked = new Set();
-  S.clients[tIdx].conds.forEach(c => {
-    const cd = CONDS.find(x=>x.id===c.id); if (cd && cd.rules[c.opt]) cd.rules[c.opt].tags.forEach(t=>targetBlocked.add(t));
-  });
+  S.clients[tIdx].conds.forEach(c => { const cd = CONDS.find(x=>x.id===c.id); if (cd && cd.rules[c.opt]) cd.rules[c.opt].tags.forEach(t=>targetBlocked.add(t)); });
   const prog = JSON.parse(JSON.stringify(S.prog[S.activeCi])); prog.sent=false;
   prog.days.forEach(d => { if (d.items) d.items = d.items.filter(it => !getExById(it.eid).tags.some(t=>targetBlocked.has(t))); });
   S.prog[tIdx] = prog; save(); toast('Скопировано с адаптацией','ok');
 }
-function renderStats(ci, cl) {
-  return `<div class="bento">
-    <div class="b-card"><div class="b-title">Опыт (XP)</div><div class="b-val" style="color:var(--acc)">${cl.xp}</div></div>
-    <div class="b-card"><div class="b-title">Серия</div><div class="b-val">🔥 ${cl.streak}</div></div>
-    <div class="b-card"><div class="b-title">Замеры</div><div class="row wrap" style="margin-top:12px">${cl.measures.map(m=>`<div class="badge" style="padding:6px 12px">${m.d}: <b>${m.w}кг</b> / ${m.waist}см</div>`).join('')||'<span class="mut">Нет данных</span>'}</div></div>
+function openTemplates(ci) {
+  openModal(`<div class="m-head"><b>📋 Шаблоны программ</b><button class="icon" onclick="closeModal()">✕</button></div><div class="m-body"><div class="tmpl-grid">${Object.entries(TEMPLATES).map(([id,t])=>`<div class="tmpl-card" onclick="applyTemplate('${id}');closeModal()"><div class="icon">${t.icon}</div><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></div>`).join('')}</div></div>`);
+}
+function applyTemplate(tid) { const t = TEMPLATES[tid]; if (!t) return; const ci = S.activeCi; S.prog[ci] = { goal:t.goal, intensity:t.intensity, volume:t.volume, frequency:t.frequency, week:1, days:null, sent:false }; save(); genDraft(ci); toast(`Шаблон «${t.name}» применён`,'ok'); }
+function exportPDF(ci) {
+  const cl = S.clients[ci], p = S.prog[ci];
+  if (!p || !p.days) return toast('Сначала создайте программу','bad');
+  const conds = cl.conds.map(c => { const cd = CONDS.find(x=>x.id===c.id); return cd ? `${cd.n} (${c.opt})` : ''; }).filter(Boolean).join(', ') || 'нет';
+  const w = window.open('', '_blank');
+  if (!w) return toast('Разрешите всплывающие окна','bad');
+  w.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>${esc(cl.name)}</title><style>body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;padding:40px;color:#1c2733;max-width:800px;margin:0 auto;line-height:1.5}h1{margin:0 0 8px;font-size:28px;letter-spacing:-1px}.meta{color:#68788a;font-size:13px;margin-bottom:32px;border-bottom:3px solid #0d9488;padding-bottom:16px}.meta b{color:#1c2733}.day{margin-bottom:28px;page-break-inside:avoid}.day h2{font-size:16px;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;padding:10px 16px;margin:0 0 12px;border-radius:8px 8px 0 0}table{width:100%;border-collapse:collapse;border:1px solid #e2e6ef}th,td{padding:10px 14px;text-align:left;border-bottom:1px solid #eef1f5;font-size:13px}th{background:#f4f6f8;font-size:11px;text-transform:uppercase;color:#68788a}tr:last-child td{border-bottom:none}.rest{color:#68788a;font-style:italic;padding:16px;background:#f4f6f8;border-radius:8px}.footer{margin-top:40px;color:#68788a;font-size:12px;text-align:center;border-top:1px solid #eef1f5;padding-top:20px}@media print{body{padding:20px}@page{margin:15mm}}</style></head><body><h1>${esc(cl.name)}</h1><div class="meta"><b>Цель:</b> ${esc(p.goal)} · <b>Неделя:</b> ${p.week} · <b>Ограничения:</b> ${esc(conds)}<br><b>Дата:</b> ${new Date().toLocaleDateString('ru-RU')}</div>${p.days.map((d,di)=>d.type==='rest'?`<div class="day"><h2>${DAYS[di]} — Отдых</h2><div class="rest">${esc(d.rec||'Восстановление')}</div></div>`:`<div class="day"><h2>${DAYS[di]} — Тренировка</h2><table><thead><tr><th>Упражнение</th><th>Подходы</th><th>Повторы</th><th>Вес</th></tr></thead><tbody>${d.items.map(it=>{const e=getExById(it.eid);return `<tr><td>${esc(e.n)}</td><td>${it.sets}</td><td>${it.reps}</td><td>${it.weight>0?it.weight+' кг':'—'}</td></tr>`;}).join('')}</tbody></table></div>`).join('')}<div class="footer">Связка PRO · ${new Date().toLocaleDateString('ru-RU')}</div></body></html>`);
+  w.document.close(); setTimeout(()=>w.print(), 600);
+}
+
+/* --- Trainer: Reports tab (new) --- */
+function renderReports(ci, cl) {
+  let h = `<h2>Отчёты клиента</h2>`;
+  // Checkins
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>📝 Check-in'ы (${cl.checkins.length})</h3>`;
+  if (!cl.checkins.length) h += `<div class="mut">Клиент ещё не отправлял check-in'ы</div>`;
+  else {
+    cl.checkins.slice().reverse().slice(0, 20).forEach(c => {
+      const moodE = ['😢','😕','😐','🙂','😄'][c.mood-1] || '—';
+      h += `<div style="padding:12px 0;border-bottom:1px solid var(--line)">
+        <div class="flex-between" style="margin-bottom:6px"><b style="font-size:13px">${esc(c.d)}</b><span style="font-size:16px">${moodE}</span></div>
+        <div class="row wrap gap8" style="font-size:12px;margin-bottom:6px">
+          ${c.sleep?`<span class="badge">🌙 Сон: ${c.sleep}/5</span>`:''}
+          ${c.energy?`<span class="badge">⚡ Энергия: ${c.energy}/5</span>`:''}
+          ${c.soreness?`<span class="badge">💪 Болит: ${c.soreness}/5</span>`:''}
+        </div>
+        ${c.note?`<div class="mut" style="font-size:12px;font-style:italic">"${esc(c.note)}"</div>`:''}
+      </div>`;
+    });
+  }
+  h += `</div>`;
+  // Workout logs
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>🏋️ Тренировки (${cl.workoutLogs.length})</h3>`;
+  if (!cl.workoutLogs.length) h += `<div class="mut">Клиент ещё не завершал тренировки</div>`;
+  else {
+    cl.workoutLogs.slice().reverse().slice(0, 20).forEach(w => {
+      h += `<div style="padding:12px 0;border-bottom:1px solid var(--line)">
+        <div class="flex-between" style="margin-bottom:6px"><b style="font-size:13px">${esc(w.d)}</b>${w.rpe?`<span class="badge ${w.rpe>=8?'bad':w.rpe>=6?'warn':'acc'}">RPE ${w.rpe}/10</span>`:'<span class="badge">✓</span>'}</div>
+        <div class="mut" style="font-size:12px">${w.exercises?w.exercises.length:0} упражнений ${w.notes?'· "'+esc(w.notes)+'"':''}</div>
+      </div>`;
+    });
+  }
+  h += `</div>`;
+  // Water & steps summary
+  const todayW = cl.water[todayIso()] || 0;
+  const todayS = cl.steps[todayIso()] || 0;
+  h += `<div class="b-card"><h3>💧 Активность сегодня</h3>
+    <div class="bento" style="grid-template-columns:1fr 1fr;margin-bottom:0;margin-top:12px">
+      <div><div class="b-title">Вода</div><div class="b-val" style="font-size:24px">${todayW}<span style="font-size:14px;color:var(--tx2)"> мл</span></div></div>
+      <div><div class="b-title">Шаги</div><div class="b-val" style="font-size:24px">${todayS}</div></div>
+    </div>
   </div>`;
+  return h;
+}
+
+/* --- Trainer: Stats --- */
+function renderStats(ci, cl) {
+  const last = cl.measures[cl.measures.length-1] || {};
+  const metrics = [['w','Вес','кг'],['waist','Талия','см'],['chest','Грудь','см'],['hips','Бёдра','см'],['thigh','Бедро','см'],['arm','Плечо','см']];
+  let h = `<div class="bento"><div class="b-card"><div class="b-title">Опыт (XP)</div><div class="b-val" style="color:var(--acc)">${cl.xp}</div></div><div class="b-card"><div class="b-title">Серия</div><div class="b-val">🔥 ${cl.streak}</div></div><div class="b-card"><div class="b-title">Тренировок</div><div class="b-val">${cl.workoutLogs.length}</div></div></div>`;
+  h += `<div class="b-card" style="margin-bottom:20px"><h3>Добавить замер</h3><div class="measure-form" style="margin-top:14px">${metrics.map(([k,label,unit])=>`<div><label>${label} (${unit})</label><input type="number" step="0.1" id="m-${k}" placeholder="—" value="${last[k]||''}"></div>`).join('')}</div><button class="sm" style="margin-top:14px" onclick="addMeasure(${ci})">+ Сохранить</button></div>`;
+  metrics.forEach(([k,label,unit]) => { const data = cl.measures.filter(m=>m[k]>0); if (data.length >= 2) h += renderChart(data, k, label, unit); });
+  if (cl.measures.length === 0) h += `<div class="b-card empty-state"><b>Замеров пока нет</b><span>Добавьте первый — появятся графики</span></div>`;
+  return h;
+}
+function renderChart(data, key, label, unit) {
+  const vals = data.map(d=>d[key]); const mn = Math.min(...vals), mx = Math.max(...vals); const range = mx - mn || 1;
+  const W = 600, H = 180, P = 30;
+  const pts = vals.map((v,i)=>({x: P + (i/(vals.length-1))*(W-2*P), y: H-P-((v-mn)/range)*(H-2*P), v}));
+  const path = pts.map(p=>`${p.x},${p.y}`).join(' ');
+  return `<div class="chart-container"><div class="flex-between" style="margin-bottom:12px"><b style="font-size:14px">${label}</b><span class="badge">${vals[vals.length-1]} ${unit}</span></div><svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${[0,0.25,0.5,0.75,1].map(t=>`<line x1="${P}" y1="${H-P-t*(H-2*P)}" x2="${W-P}" y2="${H-P-t*(H-2*P)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2,4"/>`).join('')}<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${path}"/>${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--acc)" stroke="var(--bg2)" stroke-width="2"/>`).join('')}</svg><div class="flex-between" style="font-size:11px;color:var(--tx2);margin-top:8px"><span>${data[0].d}</span><span>${data[data.length-1].d}</span></div></div>`;
+}
+function addMeasure(ci) {
+  const m = {d: isoDate(new Date())};
+  ['w','waist','chest','hips','thigh','arm'].forEach(k => { const el = $('#m-'+k); if (el && el.value) m[k] = +el.value; });
+  if (!m.w && !m.waist) return toast('Введите хотя бы вес','bad');
+  S.clients[ci].measures.push(m); save(); renderApp(); toast('Замер сохранён','ok');
+}
+
+/* --- Trainer: Photos --- */
+function renderTrainerPhotos(ci, cl) {
+  if (!cl.photos.length) return `<div class="b-card empty-state"><b>Фото пока нет</b><span>Клиент может загрузить фото прогресса в своём приложении</span></div>`;
+  let h = `<h2>Фото прогресса (${cl.photos.length})</h2><div class="photo-grid">`;
+  cl.photos.slice().reverse().forEach((p, i) => {
+    h += `<div class="photo-card" onclick="viewPhoto(${ci},${cl.photos.length-1-i})"><img src="${p.data}" alt=""><div class="date">${p.d}</div></div>`;
+  });
+  return h + `</div>`;
+}
+function viewPhoto(ci, i) {
+  const p = S.clients[ci].photos[i];
+  openModal(`<div class="m-head"><b>${esc(p.d)}</b><button class="icon" onclick="closeModal()">✕</button></div><div class="m-body"><img src="${p.data}" style="width:100%;border-radius:12px">${p.note?`<div class="sticky-note">${esc(p.note)}</div>`:''}</div>`);
+}
+
+/* --- Trainer: Achievements --- */
+function renderTrainerAchievements(ci, cl) {
+  let h = `<h2>Достижения клиента</h2><div class="achievement-grid">`;
+  Object.entries(ACHIEVEMENTS).forEach(([id, a]) => {
+    const has = cl.achievements.includes(id);
+    const prog = a.progress(cl);
+    h += `<div class="achievement ${has?'on':'off'}"><div class="icon">${a.icon}</div><b>${a.name}</b><span>${a.desc}</span>${!has?`<div class="progress-bar"><div class="progress-fill" style="width:${prog*100}%"></div></div>`:''}</div>`;
+  });
+  return h + `</div>`;
 }
 
 /* ================= SCHEDULE ================= */
@@ -606,270 +875,523 @@ function renderSchedule() {
   const today = isoDate(new Date());
   const end = new Date(mon.getTime() + 6*86400000);
   const fmtD = d => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
-  let h = `<div class="flex-between" style="margin-bottom:24px;flex-wrap:wrap;gap:12px">
-    <div><h1>Расписание</h1><p class="mut">Планируйте занятия для всех клиентов сразу</p></div>
-    <button onclick="openSessionModal(null,'${today}')">+ Новое занятие</button>
-  </div>
-  <div class="week-nav">
-    <button class="sec sm" onclick="changeWeek(-1)">‹</button>
-    <b style="font-size:16px">${fmtD(mon)} — ${fmtD(end)} ${end.getFullYear()}</b>
-    <button class="sec sm" onclick="changeWeek(1)">›</button>
-    ${S.weekOffset!==0?'<button class="sec sm" onclick="S.weekOffset=0;save();renderApp()">Сегодня</button>':''}
-  </div>
+  let h = `<div class="flex-between" style="margin-bottom:24px;flex-wrap:wrap;gap:12px"><div><h1>Расписание</h1><p class="mut">Планируйте занятия</p></div><div class="row"><button class="sec" onclick="exportICS()">📥 ICS</button><button onclick="openSessionModal(null,'${today}')">+ Новое занятие</button></div></div>
+  <div class="week-nav"><button class="sec sm" onclick="changeWeek(-1)">‹</button><b style="font-size:16px">${fmtD(mon)} — ${fmtD(end)} ${end.getFullYear()}</b><button class="sec sm" onclick="changeWeek(1)">›</button>${S.weekOffset!==0?'<button class="sec sm" onclick="S.weekOffset=0;save();renderApp()">Сегодня</button>':''}</div>
   <div class="week-grid">`;
   for (let i=0; i<7; i++) {
     const d = new Date(mon); d.setDate(d.getDate()+i);
     const dateStr = isoDate(d);
     const sessions = (S.schedule||[]).filter(s=>s.date===dateStr).sort((a,b)=>a.time.localeCompare(b.time));
-    const isToday = dateStr === today;
-    h += `<div class="day-col ${isToday?'today':''}"><div class="day-name">${DAYS[i]}</div><div class="day-date">${d.getDate()} ${MONTHS[d.getMonth()]}</div>`;
-    sessions.forEach(s => {
-      h += `<div class="session-card" onclick="openSessionModal('${s.id}')">
-        <div class="session-time">${s.time}</div>
-        <div class="session-title">${esc(s.title)}</div>
-        <div class="session-meta">${s.clients.length} кл. · ${s.exercises.length} упр.</div>
-      </div>`;
-    });
+    h += `<div class="day-col ${dateStr===today?'today':''}"><div class="day-name">${DAYS[i]}</div><div class="day-date">${d.getDate()} ${MONTHS[d.getMonth()]}</div>`;
+    sessions.forEach(s => { h += `<div class="session-card" onclick="openSessionModal('${s.id}')"><div class="session-time">${s.time}</div><div class="session-title">${esc(s.title)}</div><div class="session-meta">${s.clients.length} кл. · ${s.exercises.length} упр.</div></div>`; });
     h += `<button class="sec sm" style="width:100%;margin-top:auto;font-size:12px;padding:6px" onclick="openSessionModal(null,'${dateStr}')">+</button></div>`;
   }
   $('#app').innerHTML = h + `</div>`;
 }
 function changeWeek(dir) { S.weekOffset = (S.weekOffset||0)+dir; save(); renderApp(); }
-
-window._sessTab = 'clients';
-function openSessionModal(id, dateStr) {
-  let s;
-  if (id) s = JSON.parse(JSON.stringify(S.schedule.find(x=>x.id===id)));
-  else s = { id:'s'+Date.now(), date:dateStr||isoDate(new Date()), time:'10:00', title:'Тренировка', clients:[], exercises:[], isNew:true };
-  window._editSess = s;
-  window._sessTab = 'clients';
-  renderSessionModal();
+function exportICS() {
+  const events = S.schedule || [];
+  if (!events.length) return toast('Расписание пусто','bad');
+  let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Svyazka PRO//RU\r\nCALSCALE:GREGORIAN\r\n';
+  events.forEach(ev => {
+    const [y,m,d] = ev.date.split('-'); const [hh,mm] = ev.time.split(':');
+    const dt = new Date(y, m-1, d, hh, mm); const dtEnd = new Date(dt.getTime() + 3600000);
+    const fmt = x => x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';
+    const clients = ev.clients.map(i=>S.clients[i]?.name).filter(Boolean).join(', ');
+    ics += `BEGIN:VEVENT\r\nUID:${ev.id}@svyazka\r\nDTSTAMP:${fmt(new Date())}\r\nDTSTART:${fmt(dt)}\r\nDTEND:${fmt(dtEnd)}\r\nSUMMARY:${ev.title}\r\nDESCRIPTION:${clients}\r\nEND:VEVENT\r\n`;
+  });
+  ics += 'END:VCALENDAR';
+  const blob = new Blob([ics], {type:'text/calendar'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='svyazka-schedule.ics'; a.click();
+  toast('Файл скачан','ok');
 }
+window._sessTab = 'clients';
+function openSessionModal(id, dateStr) { let s; if (id) s = JSON.parse(JSON.stringify(S.schedule.find(x=>x.id===id))); else s = { id:'s'+Date.now(), date:dateStr||isoDate(new Date()), time:'10:00', title:'Тренировка', clients:[], exercises:[], isNew:true }; window._editSess = s; window._sessTab = 'clients'; renderSessionModal(); }
 function renderSessionModal() {
   const s = window._editSess;
-  let h = `<div class="m-head"><b>${s.isNew?'Новое занятие':'Редактирование'}</b><button class="icon" onclick="closeModal()">✕</button></div>
-  <div class="m-body">
-    <div class="row"><div style="flex:1"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ДАТА</label><input type="date" value="${s.date}" onchange="_editSess.date=this.value"></div>
-      <div style="width:130px"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ВРЕМЯ</label><input type="time" value="${s.time}" onchange="_editSess.time=this.value"></div></div>
-    <div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">НАЗВАНИЕ</label><input value="${esc(s.title)}" onchange="_editSess.title=this.value;renderSessionModal()"></div>
-    <div class="tabs" style="margin:8px 0">
-      <div class="tab ${_sessTab==='clients'?'on':''}" onclick="_sessTab='clients';renderSessionModal()">👥 Клиенты (${s.clients.length})</div>
-      <div class="tab ${_sessTab==='exercises'?'on':''}" onclick="_sessTab='exercises';renderSessionModal()">🏋️ Упражнения (${s.exercises.length})</div>
-      <div class="tab ${_sessTab==='import'?'on':''}" onclick="_sessTab='import';renderSessionModal()">📥 Импорт</div>
-    </div>
-    <div id="sess-tab-content"></div>
-  </div>
-  <div class="m-foot">${!s.isNew?`<button class="dan" onclick="deleteSession()">Удалить</button>`:'<div></div>'}<button onclick="saveSession()">Сохранить</button></div>`;
-  openModal(h);
-  renderSessTab();
+  let h = `<div class="m-head"><b>${s.isNew?'Новое занятие':'Редактирование'}</b><button class="icon" onclick="closeModal()">✕</button></div><div class="m-body"><div class="row"><div style="flex:1"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ДАТА</label><input type="date" value="${s.date}" onchange="_editSess.date=this.value"></div><div style="width:130px"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ВРЕМЯ</label><input type="time" value="${s.time}" onchange="_editSess.time=this.value"></div></div><div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">НАЗВАНИЕ</label><input value="${esc(s.title)}" onchange="_editSess.title=this.value;renderSessionModal()"></div><div class="tabs" style="margin:8px 0"><div class="tab ${_sessTab==='clients'?'on':''}" onclick="_sessTab='clients';renderSessionModal()">👥 Клиенты (${s.clients.length})</div><div class="tab ${_sessTab==='exercises'?'on':''}" onclick="_sessTab='exercises';renderSessionModal()">🏋️ Упражнения (${s.exercises.length})</div><div class="tab ${_sessTab==='import'?'on':''}" onclick="_sessTab='import';renderSessionModal()">📥 Импорт</div></div><div id="sess-tab-content"></div></div><div class="m-foot">${!s.isNew?`<button class="dan" onclick="deleteSession()">Удалить</button>`:'<div></div>'}<button onclick="saveSession()">Сохранить</button></div>`;
+  openModal(h); renderSessTab();
 }
 function renderSessTab() {
-  const s = window._editSess;
-  const el = $('#sess-tab-content'); if (!el) return;
-  if (_sessTab === 'clients') {
-    el.innerHTML = `<div style="max-height:280px;overflow-y:auto;background:var(--bg);border-radius:10px;padding:8px">${S.clients.map((c,i)=>`<label style="display:flex;align-items:center;gap:12px;padding:10px;cursor:pointer;border-radius:8px;${s.clients.includes(i)?'background:var(--bg3)':''}"><input type="checkbox" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--acc)" ${s.clients.includes(i)?'checked':''} onchange="toggleSessClient(${i})"> <span style="font-weight:600">${esc(c.name)}</span></label>`).join('')}</div>`;
-  } else if (_sessTab === 'exercises') {
-    el.innerHTML = `<div style="max-height:280px;overflow-y:auto">
-      ${s.exercises.map((ex,j)=>{ const e=getExById(ex.eid); return `<div class="ex-row" style="margin-bottom:6px"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div></div><input class="ex-input" value="${ex.sets}" placeholder="Подх" onchange="_editSess.exercises[${j}].sets=this.value"><button class="icon" onclick="_editSess.exercises.splice(${j},1);renderSessionModal()">✕</button></div>`; }).join('')||'<div class="mut" style="text-align:center;padding:20px">Пока нет упражнений</div>'}
-    </div>
-    <input placeholder="🔍 Поиск упражнения..." oninput="filterSessSearch(this.value)" style="margin-top:12px">
-    <div id="sess-search" style="max-height:200px;overflow-y:auto;margin-top:8px"></div>`;
-  } else if (_sessTab === 'import') {
-    el.innerHTML = `<div class="mut" style="margin-bottom:12px">Импортировать программу другого клиента или отдельный день</div>
-    ${S.clients.map((c,i)=>{
-      const p = S.prog[i];
-      if (!p || !p.sent) return '';
-      return `<div style="margin-bottom:12px;background:var(--bg);border-radius:10px;padding:12px">
-        <b>${esc(c.name)}</b>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
-        ${p.days.map((d,di)=>d.type==='train'?`<button class="sec sm" onclick="importDay(${i},${di})">${DAYS[di]} · ${d.items.length} упр.</button>`:'').join('')}
-        </div>
-      </div>`;
-    }).join('')||'<div class="mut">Нет опубликованных программ</div>'}`;
-  }
+  const s = window._editSess; const el = $('#sess-tab-content'); if (!el) return;
+  if (_sessTab==='clients') el.innerHTML = `<div style="max-height:280px;overflow-y:auto;background:var(--bg);border-radius:10px;padding:8px">${S.clients.map((c,i)=>`<label style="display:flex;align-items:center;gap:12px;padding:10px;cursor:pointer;border-radius:8px;${s.clients.includes(i)?'background:var(--bg3)':''}"><input type="checkbox" style="width:18px;height:18px;flex-shrink:0;accent-color:var(--acc)" ${s.clients.includes(i)?'checked':''} onchange="toggleSessClient(${i})"> <span style="font-weight:600">${esc(c.name)}</span></label>`).join('')||'<div class="mut" style="padding:12px">Нет клиентов</div>'}</div>`;
+  else if (_sessTab==='exercises') el.innerHTML = `<div style="max-height:280px;overflow-y:auto">${s.exercises.map((ex,j)=>{const e=getExById(ex.eid); return `<div class="ex-row" style="margin-bottom:6px"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div></div><input class="ex-input" value="${ex.sets}" onchange="_editSess.exercises[${j}].sets=this.value"><button class="icon" onclick="_editSess.exercises.splice(${j},1);renderSessionModal()">✕</button></div>`;}).join('')||'<div class="mut" style="text-align:center;padding:20px">Пока нет упражнений</div>'}</div><input placeholder="🔍 Поиск..." oninput="filterSessSearch(this.value)" style="margin-top:12px"><div id="sess-search" style="max-height:200px;overflow-y:auto;margin-top:8px"></div>`;
+  else el.innerHTML = `<div class="mut" style="margin-bottom:12px">Импортировать программу клиента</div>${S.clients.map((c,i)=>{ const p = S.prog[i]; if (!p || !p.sent) return ''; return `<div style="margin-bottom:12px;background:var(--bg);border-radius:10px;padding:12px"><b>${esc(c.name)}</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${p.days.map((d,di)=>d.type==='train'?`<button class="sec sm" onclick="importDay(${i},${di})">${DAYS[di]} · ${d.items.length} упр.</button>`:'').join('')}</div></div>`; }).join('')||'<div class="mut">Нет опубликованных программ</div>'}`;
 }
 function toggleSessClient(i) { const arr=_editSess.clients, idx=arr.indexOf(i); if(idx>=0) arr.splice(idx,1); else arr.push(i); renderSessTab(); }
-function filterSessSearch(q) {
-  const found = q ? getEx().filter(e=>e.n.toLowerCase().includes(q.toLowerCase())).slice(0,20) : [];
-  $('#sess-search').innerHTML = found.map(e=>`<div class="ex-row" style="cursor:pointer;margin-bottom:4px" onclick="addExToSess('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div><div class="ex-desc">${T[e.t]}</div></div></div>`).join('') || (q?'<div class="mut">Не найдено</div>':'');
-}
-function addExToSess(eid) { const e=getExById(eid); _editSess.exercises.push({eid, sets:'3×12'}); renderSessionModal(); toast('Добавлено: '+e.n,'ok'); }
-function importDay(ci, di) {
-  const prog = S.prog[ci];
-  if (!prog || !prog.days[di]) return;
-  prog.days[di].items.forEach(it=>_editSess.exercises.push({eid:it.eid, sets:`${it.sets}×${it.reps}`}));
-  renderSessionModal(); toast('Импортировано','ok');
-}
-function saveSession() {
-  const s = window._editSess;
-  delete s.isNew;
-  const idx = S.schedule.findIndex(x=>x.id===s.id);
-  if (idx>=0) S.schedule[idx] = s; else S.schedule.push(s);
-  save(); closeModal(); renderApp(); toast('Сохранено','ok');
-}
+function filterSessSearch(q) { const found = q ? getEx().filter(e=>e.n.toLowerCase().includes(q.toLowerCase())).slice(0,20) : []; $('#sess-search').innerHTML = found.map(e=>`<div class="ex-row" style="cursor:pointer;margin-bottom:4px" onclick="addExToSess('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div></div></div>`).join('') || (q?'<div class="mut">Не найдено</div>':''); }
+function addExToSess(eid) { _editSess.exercises.push({eid, sets:'3×12'}); renderSessionModal(); }
+function importDay(ci, di) { const prog = S.prog[ci]; if (!prog || !prog.days[di]) return; prog.days[di].items.forEach(it=>_editSess.exercises.push({eid:it.eid, sets:`${it.sets}×${it.reps}`})); renderSessionModal(); }
+function saveSession() { const s = window._editSess; delete s.isNew; const idx = S.schedule.findIndex(x=>x.id===s.id); if (idx>=0) S.schedule[idx]=s; else S.schedule.push(s); save(); closeModal(); renderApp(); toast('Сохранено','ok'); }
 function deleteSession() { S.schedule = S.schedule.filter(x=>x.id!==_editSess.id); save(); closeModal(); renderApp(); toast('Удалено'); }
 
-/* ================= SETTINGS ================= */
-function renderSettings() {
-  $('#page-title').textContent = 'Настройки';
-  let h = `<h1>Настройки</h1><p class="mut" style="margin-bottom:28px">Настройте приложение под себя</p>`;
-  h += `<div class="b-card" style="margin-bottom:16px"><h3>Профиль тренера</h3>
-    <div class="row" style="margin-top:14px"><div style="width:70px"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px">ЭМОДЗИ</label><input value="${esc(S.trainer.emoji)}" maxlength="2" style="text-align:center;font-size:20px" onchange="S.trainer.emoji=this.value||'T';save();renderApp()"></div>
-    <div style="flex:1"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px">ИМЯ</label><input value="${esc(S.trainer.name)}" onchange="S.trainer.name=this.value||'Тренер';save();renderApp()"></div></div>
-  </div>`;
-  h += `<div class="b-card" style="margin-bottom:16px"><h3>Акцентный цвет</h3>
-    <div class="color-swatches" style="margin-top:14px">
-      ${[['green','#00FFAA'],['violet','#a855f7'],['orange','#f97316'],['blue','#3b82f6'],['pink','#ec4899']].map(([id,color])=>`<div class="swatch ${S.accent===id?'on':''}" style="background:${color}" onclick="setAccent('${id}')"></div>`).join('')}
-    </div>
-  </div>`;
-  h += `<div class="b-card" style="margin-bottom:16px"><h3>Пункты меню</h3><div style="margin-top:14px">`;
-  ['dash','clients','schedule','lib','settings'].forEach(k=>{
-    const labels = {dash:'Дашборд', clients:'Клиенты', schedule:'Расписание', lib:'База знаний', settings:'Настройки'};
-    h += `<div class="flex-between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${labels[k]}</span><label style="cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--acc)" ${S.menu[k]?'checked':''} onchange="S.menu.${k}=this.checked;save();renderApp()"></label></div>`;
+/* ================= MESSAGES ================= */
+window._chatOpen = null;
+function renderMessages() {
+  $('#page-title').textContent = 'Сообщения';
+  if (window._chatOpen !== null) { renderChatTrainer(window._chatOpen); return; }
+  let h = `<h1>Сообщения</h1><p class="mut" style="margin-bottom:24px">Общайтесь с клиентами</p><div class="chat-list">`;
+  S.clients.forEach((c,i) => {
+    const msgs = S.messages.filter(m=>m.cid===i); const last = msgs[msgs.length-1]; const unread = msgs.filter(m=>m.from==='client'&&!m.read).length;
+    h += `<div class="chat-item ${unread?'unread':''}" onclick="openChat(${i})"><div class="avatar" style="width:44px;height:44px">${esc(c.name[0])}</div><div style="flex:1;min-width:0"><div class="flex-between"><b style="font-size:14px">${esc(c.name)}</b>${unread?`<span class="badge bad">${unread}</span>`:''}</div><div class="chat-preview">${last?esc(last.from==='trainer'?'Вы: '+last.text:last.text):'Нет сообщений'}</div></div></div>`;
   });
-  h += `</div></div>`;
-  h += `<div class="b-card" style="margin-bottom:16px"><h3>Данные</h3>
-    <div class="row" style="margin-top:14px;gap:10px">
-      <button class="sec" onclick="exportData()">💾 Экспорт JSON</button>
-      <button class="sec" onclick="importData()">📥 Импорт JSON</button>
-      <button class="dan" onclick="resetAll()">⚠️ Сбросить всё</button>
-    </div>
-    <p class="mut" style="font-size:12px;margin-top:12px">Все данные хранятся в этом браузере. Регулярно делайте резервные копии.</p>
-  </div>`;
-  $('#app').innerHTML = h;
+  if (!S.clients.length) h += `<div class="b-card empty-state"><b>Нет клиентов</b><span>Добавьте клиента</span></div>`;
+  $('#app').innerHTML = h + `</div>`;
 }
-function setAccent(id) { S.accent=id; save(); document.body.setAttribute('data-accent', id); renderApp(); }
-function exportData() { const blob = new Blob([JSON.stringify(S,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`svyazka-${isoDate(new Date())}.json`; a.click(); toast('Экспортировано','ok'); }
-function importData() { const inp = document.createElement('input'); inp.type='file'; inp.accept='.json'; inp.onchange = e => { const f=e.target.files[0]; const r=new FileReader(); r.onload=ev=>{ try{ const d=JSON.parse(ev.target.result); if(!d.clients) throw 0; localStorage.setItem('svyazka_pro_v2', JSON.stringify(d)); location.reload(); }catch(err){ toast('Ошибка','bad'); } }; r.readAsText(f); }; inp.click(); }
-function resetAll() { if(!confirm('Удалить все данные?')) return; localStorage.removeItem('svyazka_pro_v2'); location.reload(); }
-
-/* ================= LIBRARY ================= */
-function renderLibrary() {
-  $('#page-title').textContent = 'База знаний';
-  let h = `<div class="flex-between" style="margin-bottom:24px"><div><h1>База знаний</h1><p class="mut">${getEx().length} упражнений</p></div></div>
-  <input placeholder="🔍 Поиск упражнений..." oninput="filterLib(this.value)" style="margin-bottom:20px;max-width:400px;padding:14px">
-  <div id="lib-list">${getEx().map(e=>`
-    <div class="ex-row" style="margin-bottom:8px;background:var(--bg2);padding:14px;cursor:pointer" onclick="editEx('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div><div class="ex-desc">${T[e.t]}${e.video?' · 🎬 видео':''}</div></div><button class="icon">✎</button></div>
-  `).join('')}</div>`;
-  $('#app').innerHTML = h;
+function openChat(ci) { window._chatOpen = ci; S.messages.filter(m=>m.cid===ci && m.from==='client').forEach(m=>m.read=true); save(); renderApp(); }
+function renderChatTrainer(ci) {
+  const cl = S.clients[ci]; const msgs = S.messages.filter(m=>m.cid===ci);
+  let h = `<div class="row" style="margin-bottom:16px"><button class="sec" onclick="window._chatOpen=null;renderApp()">← Назад</button><b style="font-size:18px;font-weight:800">${esc(cl.name)}</b></div><div class="chat-box"><div class="chat-body" id="chatBody">`;
+  msgs.forEach(m=>{ h += `<div class="chat-msg ${m.from==='trainer'?'me':'them'}">${esc(m.text)}<span class="chat-msg-time">${m.time}</span></div>`; });
+  if (!msgs.length) h += `<div class="mut" style="text-align:center;margin:auto">Начните переписку</div>`;
+  h += `</div><div class="chat-input"><input id="msgInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendMsg(${ci})"><button onclick="sendMsg(${ci})">→</button></div></div>`;
+  $('#app').innerHTML = h; setTimeout(()=>{ const cb = $('#chatBody'); if (cb) cb.scrollTop = cb.scrollHeight; }, 50);
 }
-function filterLib(q) {
-  const filtered = q ? getEx().filter(e=>e.n.toLowerCase().includes(q.toLowerCase())) : getEx();
-  $('#lib-list').innerHTML = filtered.map(e=>`<div class="ex-row" style="margin-bottom:8px;background:var(--bg2);padding:14px;cursor:pointer" onclick="editEx('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div><div class="ex-desc">${T[e.t]}</div></div><button class="icon">✎</button></div>`).join('');
-}
-function editEx(id) {
-  const e = getExById(id);
-  openModal(`<div class="m-head"><b>Редактирование</b><button class="icon" onclick="closeModal()">✕</button></div>
-    <div class="m-body">
-      <div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">НАЗВАНИЕ</label><input id="ex-n" value="${esc(e.n)}"></div>
-      <div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ТЕХНИКА</label><textarea id="ex-c" style="height:90px">${esc(e.c)}</textarea></div>
-      <div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ВИДЕО (YouTube/Rutube)</label><input id="ex-v" value="${esc(e.video)}" placeholder="https://youtu.be/..."></div>
-      <div style="background:var(--bg3);padding:16px;border-radius:12px"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:10px">КАЛЬКУЛЯТОР 1ПМ</label><div class="row"><input type="number" id="rm-w" placeholder="Вес" style="flex:1" oninput="calcRM()"><input type="number" id="rm-r" placeholder="Повторы" style="flex:1" oninput="calcRM()"><div id="rm-res" style="font-weight:900;color:var(--acc);font-size:22px;min-width:80px;text-align:center">—</div></div></div>
-    </div>
-    <div class="m-foot"><button onclick="saveEx('${id}')">Сохранить</button></div>`);
-}
-function calcRM() { const w=+$('#rm-w').value,r=+$('#rm-r').value; $('#rm-res').textContent=(w>0&&r>0)?Math.round(w*(1+r/30))+' кг':'—'; }
-function saveEx(id) { if(!S.exlib) S.exlib=JSON.parse(JSON.stringify(DEF_EX)); const e=S.exlib.find(x=>x.id===id); e.n=$('#ex-n').value; e.c=$('#ex-c').value; e.video=$('#ex-v').value; save(); closeModal(); renderApp(); toast('Сохранено','ok'); }
+function sendMsg(ci) { const inp = $('#msgInput'); if (!inp || !inp.value.trim()) return; S.messages.push({id:'m'+Date.now(), cid:ci, from:'trainer', text:inp.value.trim(), time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}), read:false}); save(); renderApp(); }
 
 /* ================= CLIENT VIEW ================= */
 function renderClientView() {
-  $('#page-title').textContent = 'Мой план';
-  const ci = S.auth.ci, cl = S.clients[ci], p = S.prog[ci];
-  const today = isoDate(new Date());
+  const ci = S.auth.ci;
+  const titles = { today:'Сегодня', progress:'Прогресс', photos:'Фото прогресса', achievements:'Достижения', chat:'Чат с тренером', profile:'Профиль' };
+  $('#page-title').textContent = titles[S.view] || 'Мой план';
+  const views = { today: clientToday, progress: clientProgress, photos: clientPhotos, achievements: clientAchievements, chat: clientChat, profile: clientProfile };
+  if (views[S.view]) $('#app').innerHTML = views[S.view](ci);
+  if (S.view === 'chat') setTimeout(()=>{ const cb = $('#chatBody'); if (cb) cb.scrollTop = cb.scrollHeight; }, 50);
+}
+
+/* --- Client: TODAY --- */
+function clientToday(ci) {
+  const cl = S.clients[ci];
+  const p = S.prog[ci];
+  const today = todayIso();
+  const wd = todayDow();
+  const quote = QUOTES[Math.floor(new Date().getDate() % QUOTES.length)];
+  const todayCheckin = cl.checkins.find(c => c.d === today);
+  const todayWater = cl.water[today] || 0;
+  const todaySteps = cl.steps[today] || 0;
+  
+  let h = `<h1>Привет, ${esc(cl.name.split(' ')[0])}! 👋</h1>`;
+  h += `<div class="quote-card"><div class="q-text">"${quote[0]}"</div><div class="q-author">— ${quote[1]}</div></div>`;
+  
+  // Bento stats
+  h += `<div class="bento" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+    <div class="stat-mini"><div class="v">${cl.xp}</div><div class="l">XP</div></div>
+    <div class="stat-mini"><div class="v">🔥${cl.streak}</div><div class="l">Серия</div></div>
+    <div class="stat-mini"><div class="v">${cl.workoutLogs.length}</div><div class="l">Тренировок</div></div>
+    <div class="stat-mini"><div class="v">${cl.achievements.length}</div><div class="l">Достижений</div></div>
+  </div>`;
+  
+  // Water + Steps
+  h += `<div class="row wrap" style="margin-bottom:20px;gap:12px">
+    <div class="water-widget" style="flex:1;min-width:260px">
+      <div class="flex-between"><b>💧 Вода</b><span class="badge" style="background:rgba(79,158,255,.15);color:var(--info)">${todayWater}/2000 мл</span></div>
+      <div class="water-bar"><div class="water-fill" style="width:${Math.min(100,(todayWater/2000)*100)}%"></div></div>
+      <div class="water-buttons"><button class="sec sm" onclick="addWater(${ci},200)">+200</button><button class="sec sm" onclick="addWater(${ci},300)">+300</button><button class="sec sm" onclick="addWater(${ci},500)">+500</button></div>
+    </div>
+    <div class="b-card" style="flex:1;min-width:200px;padding:20px">
+      <div class="flex-between"><b>👣 Шаги</b><span class="badge">${todaySteps}</span></div>
+      <div class="row" style="margin-top:12px"><input type="number" id="steps-in" placeholder="Добавить" value="${todaySteps||''}" style="flex:1"><button class="sec sm" onclick="saveSteps(${ci})">OK</button></div>
+    </div>
+  </div>`;
+  
+  // Check-in
+  h += `<div class="b-card" style="margin-bottom:20px"><h3>📝 Как ты сегодня?</h3>`;
+  if (todayCheckin) {
+    h += `<div class="okbox" style="background:rgba(0,255,170,.08);border:1px solid rgba(0,255,170,.3);padding:14px 18px;border-radius:12px;margin-top:8px"><div class="flex-between"><span>Check-in заполнен</span><button class="sec sm" onclick="openCheckin(${ci})">Изменить</button></div></div>`;
+  } else {
+    h += `<p class="mut" style="margin-bottom:12px;font-size:13px">Заполните — тренер увидит ваше состояние</p><button onclick="openCheckin(${ci})" style="width:100%">Заполнить check-in</button>`;
+  }
+  h += `</div>`;
+  
+  // Today's workout
+  if (p && p.days && p.sent) {
+    const day = p.days[wd];
+    h += `<h2 style="margin-top:24px">Тренировка на сегодня (${DAYS[wd]})</h2>`;
+    if (!day || day.type === 'rest') {
+      h += `<div class="b-card empty-state"><b>Отдых</b><span>Восстановление — часть прогресса</span></div>`;
+    } else {
+      h += `<div class="day-card" style="max-width:700px"><div class="day-head"><span>План</span><span class="badge">${day.items.length} упр.</span></div><div class="day-body">`;
+      day.items.forEach((it, i) => {
+        const ex = getExById(it.eid);
+        const done = (window._sessionDone || {})[i];
+        h += `<div class="ex-row" style="padding:14px;${done?'opacity:.5':''}"><input type="checkbox" style="width:22px;height:22px;accent-color:var(--acc)" ${done?'checked':''} onchange="toggleExercise(${i})"><div class="ex-info"><div class="ex-name">${esc(ex.n)}${cl.favorites.includes(ex.id)?' ⭐':''}</div><div class="ex-desc">${it.sets}×${it.reps}${it.weight>0?' · '+it.weight+' кг':''}${it.mins?' · '+it.mins+' мин':''}</div></div><button class="icon" onclick="toggleFavorite(${ci},'${ex.id}')" title="В избранное">${cl.favorites.includes(ex.id)?'★':'☆'}</button>${ex.video?`<button class="icon" onclick="watch('${ex.id}')">🎬</button>`:''}</div>`;
+      });
+      h += `</div><div style="padding:20px;border-top:1px solid var(--line);text-align:center"><button onclick="finishWorkout(${ci})" style="padding:14px 32px;font-size:15px">Завершить тренировку ✓</button></div></div>`;
+    }
+  } else {
+    h += `<div class="b-card empty-state"><b>Программа готовится</b><span>Тренер скоро опубликует план</span></div>`;
+  }
+  
+  // Scheduled sessions today
   const todaySess = (S.schedule||[]).filter(s=>s.date===today && s.clients.includes(ci));
-  let h = `<div class="bento" style="grid-template-columns:1fr">
-    <div class="b-card" style="background:linear-gradient(135deg,rgba(0,255,170,.1),transparent 60%)">
-      <div class="flex-between"><div><div class="b-title">Твой прогресс</div><div class="b-val">${cl.xp} XP</div></div><div style="text-align:right"><div class="b-title">Серия</div><div class="b-val">🔥 ${cl.streak}</div></div></div>
-    </div></div>`;
   if (todaySess.length) {
-    h += `<h2>Занятия от тренера</h2>`;
-    todaySess.forEach(s => {
-      h += `<div class="day-card" style="margin-bottom:12px"><div class="day-head"><span>${s.time} — ${esc(s.title)}</span><span class="badge acc">${s.exercises.length} упр.</span></div><div class="day-body">${s.exercises.map(ex=>`<div class="ex-row"><div class="ex-info"><div class="ex-name">${esc(getExById(ex.eid).n)}</div><div class="ex-desc">${esc(ex.sets)}</div></div></div>`).join('')||'<div class="mut">Без упражнений</div>'}</div></div>`;
-    });
+    h += `<h2 style="margin-top:24px">Занятия с тренером</h2>`;
+    todaySess.forEach(s => { h += `<div class="day-card" style="margin-bottom:12px"><div class="day-head"><span>${s.time} — ${esc(s.title)}</span><span class="badge acc">${s.exercises.length} упр.</span></div><div class="day-body">${s.exercises.map(ex=>`<div class="ex-row"><div class="ex-info"><div class="ex-name">${esc(getExById(ex.eid).n)}</div><div class="ex-desc">${esc(ex.sets)}</div></div></div>`).join('')||'<div class="mut">Без упражнений</div>'}</div></div>`; });
   }
-  if (!p || !p.sent) { h += `<div class="b-card empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Программа ещё готовится</b><span>Тренер скоро опубликует ваш план</span></div>`; $('#app').innerHTML = h; return; }
-  const wd = todayDow(), day = p.days[wd];
-  h += `<h2 style="margin-top:24px">Программа на сегодня (${DAYS[wd]})</h2>`;
-  if (!day || day.type==='rest') h += `<div class="b-card empty-state"><b>Отдых</b><span>Восстановление — часть прогресса</span></div>`;
-  else {
-    h += `<div class="day-card" style="max-width:600px"><div class="day-head"><span>План</span><span class="badge">${day.items.length} упр.</span></div><div class="day-body">`;
-    day.items.forEach(it=>{
-      const ex = getExById(it.eid);
-      h += `<div class="ex-row" style="padding:14px"><input type="checkbox" style="width:22px;height:22px;accent-color:var(--acc)"><div class="ex-info"><div class="ex-name" style="font-size:14px">${esc(ex.n)}</div><div class="ex-desc">${it.sets}×${it.reps}${it.weight>0?' · '+it.weight+' кг':''}</div></div>${ex.video?`<button class="icon" onclick="watch('${ex.id}')">🎬</button>`:''}</div>`;
-    });
-    h += `</div><div style="padding:20px;border-top:1px solid var(--line);text-align:center"><button onclick="finishDay()" style="padding:14px 32px;font-size:15px">Завершить тренировку</button></div></div>`;
+  return h;
+}
+function openCheckin(ci) {
+  const today = todayIso();
+  const existing = S.clients[ci].checkins.find(c => c.d === today) || {};
+  openModal(`<div class="m-head"><b>📝 Check-in</b><button class="icon" onclick="closeModal()">✕</button></div>
+    <div class="m-body">
+      <div><label class="mut" style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">НАСТРОЕНИЕ</label><div class="mood-picker" id="mood-picker">
+        ${['😢','😕','😐','🙂','😄'].map((e,i)=>`<div class="mood-btn ${existing.mood===i+1?'on':''}" data-mood="${i+1}" onclick="pickMood(${i+1})"><span class="emoji">${e}</span><span class="lbl">${['Плохо','Так','Норм','Хорошо','Супер'][i]}</span></div>`).join('')}
+      </div></div>
+      <div><label class="mut" style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">СОН</label><input type="range" min="1" max="5" value="${existing.sleep||3}" id="ci-sleep" oninput="this.nextElementSibling.textContent=this.value+'/5'"><div style="text-align:center;font-weight:700;color:var(--acc);margin-top:6px">${existing.sleep||3}/5</div></div>
+      <div><label class="mut" style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">ЭНЕРГИЯ</label><input type="range" min="1" max="5" value="${existing.energy||3}" id="ci-energy" oninput="this.nextElementSibling.textContent=this.value+'/5'"><div style="text-align:center;font-weight:700;color:var(--acc);margin-top:6px">${existing.energy||3}/5</div></div>
+      <div><label class="mut" style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">БОЛЕЗНЕННОСТЬ (мышцы)</label><input type="range" min="1" max="5" value="${existing.soreness||1}" id="ci-soreness" oninput="this.nextElementSibling.textContent=this.value+'/5'"><div style="text-align:center;font-weight:700;color:var(--acc);margin-top:6px">${existing.soreness||1}/5</div></div>
+      <div><label class="mut" style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">ЗАМЕТКИ</label><textarea id="ci-note" style="height:80px" placeholder="Как спалось, что болит, что радует...">${esc(existing.note||'')}</textarea></div>
+    </div>
+    <div class="m-foot"><button onclick="saveCheckin(${ci})">Сохранить</button></div>`);
+  window._mood = existing.mood || 3;
+}
+function pickMood(n) { window._mood = n; document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('on', +b.dataset.mood === n)); }
+function saveCheckin(ci) {
+  const today = todayIso();
+  const data = { d:today, mood:window._mood, sleep:+$('#ci-sleep').value, energy:+$('#ci-energy').value, soreness:+$('#ci-soreness').value, note:$('#ci-note').value.trim() };
+  const arr = S.clients[ci].checkins;
+  const idx = arr.findIndex(c => c.d === today);
+  if (idx >= 0) arr[idx] = data; else arr.push(data);
+  checkAchievements(ci);
+  save(); closeModal(); renderApp(); toast('Check-in сохранён','ok');
+}
+function addWater(ci, ml) {
+  const today = todayIso();
+  S.clients[ci].water[today] = (S.clients[ci].water[today]||0) + ml;
+  if (S.clients[ci].water[today] >= 2000) toast('💧 Дневная норма воды выполнена!','ok');
+  checkAchievements(ci);
+  save(); renderApp();
+}
+function saveSteps(ci) {
+  const el = $('#steps-in'); if (!el) return;
+  const val = +el.value || 0;
+  S.clients[ci].steps[todayIso()] = val;
+  if (val >= 10000) toast('👣 10 000 шагов — отлично!','ok');
+  save(); renderApp();
+}
+function toggleFavorite(ci, eid) {
+  const arr = S.clients[ci].favorites;
+  const idx = arr.indexOf(eid);
+  if (idx >= 0) arr.splice(idx,1); else arr.push(eid);
+  save(); renderApp();
+}
+function toggleExercise(i) {
+  window._sessionDone = window._sessionDone || {};
+  window._sessionDone[i] = !window._sessionDone[i];
+  renderApp();
+}
+function finishWorkout(ci) {
+  openModal(`<div class="m-head"><b>🏋️ Тренировка завершена!</b><button class="icon" onclick="closeModal()">✕</button></div>
+    <div class="m-body">
+      <div><label class="mut" style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">НАСКОЛЬКО ТЯЖЕЛО БЫЛО? (RPE)</label><div class="rpe-scale" id="rpe-scale">
+        ${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="rpe-btn ${n<=3?'low':n>=8?'high':''}" data-rpe="${n}" onclick="pickRPE(${n})">${n}</div>`).join('')}
+      </div><div class="mut" style="text-align:center;margin-top:6px;font-size:11px">1 — очень легко, 10 — максимально</div></div>
+      <div><label class="mut" style="font-size:12px;font-weight:700;display:block;margin-bottom:8px">ЗАМЕТКИ</label><textarea id="wo-note" style="height:70px" placeholder="Что получилось / что было тяжело..."></textarea></div>
+    </div>
+    <div class="m-foot"><button onclick="saveWorkout(${ci})">Сохранить и получить +50 XP</button></div>`);
+  window._rpe = 7;
+  document.querySelectorAll('.rpe-btn').forEach(b => b.classList.toggle('on', +b.dataset.rpe === 7));
+}
+function pickRPE(n) { window._rpe = n; document.querySelectorAll('.rpe-btn').forEach(b => b.classList.toggle('on', +b.dataset.rpe === n)); }
+function saveWorkout(ci) {
+  const cl = S.clients[ci];
+  const today = todayIso();
+  const wd = todayDow();
+  const p = S.prog[ci];
+  const day = p && p.days ? p.days[wd] : null;
+  const exercises = day && day.items ? day.items.map(it => ({eid:it.eid, sets:it.sets, reps:it.reps, weight:it.weight||0})) : [];
+  const log = { d:today, rpe:window._rpe, notes:$('#wo-note').value.trim(), exercises };
+  cl.workoutLogs.push(log);
+  cl.xp += 50;
+  cl.streak += 1;
+  cl.lastActive = 0;
+  
+  // Auto-detect PRs
+  let newPRs = [];
+  exercises.forEach(it => {
+    if (it.weight && it.weight > 0) {
+      const prev = cl.prs[it.eid];
+      if (!prev || it.weight > prev.weight) {
+        cl.prs[it.eid] = { weight: it.weight, reps: it.reps, date: today };
+        newPRs.push(it.eid);
+      }
+    }
+  });
+  
+  checkAchievements(ci);
+  window._sessionDone = {};
+  save(); closeModal(); renderApp();
+  if (newPRs.length > 0) toast(`🎖 Новый личный рекорд!`, 'ok');
+  else toast('Тренировка сохранена! +50 XP', 'ok');
+}
+function checkAchievements(ci) {
+  const cl = S.clients[ci];
+  Object.entries(ACHIEVEMENTS).forEach(([id, a]) => {
+    if (!cl.achievements.includes(id) && a.check(cl)) {
+      cl.achievements.push(id);
+      setTimeout(() => toast(`🏆 ${a.icon} ${a.name}`, 'ok'), 500);
+    }
+  });
+  save();
+}
+function hasPerfectWeek(cl) {
+  const mon = getMonday(new Date());
+  const p = S.prog[S.auth.ci];
+  if (!p || !p.days) return false;
+  let hasAny = false;
+  for (let i=0; i<7; i++) {
+    const d = p.days[i];
+    if (d.type === 'train' && d.items.length > 0) {
+      hasAny = true;
+      const dateStr = isoDate(new Date(mon.getTime() + i*86400000));
+      if (!cl.workoutLogs.some(w => w.d === dateStr)) return false;
+    }
   }
-  $('#app').innerHTML = h;
+  return hasAny;
 }
 function watch(id) {
   const ex = getExById(id), url = ex.video;
   const yt = url && url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
   openModal(`<div class="m-head"><b>${esc(ex.n)}</b><button class="icon" onclick="closeModal()">✕</button></div><div class="m-body">${yt?`<iframe width="100%" height="280" src="https://www.youtube.com/embed/${yt[1]}?autoplay=1" frameborder="0" allowfullscreen style="border-radius:12px"></iframe>`:`<a href="${url}" target="_blank" style="color:var(--acc)">Открыть видео</a>`}</div>`);
 }
-function finishDay() { const ci = S.auth.ci; S.clients[ci].xp+=50; S.clients[ci].streak+=1; S.clients[ci].lastActive=0; save(); renderApp(); toast('Тренировка завершена! +50 XP','ok'); }
+
+/* --- Client: PROGRESS --- */
+function clientProgress(ci) {
+  const cl = S.clients[ci];
+  const last = cl.measures[cl.measures.length-1] || {};
+  const metrics = [['w','Вес','кг'],['waist','Талия','см'],['chest','Грудь','см'],['hips','Бёдра','см'],['thigh','Бедро','см'],['arm','Плечо','см']];
+  
+  let h = `<h1>Прогресс</h1><p class="mut" style="margin-bottom:20px">Отслеживайте динамику</p>`;
+  
+  // Personal stats
+  let totalVolume = 0;
+  cl.workoutLogs.forEach(w => { (w.exercises||[]).forEach(e => { if (e.weight) totalVolume += e.weight * (e.sets||1) * (e.reps||1); }); });
+  h += `<div class="bento" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+    <div class="stat-mini"><div class="v">${cl.workoutLogs.length}</div><div class="l">Тренировок</div></div>
+    <div class="stat-mini"><div class="v">${Math.round(totalVolume/1000)}</div><div class="l">Тонн поднято</div></div>
+    <div class="stat-mini"><div class="v">${Object.keys(cl.prs).length}</div><div class="l">Личных рекордов</div></div>
+    <div class="stat-mini"><div class="v">${cl.measures.length}</div><div class="l">Замеров</div></div>
+  </div>`;
+  
+  // Measurements form
+  h += `<div class="b-card" style="margin-bottom:20px"><h3>📏 Добавить замер</h3><div class="measure-form" style="margin-top:14px">${metrics.map(([k,label,unit])=>`<div><label>${label} (${unit})</label><input type="number" step="0.1" id="cm-${k}" placeholder="—" value="${last[k]||''}"></div>`).join('')}</div><button class="sm" style="margin-top:14px" onclick="clientAddMeasure(${ci})">+ Сохранить замер</button></div>`;
+  
+  // Charts
+  metrics.forEach(([k,label,unit]) => { const data = cl.measures.filter(m=>m[k]>0); if (data.length >= 2) h += renderChart(data, k, label, unit); });
+  
+  // PRs
+  if (Object.keys(cl.prs).length > 0) {
+    h += `<div class="b-card" style="margin-bottom:20px"><h3>🎖 Личные рекорды</h3>`;
+    Object.entries(cl.prs).forEach(([eid, pr]) => {
+      const ex = getExById(eid);
+      h += `<div class="pr-card"><div class="trophy">🏆</div><div class="info"><b>${esc(ex.n)}</b><span>${pr.reps} повт · ${pr.date}</span></div><div class="val">${pr.weight} кг</div></div>`;
+    });
+    h += `</div>`;
+  }
+  
+  // Exercise history (last 10 exercises)
+  if (cl.workoutLogs.length > 0) {
+    h += `<div class="b-card"><h3>📊 История тренировок</h3>`;
+    const allEx = {};
+    cl.workoutLogs.slice().reverse().slice(0, 15).forEach(w => {
+      (w.exercises||[]).forEach(e => { if (!allEx[e.eid]) allEx[e.eid] = []; allEx[e.eid].push({date:w.d, ...e, rpe:w.rpe}); });
+    });
+    Object.entries(allEx).slice(0, 5).forEach(([eid, list]) => {
+      const ex = getExById(eid);
+      h += `<div style="margin-bottom:16px"><b style="font-size:13px">${esc(ex.n)}</b>`;
+      list.slice(0, 5).forEach(item => {
+        h += `<div class="ex-history-row"><span>${item.date}</span><span>${item.sets}×${item.reps}${item.weight?' · '+item.weight+' кг':''}</span></div>`;
+      });
+      h += `</div>`;
+    });
+    h += `</div>`;
+  }
+  
+  return h;
+}
+function clientAddMeasure(ci) {
+  const m = {d: isoDate(new Date())};
+  ['w','waist','chest','hips','thigh','arm'].forEach(k => { const el = $('#cm-'+k); if (el && el.value) m[k] = +el.value; });
+  if (!m.w && !m.waist) return toast('Введите хотя бы вес','bad');
+  S.clients[ci].measures.push(m);
+  checkAchievements(ci);
+  save(); renderApp(); toast('Замер сохранён','ok');
+}
+
+/* --- Client: PHOTOS --- */
+function clientPhotos(ci) {
+  const cl = S.clients[ci];
+  let h = `<h1>Фото прогресса</h1><p class="mut" style="margin-bottom:20px">Визуальный прогресс — лучшая мотивация</p>`;
+  h += `<div class="photo-grid">
+    <label class="photo-upload"><input type="file" accept="image/*" style="display:none" onchange="uploadPhoto(${ci}, this)"><div class="icon">📸</div><b style="font-size:13px">Загрузить фото</b><span class="mut" style="font-size:11px">до 200 КБ</span></label>`;
+  cl.photos.slice().reverse().forEach((p, i) => {
+    h += `<div class="photo-card" onclick="viewPhoto(${ci},${cl.photos.length-1-i})"><img src="${p.data}" alt=""><div class="date">${p.d}</div></div>`;
+  });
+  h += `</div>`;
+  if (cl.photos.length >= 2) h += `<p class="mut" style="margin-top:16px;text-align:center;font-size:13px">Сравнивайте фото — прогресс не всегда виден в зеркале</p>`;
+  return h;
+}
+function uploadPhoto(ci, inp) {
+  const f = inp.files[0]; if (!f) return;
+  if (f.size > 200 * 1024) return toast('Файл больше 200 КБ','bad');
+  const r = new FileReader();
+  r.onload = e => {
+    S.clients[ci].photos.push({ date: todayIso(), data: e.target.result, note: '' });
+    checkAchievements(ci);
+    save(); renderApp(); toast('Фото добавлено','ok');
+  };
+  r.readAsDataURL(f);
+}
+
+/* --- Client: ACHIEVEMENTS --- */
+function clientAchievements(ci) {
+  const cl = S.clients[ci];
+  let h = `<h1>Достижения</h1><p class="mut" style="margin-bottom:20px">${cl.achievements.length} из ${Object.keys(ACHIEVEMENTS).length} получено</p>`;
+  h += `<div class="achievement-grid">`;
+  Object.entries(ACHIEVEMENTS).forEach(([id, a]) => {
+    const has = cl.achievements.includes(id);
+    const prog = a.progress(cl);
+    h += `<div class="achievement ${has?'on':'off'}"><div class="icon">${a.icon}</div><b>${a.name}</b><span>${a.desc}</span>${!has?`<div class="progress-bar"><div class="progress-fill" style="width:${prog*100}%"></div></div>`:''}</div>`;
+  });
+  return h + `</div>`;
+}
+
+/* --- Client: CHAT --- */
+function clientChat(ci) {
+  S.messages.filter(m=>m.cid===ci && m.from==='trainer').forEach(m=>m.read=true); save();
+  const msgs = S.messages.filter(m=>m.cid===ci);
+  let h = `<h1>Чат с тренером</h1><p class="mut" style="margin-bottom:16px">${esc(S.trainer.name)}</p><div class="chat-box"><div class="chat-body" id="chatBody">`;
+  msgs.forEach(m=>{ h += `<div class="chat-msg ${m.from==='client'?'me':'them'}">${esc(m.text)}<span class="chat-msg-time">${m.time}</span></div>`; });
+  if (!msgs.length) h += `<div class="mut" style="text-align:center;margin:auto">Напишите тренеру первым</div>`;
+  h += `</div><div class="chat-input"><input id="msgInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendClientMsg()"><button onclick="sendClientMsg()">→</button></div></div>`;
+  return h;
+}
+function sendClientMsg() {
+  const inp = $('#msgInput'); if (!inp || !inp.value.trim()) return;
+  S.messages.push({id:'m'+Date.now(), cid:S.auth.ci, from:'client', text:inp.value.trim(), time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}), read:false});
+  save(); renderApp();
+}
+
+/* --- Client: PROFILE --- */
+function clientProfile(ci) {
+  const cl = S.clients[ci];
+  let h = `<h1>Профиль</h1>`;
+  
+  // Goals
+  h += `<div class="b-card" style="margin-bottom:16px"><div class="flex-between"><h3 style="margin:0">🎯 Мои цели</h3><button class="sec sm" onclick="addGoal(${ci})">+ Цель</button></div>`;
+  if (!cl.goals.length) h += `<div class="mut" style="margin-top:12px">Поставьте цель — это повышает мотивацию</div>`;
+  cl.goals.forEach((g, i) => {
+    const pct = Math.min(100, Math.round((g.current/g.target)*100));
+    h += `<div class="goal-item"><div class="flex-between"><div class="g-title">${esc(g.text)}</div><button class="icon" onclick="delGoal(${ci},${i})">✕</button></div><div class="g-progress"><div class="g-fill" style="width:${pct}%"></div></div><div class="g-meta"><span>${g.current} / ${g.target}</span><span>${pct}%</span></div></div>`;
+  });
+  h += `</div>`;
+  
+  // Streak calendar
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>🔥 Календарь активности (2 недели)</h3>`;
+  h += `<div class="streak-calendar">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<div style="text-align:center;font-size:10px;color:var(--tx2);font-weight:700">${d}</div>`).join('')}`;
+  const mon = getMonday(new Date());
+  mon.setDate(mon.getDate() - 7);
+  for (let i=0; i<14; i++) {
+    const d = new Date(mon.getTime() + i*86400000);
+    const dateStr = isoDate(d);
+    const hasWorkout = cl.workoutLogs.some(w => w.d === dateStr);
+    const isToday = dateStr === todayIso();
+    const isFuture = d > new Date();
+    h += `<div class="streak-cell ${hasWorkout?'on':''} ${isToday?'today':''} ${isFuture?'future':''}">${d.getDate()}</div>`;
+  }
+  h += `</div></div>`;
+  
+  // Export
+  h += `<div class="b-card"><h3>📤 Мои данные</h3><p class="mut" style="margin:8px 0 12px;font-size:13px">Скачайте все свои данные (тренировки, замеры, фото, check-in'ы) в JSON</p><button class="sec sm" onclick="exportClientData(${ci})">Скачать JSON</button></div>`;
+  
+  return h;
+}
+function addGoal(ci) {
+  const text = prompt('Цель (например, «Похудеть на 5 кг»):');
+  if (!text) return;
+  const target = +prompt('Целевое значение (число):');
+  if (!target) return;
+  const current = +prompt('Текущее значение:') || 0;
+  S.clients[ci].goals.push({ text, current, target });
+  save(); renderApp(); toast('Цель добавлена','ok');
+}
+function delGoal(ci, i) { S.clients[ci].goals.splice(i,1); save(); renderApp(); }
+function exportClientData(ci) {
+  const cl = S.clients[ci];
+  const data = { name: cl.name, xp: cl.xp, streak: cl.streak, measures: cl.measures, workouts: cl.workoutLogs, checkins: cl.checkins, photos: cl.photos.map(p=>({date:p.date, note:p.note})), prs: cl.prs, achievements: cl.achievements, goals: cl.goals };
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`my-progress-${isoDate(new Date())}.json`; a.click();
+  toast('Данные скачаны','ok');
+}
+
+/* ================= SETTINGS ================= */
+function renderSettings() {
+  $('#page-title').textContent = 'Настройки';
+  let h = `<h1>Настройки</h1><p class="mut" style="margin-bottom:28px">Настройте приложение под себя</p>`;
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>Профиль тренера</h3><div class="row" style="margin-top:14px"><div style="width:70px"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px;font-weight:700">ЭМОДЗИ</label><input value="${esc(S.trainer.emoji)}" maxlength="2" style="text-align:center;font-size:20px" onchange="S.trainer.emoji=this.value||'💪';save();renderApp()"></div><div style="flex:1"><label class="mut" style="font-size:11px;display:block;margin-bottom:6px;font-weight:700">ИМЯ</label><input value="${esc(S.trainer.name)}" onchange="S.trainer.name=this.value||'Тренер';save();renderApp()"></div></div></div>`;
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>Акцентный цвет</h3><div class="color-swatches" style="margin-top:14px">${[['green','#00FFAA'],['violet','#a855f7'],['orange','#f97316'],['blue','#3b82f6'],['pink','#ec4899']].map(([id,color])=>`<div class="swatch ${S.accent===id?'on':''}" style="background:${color}" onclick="setAccent('${id}')"></div>`).join('')}</div></div>`;
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>Пункты меню</h3><div style="margin-top:14px">`;
+  ['dash','clients','schedule','messages','lib','settings'].forEach(k=>{ const labels = {dash:'Дашборд',clients:'Клиенты',schedule:'Расписание',messages:'Сообщения',lib:'База знаний',settings:'Настройки'}; h += `<div class="flex-between" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${labels[k]}</span><label style="cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--acc)" ${S.menu[k]?'checked':''} onchange="S.menu.${k}=this.checked;save();renderApp()"></label></div>`; });
+  h += `</div></div>`;
+  h += `<div class="b-card" style="margin-bottom:16px"><h3>Данные</h3><div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="sec" onclick="exportData()">💾 Экспорт JSON</button><button class="sec" onclick="importData()">📥 Импорт JSON</button><button class="dan" onclick="resetAll()">⚠️ Сбросить всё</button></div><p class="mut" style="font-size:12px;margin-top:12px">Все данные хранятся в этом браузере. Регулярно делайте резервные копии.</p></div>`;
+  $('#app').innerHTML = h;
+}
+function setAccent(id) { S.accent=id; save(); document.body.setAttribute('data-accent', id); renderApp(); }
+function exportData() { const blob = new Blob([JSON.stringify(S,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`svyazka-${isoDate(new Date())}.json`; a.click(); toast('Экспортировано','ok'); }
+function importData() { const inp = document.createElement('input'); inp.type='file'; inp.accept='.json'; inp.onchange = e => { const f=e.target.files[0]; const r=new FileReader(); r.onload=ev=>{ try{ const d=JSON.parse(ev.target.result); if(!d.clients) throw 0; localStorage.setItem('svyazka_pro_v3', JSON.stringify(d)); location.reload(); }catch(err){ toast('Ошибка','bad'); } }; r.readAsText(f); }; inp.click(); }
+function resetAll() { if(!confirm('Удалить все данные?')) return; localStorage.removeItem('svyazka_pro_v3'); location.reload(); }
+
+/* ================= LIBRARY ================= */
+function renderLibrary() {
+  $('#page-title').textContent = 'База знаний';
+  let h = `<div class="flex-between" style="margin-bottom:24px"><div><h1>База знаний</h1><p class="mut">${getEx().length} упражнений</p></div></div><input placeholder="🔍 Поиск..." oninput="filterLib(this.value)" style="margin-bottom:20px;max-width:400px;padding:14px"><div id="lib-list">${getEx().map(e=>`<div class="ex-row" style="margin-bottom:8px;background:var(--bg2);padding:14px;cursor:pointer" onclick="editEx('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div><div class="ex-desc">${T[e.t]}${e.video?' · 🎬':''}</div></div><button class="icon">✎</button></div>`).join('')}</div>`;
+  $('#app').innerHTML = h;
+}
+function filterLib(q) { const filtered = q ? getEx().filter(e=>e.n.toLowerCase().includes(q.toLowerCase())) : getEx(); $('#lib-list').innerHTML = filtered.map(e=>`<div class="ex-row" style="margin-bottom:8px;background:var(--bg2);padding:14px;cursor:pointer" onclick="editEx('${e.id}')"><div class="ex-icon" style="color:${CAT_C[e.t]};background:${CAT_C[e.t]}22">${e.t[0].toUpperCase()}</div><div class="ex-info"><div class="ex-name">${esc(e.n)}</div><div class="ex-desc">${T[e.t]}</div></div><button class="icon">✎</button></div>`).join(''); }
+function editEx(id) {
+  const e = getExById(id);
+  openModal(`<div class="m-head"><b>Редактирование</b><button class="icon" onclick="closeModal()">✕</button></div><div class="m-body"><div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">НАЗВАНИЕ</label><input id="ex-n" value="${esc(e.n)}"></div><div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ТЕХНИКА</label><textarea id="ex-c" style="height:90px">${esc(e.c)}</textarea></div><div><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:6px">ВИДЕО (YouTube)</label><input id="ex-v" value="${esc(e.video)}" placeholder="https://youtu.be/..."></div><div style="background:var(--bg3);padding:16px;border-radius:12px"><label class="mut" style="font-size:11px;font-weight:700;display:block;margin-bottom:10px">1ПМ КАЛЬКУЛЯТОР</label><div class="row"><input type="number" id="rm-w" placeholder="Вес" style="flex:1" oninput="calcRM()"><input type="number" id="rm-r" placeholder="Повторы" style="flex:1" oninput="calcRM()"><div id="rm-res" style="font-weight:900;color:var(--acc);font-size:22px;min-width:80px;text-align:center">—</div></div></div></div><div class="m-foot"><button onclick="saveEx('${id}')">Сохранить</button></div>`);
+}
+function calcRM() { const w=+$('#rm-w').value,r=+$('#rm-r').value; $('#rm-res').textContent=(w>0&&r>0)?Math.round(w*(1+r/30))+' кг':'—'; }
+function saveEx(id) { if(!S.exlib) S.exlib=JSON.parse(JSON.stringify(DEF_EX)); const e=S.exlib.find(x=>x.id===id); e.n=$('#ex-n').value; e.c=$('#ex-c').value; e.video=$('#ex-v').value; save(); closeModal(); renderApp(); toast('Сохранено','ok'); }
 
 /* ================= AI GENERATOR ================= */
-function blockedTags(cl) {
-  const set = new Set();
-  cl.conds.forEach(c => { const cd=CONDS.find(x=>x.id===c.id); if(cd && cd.rules[c.opt]) cd.rules[c.opt].tags.forEach(t=>set.add(t)); });
-  return set;
-}
-function modes(cl) {
-  let light=false, walkOnly=false;
-  cl.conds.forEach(c => { const cd=CONDS.find(x=>x.id===c.id); if(cd && cd.rules[c.opt]) { if(cd.rules[c.opt].light) light=true; if(cd.rules[c.opt].walkOnly) walkOnly=true; } });
-  return { light, walkOnly };
-}
-
+function blockedTags(cl) { const set = new Set(); cl.conds.forEach(c => { const cd=CONDS.find(x=>x.id===c.id); if(cd && cd.rules[c.opt]) cd.rules[c.opt].tags.forEach(t=>set.add(t)); }); return set; }
+function modes(cl) { let light=false, walkOnly=false; cl.conds.forEach(c => { const cd=CONDS.find(x=>x.id===c.id); if(cd && cd.rules[c.opt]) { if(cd.rules[c.opt].light) light=true; if(cd.rules[c.opt].walkOnly) walkOnly=true; } }); return { light, walkOnly }; }
 function genDraft(ci) {
-  const cl = S.clients[ci];
-  const blocked = blockedTags(cl);
-  const m = modes(cl);
-  const goalKey = S.prog[ci]?.goal || 'Общая форма';
-  const goal = GOALS[goalKey] || GOALS['Общая форма'];
-  const intensity = S.prog[ci]?.intensity || 1.0;
-  const volume = S.prog[ci]?.volume || 1.0;
-  const frequency = S.prog[ci]?.frequency || 3;
-  const exs = getEx();
-  const days = [];
-  
-  // Выбор дней недели в зависимости от частоты
-  const allDays = [0,1,2,3,4,5,6];
-  const trainDays = allDays.filter((_,i) => i % Math.ceil(7/frequency) === 0).slice(0, frequency);
-  
-  for (let d = 0; d < 7; d++) {
-    if (!trainDays.includes(d)) { days.push({ type:'rest', rec:'Прогулка' }); continue; }
-    if (m.walkOnly) { days.push({ type:'train', items:[{eid:'k1', sets:1, reps:1, weight:0, mins:30}] }); continue; }
-    const usedBase = new Set();
-    const items = [];
-    
+  const cl = S.clients[ci]; const blocked = blockedTags(cl); const m = modes(cl);
+  const goalKey = S.prog[ci]?.goal || 'Общая форма'; const goal = GOALS[goalKey] || GOALS['Общая форма'];
+  const intensity = S.prog[ci]?.intensity || 1.0; const volume = S.prog[ci]?.volume || 1.0; const frequency = S.prog[ci]?.frequency || 3;
+  const exs = getEx(); const days = [];
+  const allDays = [0,1,2,3,4,5,6]; const trainDays = allDays.filter((_,i) => i % Math.ceil(7/frequency) === 0).slice(0, frequency);
+  for (let d=0; d<7; d++) {
+    if (!trainDays.includes(d)) { days.push({type:'rest', rec:'Прогулка'}); continue; }
+    if (m.walkOnly) { days.push({type:'train', items:[{eid:'k1', sets:1, reps:1, weight:0, mins:30}]}); continue; }
+    const usedBase = new Set(); const items = [];
     function pick(sec, count) {
       const pool = exs.filter(e => e.t===sec && !e.tags.some(t=>blocked.has(t)));
       let c = 0;
       for (const e of pool) {
         if (c >= Math.max(1, Math.round(count*volume))) break;
         if (usedBase.has(e.base)) continue;
-        // Расчёт параметров
         let sets = goal.sets, reps = goal.reps, weight = 0;
         if (m.light) { sets = Math.max(1, sets-1); reps = Math.round(reps*0.8); }
-        sets = Math.max(1, Math.round(sets*intensity));
-        reps = Math.max(3, Math.round(reps*intensity));
-        if (goal.pct > 0 && sec !== 'warm' && sec !== 'cool' && sec !== 'cardio') {
-          // Приблизительный вес — от среднего, тренер потом поправит
-          weight = Math.round(goal.pct * 0.4);
-        }
-        items.push({ eid:e.id, sets, reps, weight });
-        usedBase.add(e.base); c++;
+        sets = Math.max(1, Math.round(sets*intensity)); reps = Math.max(3, Math.round(reps*intensity));
+        if (goal.pct > 0 && sec!=='warm' && sec!=='cool' && sec!=='cardio') weight = Math.round(goal.pct * 0.4);
+        items.push({ eid:e.id, sets, reps, weight }); usedBase.add(e.base); c++;
       }
     }
     pick('warm', 2); pick('low', goal.low); pick('up', goal.up); pick('core', goal.core);
     if (goal.cardio > 0) pick('cardio', goal.cardio);
     pick('cool', 1);
-    days.push({ type:'train', items });
+    days.push({type:'train', items});
   }
-  S.prog[ci] = { goal: goalKey, week: S.prog[ci]?.week || 1, days, sent:false, intensity, volume, frequency };
+  S.prog[ci] = { goal: goalKey, week: S.prog[ci]?.week||1, days, sent:false, intensity, volume, frequency };
   save(); renderApp(); toast('Программа сгенерирована','ok');
 }
 
+/* ================= START ================= */
 initAuth();
 </script>
 </body>
